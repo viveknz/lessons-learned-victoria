@@ -42,7 +42,7 @@ export async function buildBriefing(query: Query, region: string): Promise<Brief
     `SELECT id::int, name, hazard, start_date::text, summary FROM app.events WHERE $1 = ANY(regions) ORDER BY start_date`,
     [region]
   );
-  const { rows } = await query(
+  const { rows: notes } = await query<BriefingNote>(
     `SELECT n.id::int, n.title, n.type, n.status, n.as_at::text, e.name AS event_name,
             n.source_title, n.source_url, n.source_page
      FROM app.notes n JOIN app.events e ON e.id = n.event_id
@@ -50,7 +50,6 @@ export async function buildBriefing(query: Query, region: string): Promise<Brief
      ORDER BY array_position(ARRAY['high','medium','low'], n.priority) NULLS LAST, e.start_date DESC, n.id`,
     [region]
   );
-  const notes = rows as unknown as BriefingNote[];
   const recommendations = notes.filter((n) => n.type === 'recommendation');
   const withStatus = (status: string) => recommendations.filter((n) => n.status === status);
   return {
@@ -65,7 +64,6 @@ export async function buildBriefing(query: Query, region: string): Promise<Brief
 
 const readable = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
-    day: 'numeric',
     month: 'long',
     year: 'numeric',
     timeZone: 'UTC',

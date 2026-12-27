@@ -302,11 +302,11 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     '/api/ask',
     route(async (req, res) => {
       const { chatId, question } = parse(AskBody, req.body);
-      const history = await query(
+      const history = await query<ChatTurn>(
         `SELECT role, content FROM (SELECT id, role, content FROM app.chat_messages WHERE chat_id = $1 ORDER BY id DESC LIMIT 6) h ORDER BY id`,
         [chatId]
       );
-      const answer = await answerQuestion(deps, question, history.rows as unknown as ChatTurn[]);
+      const answer = await answerQuestion(deps, question, history.rows);
       await query(
         `INSERT INTO app.chat_messages (chat_id, role, content, citations)
        VALUES ($1,'user',$2,'[]'), ($1,'assistant',$3,$4::jsonb)`,

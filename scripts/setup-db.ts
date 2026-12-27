@@ -8,7 +8,9 @@ import { seedDatabase, type Seed } from '../server/lib/seed';
 import type { Query } from '../server/lib/types';
 
 const pool = createLakebasePool();
-const query: Query = async (text, params) => ({ rows: (await pool.query(text, params)).rows });
+const query: Query = async <T>(text: string, params?: unknown[]) => ({
+  rows: (await pool.query(text, params)).rows as T[],
+});
 try {
   for (const statement of SCHEMA) await query(statement);
   const seed = JSON.parse(readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8')) as Seed;

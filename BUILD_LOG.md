@@ -22,3 +22,9 @@ Prompt:
 - "check out the rules they are saying the built in agents need to build using the plan and iterate?"
 
 Result: the `plans/` folder, using `RAG_TEMPLATE.md` for the assistant. The map became the first screen, and the region briefing was added.
+
+## Round 3: test and fix
+- The deployment check rejected three loose type conversions. Fixed them instead of skipping the check.
+- Screenshots showed the Melbourne inset covering part of Hume, a label on a border and a to-do card that turned dark. Fixed.
+- Dates showed an exact day where the reports only give a month. The app now shows the month.
+- Asked the assistant ten questions, five it should answer and five it should refuse or limit. All ten were right.

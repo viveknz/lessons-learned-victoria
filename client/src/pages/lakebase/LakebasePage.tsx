@@ -1,12 +1,4 @@
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  Button,
-  Input,
-  Skeleton,
-} from '@databricks/appkit-ui/react';
+import { Card, CardContent, CardHeader, CardTitle, Button, Input, Skeleton } from '@databricks/appkit-ui/react';
 import { useState, useEffect } from 'react';
 import { Check, X } from 'lucide-react';
 
@@ -85,12 +77,10 @@ export function LakebasePage() {
     <div className="space-y-6 w-full max-w-2xl mx-auto">
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Todo List</CardTitle>
+          <CardTitle>To-do list</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground mb-4">
-            A simple CRUD example powered by Databricks Lakebase (PostgreSQL).
-          </p>
+          <p className="text-sm text-muted-foreground mb-4">Things you still need to check, ask or write up.</p>
 
           <form onSubmit={addTodo} className="flex gap-2 mb-6">
             <Input
@@ -105,11 +95,7 @@ export function LakebasePage() {
             </Button>
           </form>
 
-          {error && (
-            <div className="text-destructive bg-destructive/10 p-3 rounded-md mb-4">
-              {error}
-            </div>
-          )}
+          {error && <div className="text-destructive bg-destructive/10 p-3 rounded-md mb-4">{error}</div>}
 
           {loading && (
             <div className="space-y-3">
@@ -123,9 +109,7 @@ export function LakebasePage() {
           )}
 
           {!loading && todos.length === 0 && (
-            <p className="text-muted-foreground text-center py-8">
-              No todos yet. Add one above to get started.
-            </p>
+            <p className="text-muted-foreground text-center py-8">No todos yet. Add one above to get started.</p>
           )}
 
           {!loading && todos.length > 0 && (

@@ -12,13 +12,13 @@ import { redact } from './lib/log';
 import { chunkText, NOT_COVERED, resolveCitations, type Passage } from './lib/rag';
 import { SCHEMA } from './lib/schema';
 import { seedDatabase, type Seed } from './lib/seed';
-import type { ChatTurn } from './lib/types';
+import type { ChatTurn, Row } from './lib/types';
 import { setupNotesRoutes } from './routes/notes-routes';
 
 // A real Postgres engine in memory, with stand-in models, so tests never touch the live database.
 const db = new PGlite({ extensions: { vector } });
-const query = async (text: string, params?: unknown[]) => ({
-  rows: (await db.query<Record<string, unknown>>(text, params)).rows,
+const query = async <T = Row>(text: string, params?: unknown[]) => ({
+  rows: (await db.query<T>(text, params)).rows,
 });
 let embedFails = false;
 const embed = async (texts: string[]) => {

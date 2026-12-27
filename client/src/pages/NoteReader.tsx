@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router';
 import { MarkdownView, Problem, StatusMark } from '../components/bits';
 import {
   api,
-  formatDate,
+  formatMonth,
   formatDuration,
   messageOf,
   TYPES,
@@ -102,7 +102,7 @@ export function NoteReader({ id, editing, notes, events, tags, onChanged }: Prop
       <p className="facts">
         <span>{TYPES[note.type]}</span>
         {note.event_name ? <Link to={`/notes?event=${note.event_id}`}>{note.event_name}</Link> : null}
-        {note.status !== 'not_stated' ? <StatusMark status={note.status} asAt={formatDate(note.as_at)} /> : null}
+        {note.status !== 'not_stated' ? <StatusMark status={note.status} asAt={formatMonth(note.as_at)} /> : null}
         {note.priority ? (
           <span className={`priority priority-${note.priority}`}>{note.priority} priority, set by you</span>
         ) : null}

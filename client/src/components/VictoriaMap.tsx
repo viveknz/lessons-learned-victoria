@@ -14,7 +14,7 @@ const LABELS: Record<string, [number, number]> = {
   Gippsland: [740, 530],
   Grampians: [168, 392],
   Hume: [600, 362],
-  'Loddon Mallee': [215, 200],
+  'Loddon Mallee': [318, 300],
   'North West Metro': [432, 512],
   'Eastern Metro': [514, 520],
   'Southern Metro': [462, 578],
@@ -60,11 +60,10 @@ export function VictoriaMap(props: Props) {
     <svg className="map" viewBox={`-6 -6 ${map.width + 12} ${map.height + 12}`} aria-hidden="true">
       <Shapes {...props} />
       <rect x="380" y="468" width="200" height="166" className="inset-frame" />
-      <svg x="640" y="0" width="350" height="290" viewBox="378 466 204 169" className="inset">
-        <rect x="378" y="466" width="204" height="169" className="inset-back" />
+      <svg x="712" y="0" width="286" height="237" viewBox="378 466 204 169" className="inset">
         <Shapes {...props} inset />
       </svg>
-      <text x="640" y="312" className="inset-caption">
+      <text x="704" y="22" className="inset-caption">
         Melbourne, enlarged
       </text>
     </svg>

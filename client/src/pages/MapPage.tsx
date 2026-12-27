@@ -6,7 +6,7 @@ import { VictoriaMap } from '../components/VictoriaMap';
 import map from '../data/regions.json';
 import {
   api,
-  formatDate,
+  formatMonth,
   HAZARDS,
   messageOf,
   type Briefing,
@@ -107,7 +107,7 @@ export function MapPage() {
                 style={{ left: `${yearPosition(e.start_date)}%` }}
                 onClick={() => pickEvent(e.id)}
                 aria-pressed={i === position}
-                aria-label={`${e.name}, ${formatDate(e.start_date)}`}
+                aria-label={`${e.name}, ${formatMonth(e.start_date)}`}
                 title={e.name}
               />
             ))}
@@ -130,6 +130,9 @@ export function MapPage() {
               {h === 'all' ? ' emergencies' : HAZARDS[h]}
             </button>
           ))}
+          <span className="key quiet">
+            <span aria-hidden="true" /> Hit by an earlier one
+          </span>
         </div>
       </section>
 
@@ -148,8 +151,10 @@ export function MapPage() {
         ) : (
           <article aria-live="polite">
             <p className="quiet">
-              {formatDate(event.start_date)}
-              {event.end_date ? ` to ${formatDate(event.end_date)}` : ''}
+              {formatMonth(event.start_date)}
+              {event.end_date && formatMonth(event.end_date) !== formatMonth(event.start_date)
+                ? ` to ${formatMonth(event.end_date)}`
+                : ''}
             </p>
             <h2>{event.name}</h2>
             {event.area ? <p className="area">{event.area}</p> : null}
@@ -169,7 +174,7 @@ export function MapPage() {
                   {recommendations.map((n) => (
                     <li key={n.id}>
                       <Link to={`/notes/${n.id}`}>{n.title}</Link>
-                      <StatusMark status={n.status} asAt={formatDate(n.as_at)} />
+                      <StatusMark status={n.status} asAt={formatMonth(n.as_at)} />
                     </li>
                   ))}
                 </ul>
@@ -257,7 +262,7 @@ function BriefingList({ title, notes }: { title: string; notes: BriefingNote[] }
             <Link to={`/notes/${n.id}`}>{n.title}</Link>
             <span className="quiet">
               {n.event_name}
-              {n.as_at ? `, ${formatDate(n.as_at)}` : ''}
+              {n.as_at ? `, as at ${formatMonth(n.as_at)}` : ''}
               {n.source_page ? `, report page ${n.source_page}` : ''}
             </span>
           </li>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { Problem } from '../components/bits';
-import { formatDate, type EventItem, type Note, type Status } from '../lib/api';
+import { formatMonth, type EventItem, type Note, type Status } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
 
 const COLUMNS: [Status, string][] = [
@@ -24,11 +24,11 @@ export function StatusPage() {
       </p>
       {events.map((e) => {
         const mine = recommendations.filter((n) => n.event_id === e.id);
-        const dates = [...new Set(mine.map((n) => formatDate(n.as_at)).filter(Boolean))];
+        const dates = [...new Set(mine.map((n) => formatMonth(n.as_at)).filter(Boolean))];
         return (
           <section key={e.id}>
             <h2>{e.name}</h2>
-            <p className="quiet">{dates.length ? `Status at ${dates.join(' and ')}` : 'No status date given'}</p>
+            <p className="quiet">{dates.length ? `Status in ${dates.join(' and ')}` : 'No status date given'}</p>
             <div className="bar" aria-hidden="true">
               {COLUMNS.map(([s]) => {
                 const count = mine.filter((n) => n.status === s).length;

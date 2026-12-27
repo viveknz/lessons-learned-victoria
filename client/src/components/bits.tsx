@@ -8,7 +8,7 @@ export function StatusMark({ status, asAt }: { status: Status; asAt?: string }) 
     <span className={`status status-${status}`}>
       <span className="status-dot" aria-hidden="true" />
       {STATUSES[status]}
-      {asAt ? <span className="quiet"> at {asAt}</span> : null}
+      {asAt ? <span className="quiet"> in {asAt}</span> : null}
     </span>
   );
 }

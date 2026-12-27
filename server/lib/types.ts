@@ -1,5 +1,5 @@
 export type Row = Record<string, unknown>;
-export type Query = (text: string, params?: unknown[]) => Promise<{ rows: Row[] }>;
+export type Query = <T = Row>(text: string, params?: unknown[]) => Promise<{ rows: T[] }>;
 export type Embed = (texts: string[]) => Promise<number[][]>;
 export interface ChatTurn {
   role: 'system' | 'user' | 'assistant';

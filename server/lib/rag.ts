@@ -35,28 +35,30 @@ const STATUS_WORDS: Record<string, string> = {
   not_stated: 'not stated',
 };
 
+interface IndexedNote {
+  title: string;
+  body: string;
+  status: string;
+  as_at: string | null;
+  version: number;
+  event_name: string | null;
+  tags: string;
+}
+
 /**
  * Rebuilds the search entries for one note. Each entry stores the note version it was built from,
  * and search ignores entries whose version is out of date, so an old passage can never be quoted.
  */
 export async function indexNote(deps: { query: Query; embed: Embed }, noteId: number): Promise<number> {
-  const { rows } = await deps.query(
-    `SELECT n.title, n.body, n.status, to_char(n.as_at, 'FMDD FMMonth YYYY') AS as_at, n.version, e.name AS event_name,
+  const { rows } = await deps.query<IndexedNote>(
+    `SELECT n.title, n.body, n.status, to_char(n.as_at, 'FMMonth YYYY') AS as_at, n.version, e.name AS event_name,
             COALESCE((SELECT string_agg(t.name, ', ' ORDER BY t.name) FROM app.note_tags nt
                       JOIN app.tags t ON t.id = nt.tag_id WHERE nt.note_id = n.id), '') AS tags
      FROM app.notes n LEFT JOIN app.events e ON e.id = n.event_id WHERE n.id = $1`,
     [noteId]
   );
   if (rows.length === 0) return 0;
-  const note = rows[0] as unknown as {
-    title: string;
-    body: string;
-    status: string;
-    as_at: string | null;
-    version: number;
-    event_name: string | null;
-    tags: string;
-  };
+  const note = rows[0];
   const heading = [
     note.title,
     note.event_name ? `Event: ${note.event_name}` : '',

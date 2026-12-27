@@ -136,14 +136,10 @@ export const TYPES: Record<NoteType, string> = {
   progress: 'Progress',
 };
 
-export function formatDate(iso: string | null): string {
+/** Reports usually give a month rather than a day, so that is all we show. */
+export function formatMonth(iso: string | null): string {
   if (!iso) return '';
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 export function formatDuration(seconds: number): string {
   const h = Math.floor(seconds / 3600);
