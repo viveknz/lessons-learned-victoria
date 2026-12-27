@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Problem, StatusMark } from '../components/bits';
 import { HazardIcon } from '../components/HazardIcon';
+import { Takeaway } from '../components/Takeaway';
 import { VictoriaMap, type MapView, type RegionInfo } from '../components/VictoriaMap';
 import map from '../data/regions.json';
 import {
@@ -76,11 +77,10 @@ export function MapPage() {
     <div className="map-page">
       <div className="map-head">
         <h1>After the disaster, what got fixed?</h1>
-        <p>
-          Play the timeline to see where each emergency hit, or switch to the work still open. Choose a region for its
-          briefing.
-        </p>
+        <p>Most of it. But the last fixes have slowed down, and the same failure keeps coming back.</p>
       </div>
+      <Takeaway events={data[0]} notes={data[1]} />
+      <h2 className="map-title">See it by place and time</h2>
       <section className="map-card" aria-label="Map and timeline">
         <div className="view-switch" role="group" aria-label="What the map shows">
           <button type="button" aria-pressed={view === 'emergencies'} onClick={() => setView('emergencies')}>

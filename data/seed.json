@@ -24,6 +24,30 @@
    "url": "https://www.aidr.org.au/media/9574/aidr_major-incidents-report_2021-22.pdf",
    "licence": "CC BY 4.0"
   },
+  "igem26": {
+   "title": "Implementation monitoring of 'Review of 10 years of reform' and 'Inquiry into the 2019-20 Victorian Fire Season', Progress Report 2026",
+   "publisher": "Inspector-General for Emergency Management, State of Victoria",
+   "url": "https://www.igem.vic.gov.au/publications/implementation-monitoring-10YR-FSI-Progress-report-2026",
+   "licence": "CC BY 4.0"
+  },
+  "aidr24": {
+   "title": "Major Incidents Report 2023-24",
+   "publisher": "Australian Institute for Disaster Resilience",
+   "url": "https://www.aidr.org.au/media/11929/aidr_major-incidents-report_2023-24.pdf",
+   "licence": "CC BY 4.0"
+  },
+  "aidr25": {
+   "title": "Major Incidents Report 2024-25",
+   "publisher": "Australian Institute for Disaster Resilience",
+   "url": "https://www.aidr.org.au/media/11931/aidr_major-incidents-report_2024-25.pdf",
+   "licence": "CC BY 4.0"
+  },
+  "parl26": {
+   "title": "Inquiry into the 2026 summer fires across Victoria, July 2026",
+   "publisher": "Parliament of Victoria",
+   "url": "https://www.parliament.vic.gov.au/4aa6ba/contentassets/423be397df674b51994618e2b8d1591d/final---lcepc-60-06-2026-summer-fires-across-victoria_.pdf",
+   "licence": "No open licence found, so facts only"
+  },
   "flood25": {
    "title": "State Emergency Management Plan Flood Sub-Plan, Edition 4, June 2025",
    "publisher": "State of Victoria (Emergency Management Victoria)",
@@ -112,6 +136,59 @@
    "summary": "The emergency ran for 89 days. 64 of 79 council areas were affected and more than 1,500 flood rescues were carried out.",
    "source": "flood25",
    "page": 43
+  },
+  {
+   "key": "storm2024feb",
+   "name": "February 2024 fires and storms",
+   "hazard": "storm",
+   "start": "2024-02-13",
+   "end": "2024-02-17",
+   "regions": [
+    "Southern Metro",
+    "Eastern Metro",
+    "North West Metro",
+    "Gippsland",
+    "Loddon Mallee",
+    "Hume",
+    "Barwon South West",
+    "Grampians"
+   ],
+   "area": "Every region had calls for help. The worst storm damage was in Mirboo North and Thorpdale",
+   "summary": "Fires and severe storms hit on the same day. At the peak, more than 531,000 customers had no power.",
+   "source": "aidr24",
+   "page": 51
+  },
+  {
+   "key": "fires2025",
+   "name": "2024-25 Grampians bushfires",
+   "hazard": "bushfire",
+   "start": "2024-12-17",
+   "end": "2025-02-16",
+   "regions": [
+    "Grampians"
+   ],
+   "area": "Grampians (Gariwerd) National Park and nearby towns",
+   "summary": "Lightning started fires that burned about 135,000 hectares, around 80% of the national park. Four homes were hit.",
+   "source": "aidr25",
+   "page": 32
+  },
+  {
+   "key": "fires2026",
+   "name": "January 2026 bushfires",
+   "hazard": "bushfire",
+   "start": "2026-01-09",
+   "end": "2026-02-01",
+   "regions": [
+    "Hume",
+    "Loddon Mallee",
+    "Gippsland",
+    "Grampians",
+    "Barwon South West"
+   ],
+   "area": "Including Longwood, Harcourt, Walwa, Dargo, Natimuk and the Otways",
+   "summary": "One person died, 451 homes were destroyed and about 440,000 hectares burned.",
+   "source": "parl26",
+   "page": "1"
   }
  ],
  "notes": [
@@ -120,11 +197,11 @@
    "event": "fires2019",
    "type": "recommendation",
    "title": "Finish preparation before the season starts",
-   "body": "**Finding:** training in 2018 and 2019 left agencies well placed, but exercises showed gaps.\n\n**Recommended:** complete recruitment, briefings, training, plans and procedures before seasonal events are likely.\n\n**Progress:** all actions complete. The yearly sign-off now also covers cyber, biosecurity and pandemic risks.",
+   "body": "**Finding:** training had left agencies well placed, but exercises showed gaps. Recruitment, briefings and plans should be finished before each season. (2022 progress report, page 13)\n\n**Progress:** seven of eight actions are complete and one was closed.",
    "status": "complete",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 13,
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 60,
    "tags": [
     "preparedness",
     "training"
@@ -137,14 +214,31 @@
    "event": "fires2019",
    "type": "recommendation",
    "title": "Make fuel management law work across land boundaries",
-   "body": "**Finding:** complex and conflicting laws limited fuel reduction by fire agencies and private landholders.\n\n**Recommended:** review the laws and change them where needed.\n\n**Progress:** three actions still open. The legal review moved from December 2022 to July 2023.",
+   "body": "**Finding:** complex and conflicting laws limited fuel reduction by fire agencies and private landholders. (2022 progress report, page 14)\n\n**Progress:** the legal review is finished and advice has gone to government. The law itself has not changed yet, and the action is overdue.",
    "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 14,
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 20,
    "tags": [
     "fuel management",
     "legislation"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f3",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Make Safer Together work across agencies",
+   "body": "**Finding:** the program was meant to be shared by all agencies, but uptake varied. (2022 progress report, page 14)\n\n**Progress:** all six actions are complete, including a bushfire strategy for the whole sector.",
+   "status": "complete",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 63,
+   "tags": [
+    "fuel management",
+    "coordination"
    ],
    "link": null,
    "relation": null
@@ -154,14 +248,31 @@
    "event": "fires2019",
    "type": "recommendation",
    "title": "One body to coordinate fuel management",
-   "body": "**Finding:** no common arrangement or single body made land managers and fire agencies plan together.\n\n**Progress:** an Office of Bushfire Risk Management was set up, with an advisory panel of agencies and experts. All actions complete.",
+   "body": "**Finding:** no single body made land managers and fire agencies plan together. (2022 progress report, page 14)\n\n**Progress:** an Office of Bushfire Risk Management was set up. All four actions are complete.",
    "status": "complete",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 14,
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 63,
    "tags": [
     "fuel management",
     "coordination"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f5",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Help people understand fuel management",
+   "body": "**Finding:** many people were unhappy with how fuel was managed on public land. (2022 progress report, page 15)\n\n**Progress:** all five actions are complete, including shared guidance on how to talk with communities about bushfire risk.",
+   "status": "complete",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 65,
+   "tags": [
+    "fuel management",
+    "community information"
    ],
    "link": null,
    "relation": null
@@ -171,11 +282,11 @@
    "event": "fires2019",
    "type": "recommendation",
    "title": "Use more non-burning fuel treatments",
-   "body": "**Finding:** mechanical treatment had not grown since a 2015-16 commitment, even as safe burning days became fewer.\n\n**Recommended:** do more of it and report on it each year.\n\n**Progress:** 741 km of strategic fuel breaks completed in 2021-22. Three actions still open.",
-   "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 15,
+   "body": "**Finding:** mechanical treatment had not grown, even as safe burning days became fewer. (2022 progress report, page 15)\n\n**Progress:** no action is left open. Eight are complete and two were closed.",
+   "status": "complete",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 66,
    "tags": [
     "fuel management"
    ],
@@ -187,14 +298,63 @@
    "event": "fires2019",
    "type": "recommendation",
    "title": "Better fuel management tools and cultural fire",
-   "body": "**Finding:** there were gaps in the tools and models used for fuel management.\n\n**Progress:** four-year core funding for cultural fire was settled with 10 Traditional Owner groups. All actions complete.",
+   "body": "**Finding:** there were gaps in the tools and models used for fuel management. (2022 progress report, page 15)\n\n**Progress:** all seven actions are complete.",
    "status": "complete",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 15,
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 67,
    "tags": [
     "fuel management",
     "traditional owners"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f8",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Report fuel management the same way everywhere",
+   "body": "**Finding:** it was hard to tell how well fuel management worked, because reporting was not consistent. (2022 progress report, page 16)\n\n**Progress:** all three actions are complete.",
+   "status": "complete",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 68,
+   "tags": [
+    "fuel management"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f9",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Update the bushfire risk target",
+   "body": "**Finding:** the target for the risk left after fuel is reduced was hard for people to understand. (2022 progress report, page 16)\n\n**Progress:** the review is finished and government has been advised. New targets are still being developed, and the action is overdue.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 20,
+   "tags": [
+    "fuel management"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f10",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Make clear who is responsible for what",
+   "body": "**Finding:** people needed to know their own role in an emergency, as well as the role of agencies.\n\n**Progress:** 76 of 80 council emergency plans had been updated. The action stays open until the last four are done.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 23,
+   "tags": [
+    "community information",
+    "planning"
    ],
    "link": null,
    "relation": null
@@ -204,14 +364,460 @@
    "event": "fires2019",
    "type": "recommendation",
    "title": "Review evacuation plans with the community",
-   "body": "**Finding:** the written guidance was thorough, but some people were unhappy with how evacuation went. The most common complaint was poor information about road access.\n\n**Recommended:** Victoria Police review and improve evacuation plans with agencies and communities.",
+   "body": "**Finding:** guidance was thorough, but the public was still confused about when to evacuate.\n\n**Progress:** the police work is finished. A review of State of Disaster powers is still open and overdue.",
    "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 17,
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 25,
    "tags": [
     "evacuation",
+    "legislation"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f12",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Clear up who does what at regional level",
+   "body": "**Finding:** some people were unsure of roles at the regional tier, and it was underused during the fires.\n\n**Progress:** all eight regional plans are updated. Four of 80 council plans were still to be finished.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 27,
+   "tags": [
+    "command and control",
+    "planning"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f13",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Hand over properly between shifts",
+   "body": "**Finding:** incident management was not consistent between teams. (2022 progress report, page 18)\n\n**Progress:** handover templates and training are in place. Training and simulation for incident teams is still open.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 29,
+   "tags": [
+    "command and control",
+    "training"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f14",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Manage fatigue in long emergencies",
+   "body": "**Finding:** the fires put serious strain on people. A new system was needed for deploying them safely. (2022 progress report, page 18)\n\n**Progress:** three of seven actions are complete. The other four were closed.",
+   "status": "closed",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 76,
+   "tags": [
+    "fatigue",
+    "workforce"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f15",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Know how many people the next emergency needs",
+   "body": "**Finding:** agencies did not share a clear picture of their capacity now or in future. (2022 progress report, page 18)\n\n**Progress:** six of 21 core capabilities have been assessed, and two more were under way in late 2025.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 31,
+   "tags": [
+    "workforce",
+    "preparedness"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f16",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Work better across state borders",
+   "body": "**Finding:** Victoria should fix shared operational problems with New South Wales and South Australia.\n\n**Progress:** six of eight actions are complete. Joint exercises and shared systems are still open.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 78,
+   "tags": [
+    "cross-border"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f17",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Reach vulnerable people and tourists",
+   "body": "**Finding:** information should reach everyone, including people who find it hard to understand or are isolated.\n\n**Progress:** changes to the VicEmergency app and to VicTraffic are still open.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 35,
+   "tags": [
+    "warnings",
+    "vulnerable people",
     "community information"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f2q",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Fuel reduction law: reviewed, but not changed",
+   "body": "Government has been advised on possible changes to the law. The inspector will keep watching until changes are introduced.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 20,
+   "tags": [
+    "fuel management",
+    "legislation",
+    "not ready yet"
+   ],
+   "link": "f2",
+   "relation": "progress on"
+  },
+  {
+   "key": "f11q",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Evacuation powers: the review is on hold",
+   "body": "The review of State of Disaster powers has been suspended because of other priorities, and will restart later.\n\nA State of Disaster was declared from 10 January to 8 February 2026, before the review was finished.",
+   "status": "in_progress",
+   "as_at": "2026-02-28",
+   "source": "igem26",
+   "page": 25,
+   "tags": [
+    "evacuation",
+    "legislation",
+    "not ready yet"
+   ],
+   "link": "f11",
+   "relation": "progress on"
+  },
+  {
+   "key": "f16q",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Border practice: not every neighbour covered",
+   "body": "The action stays open until Victoria has taken part in practice scenarios with each of the four cross-border committees. In 2024 and 2025, activity focused on discussions.",
+   "status": "in_progress",
+   "as_at": "2025-12-31",
+   "source": "igem26",
+   "page": 33,
+   "tags": [
+    "cross-border",
+    "training",
+    "not ready yet"
+   ],
+   "link": "f16",
+   "relation": "progress on"
+  },
+  {
+   "key": "f17q",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Warnings app: other languages tested, not live",
+   "body": "A pilot of the VicEmergency app had warnings in Arabic and simplified Chinese. The changes could not be added to the live app because of technical limits.\n\nThe December 2024 funding of $53 million will modernise the app and the system behind it. Design started in March 2026.",
+   "status": "in_progress",
+   "as_at": "2026-03-31",
+   "source": "igem26",
+   "page": 35,
+   "tags": [
+    "warnings",
+    "vulnerable people",
+    "not ready yet"
+   ],
+   "link": "f17",
+   "relation": "progress on"
+  },
+  {
+   "key": "a1",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Keep hospitals and health services in touch",
+   "body": "**Recommended:** set up regular forums and joint planning, so information flows both ways in an emergency.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 4,
+   "tags": [
+    "information sharing",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a2",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Link all hospitals in one online system",
+   "body": "**Recommended:** a central online system so hospitals get timely information, including patient numbers and Code Brown activations.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 4,
+   "tags": [
+    "information sharing",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a3",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Give pharmacies a role in emergencies",
+   "body": "**Recommended:** define what community pharmacies do in an emergency and include them in planning.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 4,
+   "tags": [
+    "health",
+    "planning"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a4",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Tell all agencies early about a developing incident",
+   "body": "**Recommended:** one process that sends early information to every relevant agency.\n\n**Progress:** listed as closed in 2018.",
+   "status": "closed",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 4,
+   "tags": [
+    "information sharing",
+    "coordination"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a5",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Share information fast, at any hour",
+   "body": "**Recommended:** bring the right people together quickly in a health emergency, including outside business hours.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "information sharing",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a6",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Scale up early, scale down later",
+   "body": "**Recommended:** step up the response early in fast-moving health emergencies. It can always be scaled back.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "command and control",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a7",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Make Code Brown plans clearer",
+   "body": "**Recommended:** set out what triggers a Code Brown, who is responsible and how to step it up or down.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "health",
+    "planning"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a8",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Put health warnings on the shared warning platform",
+   "body": "**Recommended:** use the same platform and warning levels as other emergencies.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "warnings",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a9",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Warn people about emergencies that spread fast",
+   "body": "**Recommended:** change systems so warnings and health advice work for sudden, widespread events.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "warnings",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a10",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Build one live picture from many data sources",
+   "body": "**Recommended:** a technology solution that combines ambulance, weather, hospital, pollen and call data.\n\n**Progress:** listed as ongoing in 2018.",
+   "status": "in_progress",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "information sharing",
+    "technology"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a11",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Monitor pollen and forecast the risk",
+   "body": "**Recommended:** standard pollen monitoring, better forecasts, and forecasts that trigger warnings.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "forecasting",
+    "warnings",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a12",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Teach the public about thunderstorm asthma",
+   "body": "**Recommended:** a full strategy that includes a public education campaign.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "community information",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a13",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Measure whether the changes work",
+   "body": "**Recommended:** set measures for information sharing, warnings and health advice.\n\n**Progress:** listed as ongoing in 2018.",
+   "status": "in_progress",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a14",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Use the same systems for every type of emergency",
+   "body": "**Recommended:** bring health emergencies into the resources and systems used for fires and storms.\n\n**Progress:** listed as ongoing in 2018.",
+   "status": "in_progress",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 7,
+   "tags": [
+    "coordination",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a15",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Make the quick fixes official",
+   "body": "**Recommended:** write the workarounds used that night into normal arrangements.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 7,
+   "tags": [
+    "workforce",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a16",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Know what can be shared under privacy law",
+   "body": "**Recommended:** review information sharing rules so staff know what is allowed in an emergency.\n\n**Progress:** listed as ongoing in 2018.",
+   "status": "in_progress",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 7,
+   "tags": [
+    "information sharing",
+    "legislation"
    ],
    "link": null,
    "relation": null
@@ -234,40 +840,6 @@
    "relation": "progress on"
   },
   {
-   "key": "f12",
-   "event": "fires2019",
-   "type": "recommendation",
-   "title": "Clear up who does what at regional level",
-   "body": "**Finding:** some people were unsure of roles at the regional tier, and it was underused during the fires.\n\n**Recommended:** review the arrangements for every tier of control and practise them.\n\n**Progress:** regional plans published in November 2020 and the state plan revised in October 2021. Three actions still open.",
-   "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 17,
-   "tags": [
-    "command and control",
-    "planning"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
-   "key": "f14",
-   "event": "fires2019",
-   "type": "recommendation",
-   "title": "Manage fatigue in long emergencies",
-   "body": "**Finding:** the fires put serious strain on people and capability.\n\n**Recommended:** build a new system for deploying people and equipment that takes health and wellbeing into account.",
-   "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 18,
-   "tags": [
-    "fatigue",
-    "workforce"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
    "key": "f14p",
    "event": "fires2019",
    "type": "progress",
@@ -283,41 +855,6 @@
    ],
    "link": "f14",
    "relation": "progress on"
-  },
-  {
-   "key": "f16",
-   "event": "fires2019",
-   "type": "recommendation",
-   "title": "Work better across state borders",
-   "body": "**Recommended:** work with New South Wales and South Australia on shared operational and resource problems.\n\n**Progress:** Victoria led the move to national warning and fire danger rating systems, so messages match along the border. Four actions still open.",
-   "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 19,
-   "tags": [
-    "cross-border",
-    "warnings"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
-   "key": "f17",
-   "event": "fires2019",
-   "type": "recommendation",
-   "title": "Reach vulnerable people and tourists",
-   "body": "**Finding:** there were few ways to help vulnerable people get and understand emergency information. Tourists may be at more risk because they lack local knowledge.\n\n**Recommended:** make sure information reaches, and is understood by, all Victorians and visitors.",
-   "status": "in_progress",
-   "as_at": "2022-07-31",
-   "source": "igem22",
-   "page": 20,
-   "tags": [
-    "warnings",
-    "vulnerable people",
-    "community information"
-   ],
-   "link": null,
-   "relation": null
   },
   {
    "key": "f17p",
@@ -355,23 +892,6 @@
    "relation": null
   },
   {
-   "key": "a2",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Link all hospitals in one online system",
-   "body": "**Recommended:** a central online system so hospitals get timely information, including patient numbers and Code Brown activations.",
-   "status": "complete",
-   "as_at": "2018-05-31",
-   "source": "asthma17",
-   "page": 5,
-   "tags": [
-    "information sharing",
-    "health"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
    "key": "a2p",
    "event": "asthma2016",
    "type": "progress",
@@ -387,23 +907,6 @@
    ],
    "link": "a2",
    "relation": "progress on"
-  },
-  {
-   "key": "a4",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Tell all agencies early about a developing incident",
-   "body": "**Recommended:** Emergency Management Victoria leads a process that sends early information to every relevant agency, possibly using alerts from the emergency call service.",
-   "status": "closed",
-   "as_at": "2018-05-31",
-   "source": "asthma17",
-   "page": 5,
-   "tags": [
-    "information sharing",
-    "coordination"
-   ],
-   "link": null,
-   "relation": null
   },
   {
    "key": "a4p",
@@ -423,97 +926,11 @@
    "relation": "progress on"
   },
   {
-   "key": "a6",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Scale up early, scale down later",
-   "body": "**Recommended:** take a cautious approach and step up the response early in fast-moving health emergencies. Response levels can always be scaled back.\n\n**Progress:** listed as complete in 2018.",
-   "status": "complete",
-   "as_at": "2018-05-31",
-   "source": "asthma18",
-   "page": 5,
-   "tags": [
-    "command and control",
-    "health"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
-   "key": "a8",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Put health warnings on the shared warning platform",
-   "body": "**Recommended:** bring health emergency advice and warnings into the same platform and warning levels used for other emergencies.\n\n**Progress:** listed as complete in 2018.",
-   "status": "complete",
-   "as_at": "2018-05-31",
-   "source": "asthma18",
-   "page": 5,
-   "tags": [
-    "warnings",
-    "health"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
-   "key": "a10",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Build one live picture from many data sources",
-   "body": "**Recommended:** a technology solution that combines ambulance, weather, hospital, pollen and call data.\n\n**Progress:** listed as ongoing in 2018.",
-   "status": "in_progress",
-   "as_at": "2018-05-31",
-   "source": "asthma18",
-   "page": 6,
-   "tags": [
-    "information sharing",
-    "technology"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
-   "key": "a11",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Monitor pollen and forecast the risk",
-   "body": "**Recommended:** standard pollen monitoring across Victoria, better forecasts, and forecasts that trigger warnings.\n\n**Progress:** listed as complete in 2018.",
-   "status": "complete",
-   "as_at": "2018-05-31",
-   "source": "asthma18",
-   "page": 6,
-   "tags": [
-    "forecasting",
-    "warnings",
-    "health"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
-   "key": "a12",
-   "event": "asthma2016",
-   "type": "recommendation",
-   "title": "Teach the public about thunderstorm asthma",
-   "body": "**Recommended:** a full strategy that includes a public education campaign.\n\n**Progress:** listed as complete in 2018.",
-   "status": "complete",
-   "as_at": "2018-05-31",
-   "source": "asthma18",
-   "page": 6,
-   "tags": [
-    "community information",
-    "health"
-   ],
-   "link": null,
-   "relation": null
-  },
-  {
    "key": "s1",
    "event": "storm2021jun",
    "type": "lesson",
    "title": "What the June 2021 storm review found",
-   "body": "After the June 2021 storms, a learning review named areas to improve:\n\n- weather intelligence\n- command and control when several emergencies happen at once\n- clean-up in affected areas\n- financial support\n\nSome communities were grateful for the support they received.",
+   "body": "After the June 2021 storms, a learning review named areas to improve:\n\n- weather intelligence\n- command and control when several emergencies happen at once\n- clean-up in affected areas\n- financial support\n\nDamage to critical infrastructure affected communication, and some customers had long power cuts.\n\nSome communities were grateful for the support they received.",
    "status": "not_stated",
    "as_at": "2022-06-30",
    "source": "aidr22",
@@ -521,7 +938,9 @@
    "tags": [
     "command and control",
     "forecasting",
-    "recovery"
+    "recovery",
+    "power outage",
+    "phones and power"
    ],
    "link": null,
    "relation": null
@@ -587,7 +1006,8 @@
    "page": 30,
    "tags": [
     "coordination",
-    "power outage"
+    "power outage",
+    "phones and power"
    ],
    "link": "s1",
    "relation": "applies"
@@ -656,6 +1076,75 @@
    "page": 43,
    "tags": [
     "response",
+    "recovery"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "e1",
+   "event": "storm2024feb",
+   "type": "lesson",
+   "title": "Half a million customers lost power at once",
+   "body": "High winds brought down powerlines and damaged six transmission towers near Anakie. At the peak, more than 531,000 customers were without power.\n\nThe power emergency and the bushfires had to be managed at the same time.",
+   "status": "not_stated",
+   "as_at": "2024-06-30",
+   "source": "aidr24",
+   "page": 51,
+   "tags": [
+    "power outage",
+    "phones and power",
+    "command and control"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "e2",
+   "event": "storm2024feb",
+   "type": "progress",
+   "title": "What was reviewed after February 2024",
+   "body": "A review looked at how the power outages were handled. A second review looked at how phone and energy problems were managed together, and drew 48 insights from 540 observations.",
+   "status": "not_stated",
+   "as_at": "2024-06-30",
+   "source": "aidr24",
+   "page": 49,
+   "tags": [
+    "telecommunications",
+    "power outage"
+   ],
+   "link": "e1",
+   "relation": "follows"
+  },
+  {
+   "key": "z1",
+   "event": "fires2026",
+   "type": "lesson",
+   "title": "Phone towers lost power in the fire areas",
+   "body": "Parliament's inquiry found that several mobile towers in the fire areas lost power and did not have enough battery or generator backup.\n\nIt also found that crews had trouble communicating at the Longwood, Natimuk and Harcourt fires.",
+   "status": "not_stated",
+   "as_at": "2026-07-31",
+   "source": "parl26",
+   "page": "xxiii",
+   "tags": [
+    "telecommunications",
+    "power outage",
+    "phones and power"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "z2",
+   "event": "fires2026",
+   "type": "lesson",
+   "title": "The 2026 inquiry made 80 recommendations",
+   "body": "Parliament's inquiry into the January 2026 fires made 93 findings and 80 recommendations in July 2026.\n\nThey are not on the status board, because these notes have no progress report for them.",
+   "status": "not_stated",
+   "as_at": "2026-07-31",
+   "source": "parl26",
+   "page": "xiii to xxxv",
+   "tags": [
     "recovery"
    ],
    "link": null,

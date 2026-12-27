@@ -19,8 +19,8 @@ export function StatusPage() {
     <div className="status-page">
       <h1>Status board</h1>
       <p className="lead">
-        Recommendations in these notes, by what the last report said. These are a selection, not every recommendation
-        made, and work may have finished since.
+        Every recommendation from the 2019-20 fires (first inquiry) and thunderstorm asthma reviews, by what the last
+        report said. Work may have finished since.
       </p>
       {events.map((e) => {
         const mine = recommendations.filter((n) => n.event_id === e.id);

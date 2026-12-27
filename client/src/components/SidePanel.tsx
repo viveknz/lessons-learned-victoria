@@ -87,7 +87,7 @@ export function SidePanel({ onClose }: { onClose: () => void }) {
           Each status is only as recent as its date. Regions are matched to each emergency from the place names in its
           report, so treat the shading as a guide.
         </p>
-        <p>Independent project by Vivek for Databricks AppQuest. No agency named here endorses it.</p>
+        <p>Independent project by Vivek for Databricks AppQuest, run by AngelHack. No agency named here endorses it.</p>
       </details>
       <details>
         <summary>Glossary</summary>

@@ -1,0 +1,13 @@
+{
+  "promised": 113,
+  "open": 11,
+  "finished": [
+    { "report": "2021", "count": 48 },
+    { "report": "2022", "count": 27 },
+    { "report": "2024", "count": 21 },
+    { "report": "2026", "count": 6 }
+  ],
+  "asAt": "December 2025",
+  "source": "https://www.igem.vic.gov.au/publications/implementation-monitoring-10YR-FSI-Progress-report-2026",
+  "page": "52"
+}

@@ -80,17 +80,30 @@ describe('seed notes', () => {
     for (const n of body) {
       expect(n.source_url).toMatch(/^https:/);
       expect(n.source_page).toBeTruthy();
-      expect(n.licence).toMatch(/^CC BY/);
+      expect(n.licence).toMatch(/^(CC BY|No open licence)/);
       expect(n.as_at).toMatch(/^\d{4}-\d\d-\d\d$/);
       expect(n.searchable).toBe(true);
     }
   });
-  it('can run twice without duplicates or overwriting an edit', async () => {
-    const { rows } = await query(`SELECT id::int, title FROM app.notes WHERE key = 'f4'`);
-    await query(`UPDATE app.notes SET title = 'Edited by user' WHERE key = 'f4'`);
-    expect(await seedDatabase({ query, embed }, seed)).toEqual({ notesAdded: 0 });
-    expect((await call('GET', `/api/notes/${Number(rows[0].id)}`)).body.title).toBe('Edited by user');
-    await query(`UPDATE app.notes SET title = $1 WHERE key = 'f4'`, [rows[0].title]);
+  it('can run twice, updates untouched notes from a newer report, and never overwrites an edit', async () => {
+    expect(await seedDatabase({ query, embed }, seed)).toEqual({ notesAdded: 0, notesUpdated: 0 });
+    const newer = {
+      ...seed,
+      notes: seed.notes.map((n) => (['f4', 'f7'].includes(n.key) ? { ...n, body: 'From a newer report' } : n)),
+    };
+    await query(`UPDATE app.notes SET body = 'Edited by user', edited = true WHERE key = 'f4'`);
+    expect(await seedDatabase({ query, embed }, newer)).toEqual({ notesAdded: 0, notesUpdated: 1 });
+    const { rows } = await query(`SELECT key, body FROM app.notes WHERE key IN ('f4','f7') ORDER BY key`);
+    expect(rows.map((r) => r.body)).toEqual(['Edited by user', 'From a newer report']);
+    await query(`UPDATE app.notes SET edited = false WHERE key = 'f4'`);
+    await seedDatabase({ query, embed }, seed);
+  });
+  it('supports the headline figures', () => {
+    const fires = seed.notes.filter((n) => n.event === 'fires2019' && n.type === 'recommendation');
+    expect(fires).toHaveLength(17);
+    expect(fires.filter((n) => n.status === 'in_progress')).toHaveLength(9);
+    expect(seed.notes.filter((n) => n.event === 'asthma2016' && n.type === 'recommendation')).toHaveLength(16);
+    expect(new Set(seed.notes.filter((n) => n.tags.includes('phones and power')).map((n) => n.event)).size).toBe(4);
   });
 });
 
@@ -122,7 +135,9 @@ describe('notes', () => {
     expect((await call('PUT', `/api/notes/${n.id}`, { ...n, body: 'changed' })).body.edited).toBe(true);
   });
   it('shows links from both sides', async () => {
-    const { rows } = await query(`SELECT key, id::int FROM app.notes WHERE key IN ('f11','f11p') ORDER BY key`);
+    const { rows } = await query(
+      `SELECT key, id::int FROM app.notes WHERE key IN ('f12','f14','f14p') AND key <> 'f12' ORDER BY key`
+    );
     const rec = await call('GET', `/api/notes/${Number(rows[0].id)}`);
     const progress = await call('GET', `/api/notes/${Number(rows[1].id)}`);
     expect(rec.body.links[0]).toMatchObject({ direction: 'in', note_id: rows[1].id, relation: 'progress on' });
@@ -198,7 +213,12 @@ describe('assistant', () => {
 describe('region briefing', () => {
   it('sorts existing notes, saves as a linked note, and the assistant can use it at once', async () => {
     const { body: b } = await call('GET', '/api/briefings/Gippsland');
-    expect(b.events.map((e: { name: string }) => e.name)).toEqual(['2019-20 bushfires', 'June 2021 storms and floods']);
+    expect(b.events.map((e: { name: string }) => e.name)).toEqual([
+      '2019-20 bushfires',
+      'June 2021 storms and floods',
+      'February 2024 fires and storms',
+      'January 2026 bushfires',
+    ]);
     expect(b.open.every((n: { status: string }) => n.status === 'in_progress')).toBe(true);
     expect(b.open.length).toBeGreaterThan(3);
     const saved = await call('POST', '/api/briefings/Gippsland');

@@ -49,7 +49,7 @@ function Layout() {
           <Menu size={24} aria-hidden="true" />
         </button>
         <NavLink to="/" className="brand">
-          <img src="/favicon.svg" alt="" width="32" height="32" />
+          <img src="/favicon.svg" alt="" width="38" height="38" />
           Lessons Learned Victoria
         </NavLink>
         <nav aria-label="Main">
@@ -75,6 +75,7 @@ function Layout() {
           </a>
           .
         </p>
+        <p>Built for Databricks AppQuest, run by AngelHack.</p>
       </footer>
     </div>
   );

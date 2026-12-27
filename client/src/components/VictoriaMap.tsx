@@ -26,7 +26,7 @@ interface ShapeProps extends Props {
 
 const METRO = ['North West Metro', 'Eastern Metro', 'Southern Metro'];
 const LABELS: Record<string, [number, number]> = {
-  'Barwon South West': [165, 566],
+  'Barwon South West': [200, 592],
   Gippsland: [735, 540],
   Grampians: [168, 402],
   Hume: [600, 390],
@@ -86,11 +86,19 @@ function Shapes({ view, info, hit, past, selected, onSelect, onHover, inset }: S
         <path
           key={r.name}
           d={r.d}
-          className={`region ${stateOf(r.name)} ${selected === r.name ? 'is-selected' : ''}`}
+          className={`region ${stateOf(r.name)}`}
           onClick={() => onSelect(r.name)}
           onPointerMove={(e) => onHover(r.name, e)}
         />
       ))}
+      {ordered
+        .filter((r) => r.name === selected)
+        .map((r) => (
+          <g key={r.name} className="selection">
+            <path d={r.d} className="selection-edge" />
+            <path d={r.d} />
+          </g>
+        ))}
       {ordered
         .filter((r) => inset || !METRO.includes(r.name))
         .map((r) => {
@@ -98,7 +106,7 @@ function Shapes({ view, info, hit, past, selected, onSelect, onHover, inset }: S
           return (
             <g key={r.name} className={`region-label ${isHit(r.name) ? 'on-hit' : ''}`}>
               {!inset && isHit(r.name) ? (
-                <HazardIcon hazard={hit[r.name]} x={x - 20} y={y - 62} width={40} height={40} />
+                <HazardIcon hazard={hit[r.name]} x={x - 17} y={y - 54} width={34} height={34} />
               ) : null}
               {!inset && view === 'work' ? <WorkRing info={info[r.name]} x={x} y={y - 54} /> : null}
               <text x={x} y={y}>

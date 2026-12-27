@@ -54,3 +54,17 @@ Prompts:
 - "Hovering the map sections has no info"
 
 Result: a second map view shows the recommendations still open in each region. Icons mark each type of emergency. Hovering over a region shows what hit it and how much work was open. A click test found that the timeline's connecting line covered half of each button, and that was fixed.
+
+## Round 9: the takeaway, and data to 2026
+Prompts:
+- "Any data upto 2026? Do we need a top line showing some sort of metric? Mention about angel hack appquest?"
+- "There is still no metric that summarises whats going on. think from what the value of the applicaiton is and the take away should be . not just an app for app sake"
+- "the black outline on selection is bad it should probably be orange?"
+- "Lessons learned victoria is small, menu is now right shifted which is odd"
+
+Result:
+- Used the October 2026 progress report. The old notes said 7 of 10 fire recommendations were open. All 17 are now included, and 9 are open.
+- Added February 2024, the 2024-25 Grampians fires and January 2026. All 16 asthma recommendations are included too.
+- The page now opens with the answer: 102 of 113 promised actions are done or closed, 11 are open, and the last ones are slow.
+- Added "Don't count on these yet" and the pattern of phones and power failing.
+- A check removed the 2019-20 fires from that pattern, because the reports showed a program to strengthen phone networks, not a failure.
