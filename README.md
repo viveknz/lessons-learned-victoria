@@ -1,185 +1,37 @@
-# appquest-notes
+# Lessons Learned Victoria
 
-A Databricks App powered by [AppKit](https://developers.databricks.com/docs/appkit/v0/), featuring React, TypeScript, and Tailwind CSS.
+After a disaster, a report says what should be fixed. This app shows what was learned from past emergencies in Victoria, Australia, and what the last report said about each fix.
 
-**Enabled plugins:**
-- **Lakebase** -- Fully managed Postgres database for transactional (OLTP) workloads on Databricks
-- **Server** -- Express HTTP server with static file serving and Vite dev mode
+Built for Databricks AppQuest Quest 5, on top of the Quest 4 to-do app. **Planning and learning aid. Not for emergency warnings.** For live warnings use [VicEmergency](https://emergency.vic.gov.au).
 
-## Prerequisites
+## What's in it
+- Map and timeline, region briefings, status board
+- Notes with a markdown editor, tags, priority, links and a timer
+- Assistant that answers only from the notes and names the report and page
 
-- Node.js v22+ and npm
-- Databricks CLI (for deployment)
-- Access to a Databricks workspace
-
-## Databricks Authentication
-
-### Local Development
-
-For local development, configure your environment variables by creating a `.env` file:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and set the environment variables you need:
-
-```env
-DATABRICKS_HOST=https://your-workspace.cloud.databricks.com
-DATABRICKS_APP_PORT=8000
-# ... other environment variables, depending on the plugins you use
-```
-
-#### Lakebase Configuration
-
-The Lakebase plugin requires additional environment variables for PostgreSQL connectivity. To learn how to configure the Lakebase plugin, see the [Lakebase plugin documentation](https://developers.databricks.com/docs/appkit/v0/plugins/lakebase).
-
-### CLI Authentication
-
-The Databricks CLI requires authentication to deploy and manage apps. Configure authentication using one of these methods:
-
-#### OAuth U2M
-
-Interactive browser-based authentication with short-lived tokens:
-
-```bash
-databricks auth login --host https://your-workspace.cloud.databricks.com
-```
-
-This will open your browser to complete authentication. The CLI saves credentials to `~/.databrickscfg`.
-
-#### Configuration Profiles
-
-Use multiple profiles for different workspaces:
-
-```ini
-[DEFAULT]
-host = https://dev-workspace.cloud.databricks.com
-
-[production]
-host = https://prod-workspace.cloud.databricks.com
-client_id = prod-client-id
-client_secret = prod-client-secret
-```
-
-Deploy using a specific profile:
-
-```bash
-databricks bundle deploy --profile production
-```
-
-**Note:** Personal Access Tokens (PATs) are legacy authentication. OAuth is strongly recommended for better security.
-
-## Getting Started
-
-### Install Dependencies
+## Run it
+You need Node, the Databricks CLI signed in, and a Lakebase project. Set the values in `.env`.
 
 ```bash
 npm install
-```
-
-### Development
-
-Run the app in development mode with hot reload:
-
-```bash
+PGUSER=<your Databricks email> npm run db:setup   # creates tables and adds the notes; safe to run again
 npm run dev
 ```
 
-The app will be available at the URL shown in the console output.
+After changing how notes are indexed, run `npm run db:setup -- --reindex`.
 
-### Build
-
-Build both client and server for production:
-
+## Test and deploy
 ```bash
-npm run build
-```
-
-This creates:
-
-- `dist/server.js` - Compiled server bundle
-- `client/dist/` - Bundled client assets
-
-### Production
-
-Run the production build:
-
-```bash
-npm start
-```
-
-## Code Quality
-
-There are a few commands to help you with code quality:
-
-```bash
-# Type checking
+npm test                  # uses an in-memory database, never the live one
 npm run typecheck
-
-# Linting
-npm run lint
-npm run lint:fix
-
-# Formatting
-npm run format
-npm run format:fix
-```
-
-## Deployment with Databricks Asset Bundles
-
-### 1. Configure Bundle
-
-Update `databricks.yml` with your workspace settings:
-
-```yaml
-targets:
-  default:
-    workspace:
-      host: https://your-workspace.cloud.databricks.com
-```
-
-Make sure to replace all placeholder values in `databricks.yml` with your actual resource IDs.
-
-### 2. Deploy
-
-Deploy and start the app with a single command:
-
-```bash
 databricks apps deploy
 ```
 
-`databricks apps deploy` validates the project, deploys it, starts the app, and prints its URL.
+## Errors
+Each failed request is logged as one JSON line with its route and request ID. The same ID is shown in the app. Credentials are removed before anything is logged.
 
-### Deploy to Production
+## Plans
+`PLAN.md`, `RAG_TEMPLATE.md`, `plans/` and `BUILD_LOG.md` show how it was planned and built.
 
-1. Configure the production target in `databricks.yml`
-2. Deploy to production:
-
-```bash
-databricks apps deploy -t prod
-```
-
-> **Restarting a stopped app:** apps stop after a period of inactivity. To start one again without redeploying, run `databricks apps start <APP_NAME>`.
-
-## Project Structure
-
-```
-* client/          # React frontend
-  * src/           # Source code
-  * public/        # Static assets
-* server/          # Express backend
-  * server.ts      # Server entry point
-  * routes/        # Routes
-* shared/          # Shared types
-* databricks.yml   # Bundle configuration
-* app.yaml         # App configuration
-* .env.example     # Environment variables example
-```
-
-## Tech Stack
-
-- **Backend**: Node.js, Express
-- **Frontend**: React.js, TypeScript, Vite, Tailwind CSS, React Router
-- **UI Components**: Radix UI, shadcn/ui
-- **Databricks**: AppKit SDK
+## Data credits
+Reports by the State of Victoria (Inspector-General for Emergency Management, and Emergency Management Victoria) under CC BY 4.0 and CC BY 3.0 AU, and by the Australian Institute for Disaster Resilience under CC BY 4.0. Notes are summaries in our own words. Region boundaries are simplified from Vicmap Admin, © State of Victoria, CC BY 4.0. None of these organisations endorse this app.

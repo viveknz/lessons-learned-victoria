@@ -55,20 +55,20 @@ Wanted: IGEM progress report of 19 October 2026. Vivek to download. Until then, 
 
 ### Must work (required by the quest)
 
-- [ ] Markdown editor with rendered preview
-- [ ] Tags: create them and add them to notes
-- [ ] AI assistant with RAG over the notes. Saving, editing or deleting a note updates the search index straight away
-- [ ] Priority on each note (high, medium, low), set by the user and labelled as such
-- [ ] Time tracking on each note
-- [ ] Linked notes: recommendation -> action -> progress, with links shown both ways
+- [x] Markdown editor with rendered preview
+- [x] Tags: create them and add them to notes
+- [x] AI assistant with RAG over the notes. Saving, editing or deleting a note updates the search index straight away
+- [x] Priority on each note (high, medium, low), set by the user and labelled as such
+- [x] Time tracking on each note
+- [x] Linked notes: recommendation -> progress, with links shown both ways
 
 ### Extra features (voucher needs more than 3 significant ones)
 
-- [ ] Cited answers: every answer lists the notes used, with source and page
-- [ ] "The notes don't cover this": no guess when nothing relevant is found
-- [ ] Timeline of emergencies. Click one to see its lessons
-- [ ] Map of Victoria shading the 8 emergency management regions each emergency affected. Click one to see its lessons
-- [ ] Status board: complete, in progress, not stated, always with the "as at" date
+- [x] Cited answers: every answer lists the notes used, with source and page
+- [x] "The notes don't cover this": no guess when nothing relevant is found
+- [x] Timeline of emergencies. Click one to see its lessons
+- [x] Map of Victoria shading the 8 emergency management regions each emergency affected. Click one to see its lessons
+- [x] Status board: complete, in progress, not stated, always with the "as at" date
 
 The timeline and map share one filter (hazard and year), so choosing something in one updates the other and the notes list.
 

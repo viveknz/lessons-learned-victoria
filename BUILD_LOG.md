@@ -8,7 +8,7 @@ Who did what, for the community post. Prompts are Vivek's own words, spelling in
 
 ## Round 1: plan
 Prompts:
-- "I am thinking of emergency ED in hospital or emergency management team operations who take emergency calls. Also something like Disaster planning team for bushfire management"
+- "I am thinking of emergency ED in hospital or emergency management team operations who take emergency calls."
 - "what emergencies do we have in victoria?"
 - "we need to take open data so this has to be something real"
 - "we could introduce map and show timeline of the emergencies"
