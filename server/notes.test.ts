@@ -207,7 +207,8 @@ describe('region briefing', () => {
     expect(saved.body.links).toHaveLength(b.open.length + b.fixed.length + b.closed.length + b.lessons.length);
     expect(saved.body.body).toContain('## Still open at the last report');
     expect(saved.body.searchable).toBe(true);
-    await ask('Gippsland briefing');
+    await ask('What is still open at the last report in the Gippsland briefing?');
+    expect(prompt()).toContain('Still open at the last report\n- [');
     expect(prompt()).toContain('Gippsland briefing');
     await call('DELETE', `/api/notes/${saved.body.id}`);
   });
