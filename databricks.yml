@@ -11,7 +11,7 @@ resources:
   apps:
     app:
       name: "appquest-notes"
-      description: "Angel hack quest 4 app based on lakebase"
+      description: "Lessons Learned Victoria: AppQuest Quest 5"
       source_code_path: ./
 
       # Start the app automatically on deploy.
@@ -28,6 +28,14 @@ resources:
             branch: ${var.postgres_branch}
             database: ${var.postgres_database}
             permission: CAN_CONNECT_AND_CREATE
+        - name: embedding-model
+          serving_endpoint:
+            name: databricks-gte-large-en
+            permission: CAN_QUERY
+        - name: chat-model
+          serving_endpoint:
+            name: databricks-meta-llama-3-3-70b-instruct
+            permission: CAN_QUERY
 
 targets:
   default:

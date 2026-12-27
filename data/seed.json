@@ -1,0 +1,674 @@
+{
+ "sources": {
+  "igem22": {
+   "title": "Implementation monitoring of 'Review of 10 years of reform' and 'Inquiry into the 2019-20 Victorian Fire Season', Progress Report 2022",
+   "publisher": "Inspector-General for Emergency Management, State of Victoria",
+   "url": "https://www.parliament.vic.gov.au/4a464c/contentassets/db39d901939c49cea2561d8963f3a6e3/reply_qon_2attacha.-pearce_25102023.pdf",
+   "licence": "CC BY 4.0"
+  },
+  "asthma17": {
+   "title": "Review of response to the thunderstorm asthma event of 21-22 November 2016, Final Report",
+   "publisher": "Inspector-General for Emergency Management, State of Victoria",
+   "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/research-and-reports/t/thunderstorm-asthma-igem-review-final-report-april-2017.pdf",
+   "licence": "CC BY 3.0 AU"
+  },
+  "asthma18": {
+   "title": "Progress Report: Implementation of recommendations from the thunderstorm asthma review, May 2018",
+   "publisher": "Inspector-General for Emergency Management, State of Victoria",
+   "url": "https://www.health.vic.gov.au/sites/default/files/migrated/files/collections/research-and-reports/i/igem-progress-report--implementation-of-recommendations-from-the-review-of-response-to-2016-thunders.pdf",
+   "licence": "CC BY 3.0 AU"
+  },
+  "aidr22": {
+   "title": "Major Incidents Report 2021-22",
+   "publisher": "Australian Institute for Disaster Resilience",
+   "url": "https://www.aidr.org.au/media/9574/aidr_major-incidents-report_2021-22.pdf",
+   "licence": "CC BY 4.0"
+  },
+  "flood25": {
+   "title": "State Emergency Management Plan Flood Sub-Plan, Edition 4, June 2025",
+   "publisher": "State of Victoria (Emergency Management Victoria)",
+   "url": "https://www.ses.vic.gov.au/documents/d/www/semp-flood-sub-plan-edition-4",
+   "licence": "CC BY 4.0"
+  }
+ },
+ "events": [
+  {
+   "key": "asthma2016",
+   "name": "Thunderstorm asthma",
+   "hazard": "health",
+   "start": "2016-11-21",
+   "end": "2016-11-22",
+   "regions": [
+    "North West Metro",
+    "Eastern Metro",
+    "Southern Metro",
+    "Barwon South West"
+   ],
+   "area": "Metropolitan Melbourne and Geelong",
+   "summary": "A sudden surge of people with breathing problems. 9,909 people went to public emergency departments in Melbourne and Geelong over two days, 3,270 more than the week before.",
+   "source": "asthma17",
+   "page": 2
+  },
+  {
+   "key": "fires2019",
+   "name": "2019-20 bushfires",
+   "hazard": "bushfire",
+   "start": "2019-11-01",
+   "end": "2020-02-29",
+   "regions": [
+    "Hume",
+    "Gippsland"
+   ],
+   "area": "North East, Gippsland and Alpine regions",
+   "summary": "More than 1.5 million hectares burned between November 2019 and February 2020. Five people died and about 313 primary residences were lost.",
+   "source": "igem22",
+   "page": 23
+  },
+  {
+   "key": "storm2021jun",
+   "name": "June 2021 storms and floods",
+   "hazard": "storm",
+   "start": "2021-06-09",
+   "end": "2021-06-11",
+   "regions": [
+    "Gippsland"
+   ],
+   "area": "Gippsland, with Traralgon badly affected",
+   "summary": "A complex low brought strong winds, heavy rain and major flooding. People near Traralgon Creek were told to evacuate on 10 June.",
+   "source": "flood25",
+   "page": 44
+  },
+  {
+   "key": "storm2021oct",
+   "name": "October 2021 storms",
+   "hazard": "storm",
+   "start": "2021-10-28",
+   "end": "2021-11-08",
+   "regions": [
+    "Barwon South West",
+    "Grampians",
+    "Loddon Mallee",
+    "Southern Metro",
+    "Eastern Metro",
+    "North West Metro"
+   ],
+   "area": "South-west and western Victoria, and metropolitan Melbourne",
+   "summary": "Over 526,000 households lost power on 29 October, described as the state's biggest single outage. There were 10,563 requests for help.",
+   "source": "aidr22",
+   "page": 30
+  },
+  {
+   "key": "floods2022",
+   "name": "October 2022 floods",
+   "hazard": "flood",
+   "start": "2022-10-06",
+   "end": "2023-01-03",
+   "regions": [
+    "Loddon Mallee",
+    "Hume",
+    "North West Metro"
+   ],
+   "area": "Including Rochester, Echuca, Shepparton-Mooroopna and the Maribyrnong River",
+   "summary": "The emergency ran for 89 days. 64 of 79 council areas were affected and more than 1,500 flood rescues were carried out.",
+   "source": "flood25",
+   "page": 43
+  }
+ ],
+ "notes": [
+  {
+   "key": "f1",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Finish preparation before the season starts",
+   "body": "**Finding:** training in 2018 and 2019 left agencies well placed, but exercises showed gaps.\n\n**Recommended:** complete recruitment, briefings, training, plans and procedures before seasonal events are likely.\n\n**Progress:** all actions complete. The yearly sign-off now also covers cyber, biosecurity and pandemic risks.",
+   "status": "complete",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 13,
+   "tags": [
+    "preparedness",
+    "training"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f2",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Make fuel management law work across land boundaries",
+   "body": "**Finding:** complex and conflicting laws limited fuel reduction by fire agencies and private landholders.\n\n**Recommended:** review the laws and change them where needed.\n\n**Progress:** three actions still open. The legal review moved from December 2022 to July 2023.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 14,
+   "tags": [
+    "fuel management",
+    "legislation"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f4",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "One body to coordinate fuel management",
+   "body": "**Finding:** no common arrangement or single body made land managers and fire agencies plan together.\n\n**Progress:** an Office of Bushfire Risk Management was set up, with an advisory panel of agencies and experts. All actions complete.",
+   "status": "complete",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 14,
+   "tags": [
+    "fuel management",
+    "coordination"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f6",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Use more non-burning fuel treatments",
+   "body": "**Finding:** mechanical treatment had not grown since a 2015-16 commitment, even as safe burning days became fewer.\n\n**Recommended:** do more of it and report on it each year.\n\n**Progress:** 741 km of strategic fuel breaks completed in 2021-22. Three actions still open.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 15,
+   "tags": [
+    "fuel management"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f7",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Better fuel management tools and cultural fire",
+   "body": "**Finding:** there were gaps in the tools and models used for fuel management.\n\n**Progress:** four-year core funding for cultural fire was settled with 10 Traditional Owner groups. All actions complete.",
+   "status": "complete",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 15,
+   "tags": [
+    "fuel management",
+    "traditional owners"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f11",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Review evacuation plans with the community",
+   "body": "**Finding:** the written guidance was thorough, but some people were unhappy with how evacuation went. The most common complaint was poor information about road access.\n\n**Recommended:** Victoria Police review and improve evacuation plans with agencies and communities.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 17,
+   "tags": [
+    "evacuation",
+    "community information"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f11p",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Evacuation: what had been done by 2022",
+   "body": "- Three evacuation exercises with agencies and community members\n- A joint briefing before each summer with the Bureau of Meteorology and fire agencies\n- More staff trained in evacuation and traffic management\n- First trial of an evacuation simulation tool finished\n\n**Still open:** the review of State of Disaster powers, planned for June 2023.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 17,
+   "tags": [
+    "evacuation",
+    "training"
+   ],
+   "link": "f11",
+   "relation": "progress on"
+  },
+  {
+   "key": "f12",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Clear up who does what at regional level",
+   "body": "**Finding:** some people were unsure of roles at the regional tier, and it was underused during the fires.\n\n**Recommended:** review the arrangements for every tier of control and practise them.\n\n**Progress:** regional plans published in November 2020 and the state plan revised in October 2021. Three actions still open.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 17,
+   "tags": [
+    "command and control",
+    "planning"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f14",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Manage fatigue in long emergencies",
+   "body": "**Finding:** the fires put serious strain on people and capability.\n\n**Recommended:** build a new system for deploying people and equipment that takes health and wellbeing into account.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 18,
+   "tags": [
+    "fatigue",
+    "workforce"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f14p",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Fatigue: what had been done by 2022",
+   "body": "- Safety and fatigue was the theme of the 2021-22 pre-season briefings\n- Software to spot health and safety trends across agencies was being tested\n- Research into rostering elsewhere was finished\n\nTwo actions were closed with no further work planned. Two were still open.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 18,
+   "tags": [
+    "fatigue",
+    "workforce"
+   ],
+   "link": "f14",
+   "relation": "progress on"
+  },
+  {
+   "key": "f16",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Work better across state borders",
+   "body": "**Recommended:** work with New South Wales and South Australia on shared operational and resource problems.\n\n**Progress:** Victoria led the move to national warning and fire danger rating systems, so messages match along the border. Four actions still open.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 19,
+   "tags": [
+    "cross-border",
+    "warnings"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f17",
+   "event": "fires2019",
+   "type": "recommendation",
+   "title": "Reach vulnerable people and tourists",
+   "body": "**Finding:** there were few ways to help vulnerable people get and understand emergency information. Tourists may be at more risk because they lack local knowledge.\n\n**Recommended:** make sure information reaches, and is understood by, all Victorians and visitors.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 20,
+   "tags": [
+    "warnings",
+    "vulnerable people",
+    "community information"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "f17p",
+   "event": "fires2019",
+   "type": "progress",
+   "title": "Vulnerable people: what had been done by 2022",
+   "body": "- The Victorian warning rules were updated in August 2021\n- Work on the VicEmergency app and website, to suit people from different language backgrounds, was due by June 2023\n- All 344 satellite community Wi-Fi sites were resolved by August 2022\n\nFive actions were still open.",
+   "status": "in_progress",
+   "as_at": "2022-07-31",
+   "source": "igem22",
+   "page": 20,
+   "tags": [
+    "warnings",
+    "vulnerable people",
+    "telecommunications"
+   ],
+   "link": "f17",
+   "relation": "progress on"
+  },
+  {
+   "key": "a0",
+   "event": "asthma2016",
+   "type": "lesson",
+   "title": "The public got very little warning",
+   "body": "Very little public information, warning or health advice went out on 21 November. The early impact was not fully understood or widely shared, and emergency arrangements were not formally activated or quickly stepped up.\n\n**Lesson:** even basic advice, such as telling people to expect delays, helps them make their own decisions.",
+   "status": "not_stated",
+   "as_at": "2017-04-30",
+   "source": "asthma17",
+   "page": 3,
+   "tags": [
+    "warnings",
+    "community information"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a2",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Link all hospitals in one online system",
+   "body": "**Recommended:** a central online system so hospitals get timely information, including patient numbers and Code Brown activations.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma17",
+   "page": 5,
+   "tags": [
+    "information sharing",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a2p",
+   "event": "asthma2016",
+   "type": "progress",
+   "title": "Hospital system: complete by 2018",
+   "body": "The 2018 follow-up lists this recommendation as **complete**.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 4,
+   "tags": [
+    "information sharing",
+    "health"
+   ],
+   "link": "a2",
+   "relation": "progress on"
+  },
+  {
+   "key": "a4",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Tell all agencies early about a developing incident",
+   "body": "**Recommended:** Emergency Management Victoria leads a process that sends early information to every relevant agency, possibly using alerts from the emergency call service.",
+   "status": "closed",
+   "as_at": "2018-05-31",
+   "source": "asthma17",
+   "page": 5,
+   "tags": [
+    "information sharing",
+    "coordination"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a4p",
+   "event": "asthma2016",
+   "type": "progress",
+   "title": "Early notification: closed, only partly done",
+   "body": "The 2018 follow-up lists this as **closed**. The agency considered its existing notification process robust and planned no changes in response. The inspector said it would keep watching this in future emergencies.",
+   "status": "closed",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 4,
+   "tags": [
+    "information sharing",
+    "coordination"
+   ],
+   "link": "a4",
+   "relation": "progress on"
+  },
+  {
+   "key": "a6",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Scale up early, scale down later",
+   "body": "**Recommended:** take a cautious approach and step up the response early in fast-moving health emergencies. Response levels can always be scaled back.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "command and control",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a8",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Put health warnings on the shared warning platform",
+   "body": "**Recommended:** bring health emergency advice and warnings into the same platform and warning levels used for other emergencies.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 5,
+   "tags": [
+    "warnings",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a10",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Build one live picture from many data sources",
+   "body": "**Recommended:** a technology solution that combines ambulance, weather, hospital, pollen and call data.\n\n**Progress:** listed as ongoing in 2018.",
+   "status": "in_progress",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "information sharing",
+    "technology"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a11",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Monitor pollen and forecast the risk",
+   "body": "**Recommended:** standard pollen monitoring across Victoria, better forecasts, and forecasts that trigger warnings.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "forecasting",
+    "warnings",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "a12",
+   "event": "asthma2016",
+   "type": "recommendation",
+   "title": "Teach the public about thunderstorm asthma",
+   "body": "**Recommended:** a full strategy that includes a public education campaign.\n\n**Progress:** listed as complete in 2018.",
+   "status": "complete",
+   "as_at": "2018-05-31",
+   "source": "asthma18",
+   "page": 6,
+   "tags": [
+    "community information",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "s1",
+   "event": "storm2021jun",
+   "type": "lesson",
+   "title": "What the June 2021 storm review found",
+   "body": "After the June 2021 storms, a learning review named areas to improve:\n\n- weather intelligence\n- command and control when several emergencies happen at once\n- clean-up in affected areas\n- financial support\n\nSome communities were grateful for the support they received.",
+   "status": "not_stated",
+   "as_at": "2022-06-30",
+   "source": "aidr22",
+   "page": 30,
+   "tags": [
+    "command and control",
+    "forecasting",
+    "recovery"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "s2",
+   "event": "storm2021jun",
+   "type": "progress",
+   "title": "Better wind warnings",
+   "body": "The state emergency service and the Bureau of Meteorology were looking at extra triggers for severe wind warnings, including wind direction, how long it lasts and earlier rain.",
+   "status": "in_progress",
+   "as_at": "2022-06-30",
+   "source": "aidr22",
+   "page": 30,
+   "tags": [
+    "forecasting",
+    "warnings"
+   ],
+   "link": "s1",
+   "relation": "follows"
+  },
+  {
+   "key": "s3",
+   "event": "storm2021jun",
+   "type": "progress",
+   "title": "First state to use the national warning system",
+   "body": "Victoria was the first state to adopt the Australian Warning System, with the same warning levels and icons for flood, storm, bushfire, cyclone and heat.",
+   "status": "not_stated",
+   "as_at": "2022-06-30",
+   "source": "aidr22",
+   "page": 30,
+   "tags": [
+    "warnings"
+   ],
+   "link": "s1",
+   "relation": "follows"
+  },
+  {
+   "key": "s4",
+   "event": "storm2021jun",
+   "type": "progress",
+   "title": "Keeping phones working in emergencies",
+   "body": "The Victorian Government was pursuing several ways to make phone networks more resilient, including mobile coverage programs and the Connecting Victoria program.",
+   "status": "in_progress",
+   "as_at": "2022-06-30",
+   "source": "aidr22",
+   "page": 30,
+   "tags": [
+    "telecommunications"
+   ],
+   "link": "s1",
+   "relation": "follows"
+  },
+  {
+   "key": "s5",
+   "event": "storm2021oct",
+   "type": "lesson",
+   "title": "June lessons were used in October",
+   "body": "When storms hit again in October 2021, many of the issues found in June were addressed. Interstate crews were deployed quickly, agencies worked together at local command points, and generators were rolled out through an improved process.",
+   "status": "not_stated",
+   "as_at": "2022-06-30",
+   "source": "aidr22",
+   "page": 30,
+   "tags": [
+    "coordination",
+    "power outage"
+   ],
+   "link": "s1",
+   "relation": "applies"
+  },
+  {
+   "key": "w1",
+   "event": "floods2022",
+   "type": "lesson",
+   "title": "Local water rescue cells speed up rescues",
+   "body": "Rescue cells set up close to the flooding were first tried in October 2022, and sped up water rescue in a large flood.",
+   "status": "not_stated",
+   "as_at": "2025-06-30",
+   "source": "flood25",
+   "page": 34,
+   "tags": [
+    "rescue",
+    "coordination"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "w1p",
+   "event": "floods2022",
+   "type": "progress",
+   "title": "Rescue cells are now in the state flood plan",
+   "body": "The 2025 flood plan says controllers can suggest rescue cells near likely rescue areas. Victoria Police decides whether to set them up, and the plan lists the people each cell should include.",
+   "status": "not_stated",
+   "as_at": "2025-06-30",
+   "source": "flood25",
+   "page": 33,
+   "tags": [
+    "rescue",
+    "planning"
+   ],
+   "link": "w1",
+   "relation": "follows"
+  },
+  {
+   "key": "w2",
+   "event": "floods2022",
+   "type": "lesson",
+   "title": "Power outages put life support customers at risk",
+   "body": "Floods can cause long, widespread outages. People who rely on ventilators or other medical devices are among those most at risk. The plan has the health department work with partners to support them.",
+   "status": "not_stated",
+   "as_at": "2025-06-30",
+   "source": "flood25",
+   "page": 34,
+   "tags": [
+    "vulnerable people",
+    "power outage",
+    "health"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "w3",
+   "event": "floods2022",
+   "type": "lesson",
+   "title": "The scale of the October 2022 response",
+   "body": "- 20,062 requests for help\n- 147 of 150 state emergency service units took part\n- 976 properties could not be lived in\n- 4,419 km of public roads and 12,230 agricultural properties affected",
+   "status": "not_stated",
+   "as_at": "2025-06-30",
+   "source": "flood25",
+   "page": 43,
+   "tags": [
+    "response",
+    "recovery"
+   ],
+   "link": null,
+   "relation": null
+  }
+ ],
+ "link_only": [
+  {
+   "name": "Black Saturday bushfires",
+   "hazard": "bushfire",
+   "start": "2009-02-07",
+   "url": "https://apo.org.au/node/31048",
+   "why": "Link only: the follow-up report has no open licence."
+  }
+ ]
+}

@@ -1,0 +1,237 @@
+// Replies are read as plain JSON here, and each test checks the fields it uses.
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-argument, @typescript-eslint/require-await */
+import { randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import type { AddressInfo } from 'node:net';
+import type { Server } from 'node:http';
+import { PGlite } from '@electric-sql/pglite';
+import { vector } from '@electric-sql/pglite-pgvector';
+import express from 'express';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { redact } from './lib/log';
+import { chunkText, NOT_COVERED, resolveCitations, type Passage } from './lib/rag';
+import { SCHEMA } from './lib/schema';
+import { seedDatabase, type Seed } from './lib/seed';
+import type { ChatTurn } from './lib/types';
+import { setupNotesRoutes } from './routes/notes-routes';
+
+// A real Postgres engine in memory, with stand-in models, so tests never touch the live database.
+const db = new PGlite({ extensions: { vector } });
+const query = async (text: string, params?: unknown[]) => ({
+  rows: (await db.query<Record<string, unknown>>(text, params)).rows,
+});
+let embedFails = false;
+const embed = async (texts: string[]) => {
+  if (embedFails) throw new Error('model offline');
+  return texts.map((t) => {
+    const v = new Array<number>(1024).fill(0.0001);
+    for (const word of t.toLowerCase().match(/[a-z]{4,}/g) ?? []) {
+      let h = 7;
+      for (const c of word) h = (h * 31 + c.charCodeAt(0)) % 1024;
+      v[h] += 1;
+    }
+    return v;
+  });
+};
+let lastPrompt: ChatTurn[] = [];
+let reply = 'A fact [1].';
+const chat = async (messages: ChatTurn[]) => {
+  lastPrompt = messages;
+  return reply;
+};
+const seed = JSON.parse(readFileSync(new URL('../data/seed.json', import.meta.url), 'utf8')) as Seed;
+
+let http: Server;
+let base = '';
+
+async function call(method: string, path: string, body?: unknown): Promise<{ status: number; body: any }> {
+  const res = await fetch(base + path, {
+    method,
+    headers: { 'content-type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const raw = await res.text();
+  return { status: res.status, body: raw ? JSON.parse(raw) : null };
+}
+const prompt = () => lastPrompt[lastPrompt.length - 1]?.content ?? '';
+const ask = (question: string, chatId = randomUUID()) => call('POST', '/api/ask', { chatId, question });
+
+beforeAll(async () => {
+  vi.spyOn(console, 'log').mockImplementation(() => {});
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+  for (const statement of SCHEMA) await query(statement);
+  await seedDatabase({ query, embed }, seed);
+  const app = express();
+  app.use(express.json());
+  setupNotesRoutes(app, { query, embed, chat });
+  http = app.listen(0);
+  base = `http://127.0.0.1:${(http.address() as AddressInfo).port}`;
+}, 60_000);
+afterAll(async () => {
+  http.close();
+  await db.close();
+});
+
+describe('seed notes', () => {
+  it('loads every note with a source, page, licence and date', async () => {
+    const { body } = await call('GET', '/api/notes');
+    expect(body).toHaveLength(seed.notes.length);
+    for (const n of body) {
+      expect(n.source_url).toMatch(/^https:/);
+      expect(n.source_page).toBeTruthy();
+      expect(n.licence).toMatch(/^CC BY/);
+      expect(n.as_at).toMatch(/^\d{4}-\d\d-\d\d$/);
+      expect(n.searchable).toBe(true);
+    }
+  });
+  it('can run twice without duplicates or overwriting an edit', async () => {
+    const { rows } = await query(`SELECT id::int, title FROM app.notes WHERE key = 'f4'`);
+    await query(`UPDATE app.notes SET title = 'Edited by user' WHERE key = 'f4'`);
+    expect(await seedDatabase({ query, embed }, seed)).toEqual({ notesAdded: 0 });
+    expect((await call('GET', `/api/notes/${Number(rows[0].id)}`)).body.title).toBe('Edited by user');
+    await query(`UPDATE app.notes SET title = $1 WHERE key = 'f4'`, [rows[0].title]);
+  });
+});
+
+describe('notes', () => {
+  it('creates, reads, updates and deletes', async () => {
+    const made = await call('POST', '/api/notes', {
+      title: 'Sirens',
+      body: '**Loud**',
+      tags: ['Warnings', 'warnings', 'new tag'],
+    });
+    expect(made.status).toBe(201);
+    expect(made.body.tags).toEqual(['new tag', 'warnings']);
+    const id = made.body.id;
+    const saved = await call('PUT', `/api/notes/${id}`, { title: 'Sirens 2', body: 'x', priority: 'high', tags: [] });
+    expect(saved.body).toMatchObject({ title: 'Sirens 2', priority: 'high', tags: [], edited: false });
+    expect((await call('GET', '/api/notes')).body[0].id).toBe(id);
+    expect((await call('DELETE', `/api/notes/${id}`)).status).toBe(204);
+    expect((await call('GET', `/api/notes/${id}`)).status).toBe(404);
+  });
+  it('rejects bad input with a clear message', async () => {
+    expect((await call('POST', '/api/notes', { title: '  ' })).body.error).toBe('Give the note a title.');
+    expect((await call('POST', '/api/notes', { title: 'a', source_url: 'javascript:alert(1)' })).status).toBe(400);
+    expect((await call('GET', '/api/notes/abc')).status).toBe(400);
+  });
+  it('marks a sourced note as edited only when its content changes', async () => {
+    const { rows } = await query(`SELECT id::int FROM app.notes WHERE key = 's5'`);
+    const { body: n } = await call('GET', `/api/notes/${Number(rows[0].id)}`);
+    expect((await call('PUT', `/api/notes/${n.id}`, { ...n, priority: 'high' })).body.edited).toBe(false);
+    expect((await call('PUT', `/api/notes/${n.id}`, { ...n, body: 'changed' })).body.edited).toBe(true);
+  });
+  it('shows links from both sides', async () => {
+    const { rows } = await query(`SELECT key, id::int FROM app.notes WHERE key IN ('f11','f11p') ORDER BY key`);
+    const rec = await call('GET', `/api/notes/${Number(rows[0].id)}`);
+    const progress = await call('GET', `/api/notes/${Number(rows[1].id)}`);
+    expect(rec.body.links[0]).toMatchObject({ direction: 'in', note_id: rows[1].id, relation: 'progress on' });
+    expect(progress.body.links[0]).toMatchObject({ direction: 'out', note_id: rows[0].id });
+    expect((await call('POST', `/api/notes/${Number(rows[0].id)}/links`, { to_id: rows[0].id })).status).toBe(400);
+  });
+  it('tracks time and keeps one running timer per note', async () => {
+    const { body: n } = await call('POST', '/api/notes', { title: 'Timed' });
+    await call('POST', `/api/notes/${n.id}/timer`, { action: 'start' });
+    const again = await call('POST', `/api/notes/${n.id}/timer`, { action: 'start' });
+    expect(again.body.timer_started_at).toBeTruthy();
+    await query(`UPDATE app.time_entries SET started_at = now() - interval '90 seconds' WHERE note_id = $1`, [n.id]);
+    const stopped = await call('POST', `/api/notes/${n.id}/timer`, { action: 'stop' });
+    expect(stopped.body.timer_started_at).toBeNull();
+    expect(stopped.body.seconds_spent).toBeGreaterThanOrEqual(90);
+    await call('DELETE', `/api/notes/${n.id}`);
+  });
+});
+
+describe('assistant', () => {
+  it('finds a note as soon as it is saved, uses the new text after an edit, and forgets it after a delete', async () => {
+    const { body: n } = await call('POST', '/api/notes', {
+      title: 'Zebracorn drill',
+      body: 'The zebracorn drill lasted seven hours.',
+    });
+    const first = await ask('How long was the zebracorn drill?');
+    expect(prompt()).toContain('seven hours');
+    expect(first.body.citations[0]).toMatchObject({ noteId: n.id, number: 1 });
+    await call('PUT', `/api/notes/${n.id}`, {
+      title: 'Zebracorn drill',
+      body: 'The zebracorn drill lasted nine hours.',
+    });
+    await ask('How long was the zebracorn drill?');
+    expect(prompt()).toContain('nine hours');
+    expect(prompt()).not.toContain('seven hours');
+    await call('DELETE', `/api/notes/${n.id}`);
+    await ask('How long was the zebracorn drill?');
+    expect(prompt()).not.toContain('nine hours');
+  });
+  it('keeps the edit but hides the old passage when the model is offline, then recovers', async () => {
+    const { body: n } = await call('POST', '/api/notes', { title: 'Quokkafest', body: 'quokkafest opened monday' });
+    embedFails = true;
+    const saved = await call('PUT', `/api/notes/${n.id}`, { title: 'Quokkafest', body: 'quokkafest opened friday' });
+    expect(saved.status).toBe(200);
+    expect(saved.body).toMatchObject({ body: 'quokkafest opened friday', searchable: false });
+    expect((await call('POST', `/api/notes/${n.id}/reindex`)).status).toBe(503);
+    embedFails = false;
+    await ask('When did quokkafest open?');
+    expect(prompt()).not.toContain('monday');
+    expect((await call('POST', `/api/notes/${n.id}/reindex`)).body.searchable).toBe(true);
+    await call('DELETE', `/api/notes/${n.id}`);
+  });
+  it('says so when the notes do not cover a question, including when the model gives no source', async () => {
+    for (const r of [NOT_COVERED, 'Paris is the capital.', 'Made up [99].']) {
+      reply = r;
+      expect((await ask('What is the capital of France?')).body).toEqual({
+        answer: NOT_COVERED,
+        covered: false,
+        citations: [],
+      });
+    }
+    reply = 'A fact [1].';
+  });
+  it('remembers the conversation', async () => {
+    const chatId = randomUUID();
+    await ask('What did the evacuation review find?', chatId);
+    await ask('What about later?', chatId);
+    expect(lastPrompt.map((m) => m.role)).toEqual(['system', 'user', 'assistant', 'user']);
+    expect((await call('GET', `/api/chat/${chatId}`)).body).toHaveLength(4);
+  });
+});
+
+describe('region briefing', () => {
+  it('sorts existing notes, saves as a linked note, and the assistant can use it at once', async () => {
+    const { body: b } = await call('GET', '/api/briefings/Gippsland');
+    expect(b.events.map((e: { name: string }) => e.name)).toEqual(['2019-20 bushfires', 'June 2021 storms and floods']);
+    expect(b.open.every((n: { status: string }) => n.status === 'in_progress')).toBe(true);
+    expect(b.open.length).toBeGreaterThan(3);
+    const saved = await call('POST', '/api/briefings/Gippsland');
+    expect(saved.status).toBe(201);
+    expect(saved.body.tags).toEqual(['briefing', 'gippsland']);
+    expect(saved.body.links).toHaveLength(b.open.length + b.fixed.length + b.closed.length + b.lessons.length);
+    expect(saved.body.body).toContain('## Still open at the last report');
+    expect(saved.body.searchable).toBe(true);
+    await ask('Gippsland briefing');
+    expect(prompt()).toContain('Gippsland briefing');
+    await call('DELETE', `/api/notes/${saved.body.id}`);
+  });
+  it('rejects a region that does not exist', async () => {
+    expect((await call('GET', '/api/briefings/Tasmania')).status).toBe(404);
+  });
+});
+
+describe('helpers', () => {
+  it('splits long text without losing words', () => {
+    const words = Array.from({ length: 600 }, (_, i) => `word${i}`).join(' ');
+    const chunks = chunkText(`${words}\n\nlast`);
+    expect(chunks.every((c) => c.length <= 900)).toBe(true);
+    expect(chunks.join(' ').split(/\s+/)).toEqual([...words.split(' '), 'last']);
+    expect(chunkText('')).toEqual([]);
+  });
+  it('renumbers citations in reading order and drops unknown ones', () => {
+    const p = [1, 2, 3].map((i) => ({ noteId: i, title: `n${i}` }) as Passage);
+    const r = resolveCitations('First [3]. Second [1, 3]. Third [8].', p);
+    expect(r.answer).toBe('First [1]. Second [2][1]. Third.');
+    expect(r.citations.map((c) => c.noteId)).toEqual([3, 1]);
+  });
+  it('keeps credentials out of the logs', () => {
+    const out = redact('postgresql://u:p@h/db Bearer abc.def dapi1234567890abcdef password=hunter2');
+    expect(out).not.toMatch(/u:p|abc\.def|1234567890|hunter2/);
+  });
+});

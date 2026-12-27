@@ -1,0 +1,24 @@
+# Build log
+
+Who did what, for the community post. Prompts are Vivek's own words, spelling included.
+
+## Agents
+- Quest 4 app and database permission fix: Claude Code
+- Quest 5 plan, build, tests and deployment: Claude, working on the project folder through the desktop app, with Vivek setting the direction
+
+## Round 1: plan
+Prompts:
+- "I am thinking of emergency ED in hospital or emergency management team operations who take emergency calls. Also something like Disaster planning team for bushfire management"
+- "what emergencies do we have in victoria?"
+- "we need to take open data so this has to be something real"
+- "we could introduce map and show timeline of the emergencies"
+- "ensure we have good open source data that can be used"
+
+Result: `PLAN.md`. Sources were kept or dropped based on their licence.
+
+## Round 2: improve the plan
+Prompt:
+- "we need a strong winning theme. a hero such as map which help. and satisfy all requirements. a real world scenario has option to win. we need to think like what most have not done."
+- "check out the rules they are saying the built in agents need to build using the plan and iterate?"
+
+Result: the `plans/` folder, using `RAG_TEMPLATE.md` for the assistant. The map became the first screen, and the region briefing was added.

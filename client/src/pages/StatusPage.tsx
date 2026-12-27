@@ -1,0 +1,66 @@
+import { Link } from 'react-router';
+import { Problem } from '../components/bits';
+import { formatDate, type EventItem, type Note, type Status } from '../lib/api';
+import { useLoad } from '../lib/useLoad';
+
+const COLUMNS: [Status, string][] = [
+  ['in_progress', 'Still open'],
+  ['complete', 'Complete'],
+  ['closed', 'Closed, no more work planned'],
+];
+
+export function StatusPage() {
+  const { data, error, reload } = useLoad<[EventItem[], Note[]]>('/api/events', '/api/notes');
+  if (error) return <Problem message={error} retry={reload} />;
+  if (!data) return <p className="quiet">Loading the status board</p>;
+  const recommendations = data[1].filter((n) => n.type === 'recommendation');
+  const events = data[0].filter((e) => recommendations.some((n) => n.event_id === e.id)).reverse();
+  return (
+    <div className="status-page">
+      <h1>Status board</h1>
+      <p className="lead">
+        Recommendations in these notes, by what the last report said. These are a selection, not every recommendation
+        made, and work may have finished since.
+      </p>
+      {events.map((e) => {
+        const mine = recommendations.filter((n) => n.event_id === e.id);
+        const dates = [...new Set(mine.map((n) => formatDate(n.as_at)).filter(Boolean))];
+        return (
+          <section key={e.id}>
+            <h2>{e.name}</h2>
+            <p className="quiet">{dates.length ? `Status at ${dates.join(' and ')}` : 'No status date given'}</p>
+            <div className="bar" aria-hidden="true">
+              {COLUMNS.map(([s]) => {
+                const count = mine.filter((n) => n.status === s).length;
+                return count ? <span key={s} className={`bar-${s}`} style={{ flexGrow: count }} /> : null;
+              })}
+            </div>
+            <div className="columns">
+              {COLUMNS.map(([s, label]) => {
+                const list = mine.filter((n) => n.status === s);
+                return (
+                  <div key={s}>
+                    <h3 className={`status status-${s}`}>
+                      <span className="status-dot" aria-hidden="true" /> {label}{' '}
+                      <span className="count">{list.length}</span>
+                    </h3>
+                    <ul className="lines">
+                      {list.map((n) => (
+                        <li key={n.id}>
+                          <Link to={`/notes/${n.id}`}>{n.title}</Link>
+                          {n.priority ? (
+                            <span className={`priority priority-${n.priority}`}>{n.priority} priority</span>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
