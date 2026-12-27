@@ -87,3 +87,8 @@ Result:
 
 - "this should say what this map is about and provide hint to hover the map and click": the map now has a heading that changes with the view, and a hint.
 - "instead of Is Victoria ready for the next disaster? should it be is Victoria ready for next emergency.. Victoria emergency preparedness analysis?": both used. The question is now the headline and the second phrase says what the page is.
+
+## Round 12: the map leads
+Prompt: "need to rethink the layout for this .. map is the hero"
+
+Result: the map and timeline now fill the first screen. The question, the answer and the progress bar sit on the left, and details open on the right. The supporting lists moved below. On phones the map comes before the numbers.

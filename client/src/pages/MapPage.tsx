@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Problem, StatusMark } from '../components/bits';
 import { HazardIcon } from '../components/HazardIcon';
-import { Takeaway } from '../components/Takeaway';
+import { Evidence, FixBar } from '../components/Takeaway';
 import { VictoriaMap, type MapView, type RegionInfo } from '../components/VictoriaMap';
 import map from '../data/regions.json';
 import {
@@ -74,194 +74,202 @@ export function MapPage() {
   }
 
   return (
-    <div className="map-page">
-      <div className="map-head">
-        <h1>Is Victoria ready for the next emergency?</h1>
-        <p>Not fully. Most promised fixes are done, but 11 are still open, and phones and power keep failing.</p>
-        <p className="what-this-is">
-          Emergency preparedness analysis for Victoria, built from official public reports.
-        </p>
-      </div>
-      <Takeaway events={data[0]} notes={data[1]} />
-      <div className="map-title">
-        <h2>
-          {view === 'work' ? 'Where promised work is still open' : 'Where emergencies hit Victoria, 2009 to 2026'}
-        </h2>
-        <p>
-          <span className="for-mouse">
-            Point to a region to see {view === 'work' ? 'how much is open' : 'what hit it'}, then click it for a full
-            briefing.
-          </span>
-          <span className="for-touch">Tap a region for its full briefing.</span>
-          {view === 'work' ? '' : ' Press Play to go through the years.'}
-        </p>
-      </div>
-      <section className="map-card" aria-label="Map and timeline">
-        <div className="view-switch" role="group" aria-label="What the map shows">
-          <button type="button" aria-pressed={view === 'emergencies'} onClick={() => setView('emergencies')}>
-            Emergencies
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === 'work'}
-            onClick={() => {
-              setView('work');
-              setPlaying(false);
-            }}
-          >
-            Work still open
-          </button>
+    <>
+      <div className="stage">
+        <div className="stage-say">
+          <h1>Is Victoria ready for the next emergency?</h1>
+          <p className="verdict">
+            Not fully. Most promised fixes are done, but 11 are still open, and phones and power keep failing.
+          </p>
+          <p className="quiet about-line">
+            Emergency preparedness analysis for Victoria, built from official public reports.
+          </p>
+          <FixBar />
+          <div className="controls">
+            <div className="view-switch" role="group" aria-label="What the map shows">
+              <button type="button" aria-pressed={view === 'emergencies'} onClick={() => setView('emergencies')}>
+                Emergencies
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'work'}
+                onClick={() => {
+                  setView('work');
+                  setPlaying(false);
+                }}
+              >
+                Work still open
+              </button>
+            </div>
+            <div className="filters" role="group" aria-label="Type of emergency">
+              {(['all', 'bushfire', 'flood', 'storm', 'health'] as const).map((h) => (
+                <button
+                  key={h}
+                  type="button"
+                  className="filter"
+                  aria-pressed={hazard === h}
+                  onClick={() => {
+                    setHazard(h);
+                    setChosen(null);
+                    setPlaying(false);
+                  }}
+                >
+                  {h === 'all' ? null : <HazardIcon hazard={h} size={18} className={`hazard-icon hazard-${h}`} />}
+                  {h === 'all' ? 'All' : HAZARDS[h]}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
-        <div className="filters" role="group" aria-label="Type of emergency">
-          {(['all', 'bushfire', 'flood', 'storm', 'health'] as const).map((h) => (
-            <button
-              key={h}
-              type="button"
-              className="filter"
-              aria-pressed={hazard === h}
-              onClick={() => {
-                setHazard(h);
-                setChosen(null);
+        <section className="stage-map" aria-label="Map and timeline">
+          <h2>
+            {view === 'work' ? 'Where promised work is still open' : 'Where emergencies hit Victoria, 2009 to 2026'}
+          </h2>
+          <p>
+            <span className="for-mouse">
+              Point to a region to see {view === 'work' ? 'how much is open' : 'what hit it'}, then click it for a full
+              briefing.
+            </span>
+            <span className="for-touch">Tap a region for its full briefing.</span>
+            {view === 'work' ? '' : ' Press Play to go through the years.'}
+          </p>
+          <div className="map-space">
+            <VictoriaMap
+              view={view}
+              info={info}
+              hit={hit}
+              past={past}
+              selected={region}
+              onSelect={(name) => {
+                setRegion(name);
                 setPlaying(false);
               }}
-            >
-              {h === 'all' ? null : <HazardIcon hazard={h} size={18} className={`hazard-icon hazard-${h}`} />}
-              {h === 'all' ? 'All' : HAZARDS[h]}
-            </button>
-          ))}
-        </div>
-        <VictoriaMap
-          view={view}
-          info={info}
-          hit={hit}
-          past={past}
-          selected={region}
-          onSelect={(name) => {
-            setRegion(name);
-            setPlaying(false);
-          }}
-        />
+            />
 
-        {view === 'work' ? (
-          <div className="legend">
-            <span className="key">
-              <span className="work-many" /> 5 or more still open
-            </span>
-            <span className="key">
-              <span className="work-some" /> 1 to 4 still open
-            </span>
-            <span className="key">
-              <span className="work-done" /> None still open
-            </span>
-            <span className="key">
-              <span className="work-none" /> No recommendations here
-            </span>
-            <p className="quiet">
-              The ring shows recommendations still open (amber), complete (green) and closed (grey) at the last report.
-              Most were made for the whole state, so the same one can count in several regions.
-            </p>
-          </div>
-        ) : (
-          <>
-            <span className="key quiet">
-              <span className="earlier" /> Hit by an earlier one
-            </span>
-            <div className="timeline-bar">
-              <button type="button" className="button button-main" onClick={togglePlay} disabled={events.length < 2}>
-                {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-                {playing ? 'Pause' : 'Play'}
-              </button>
-              <ol className="timeline">
-                {events.map((e, i) => (
-                  <li key={e.id}>
-                    <button
-                      type="button"
-                      className={`marker hazard-${e.hazard} ${i === position ? 'is-now' : ''}`}
-                      onClick={() => pickEvent(e.id)}
-                      aria-pressed={i === position}
-                      aria-label={`${e.name}, ${formatMonth(e.start_date)}`}
-                      title={`${e.name}, ${formatMonth(e.start_date)}`}
-                    >
-                      <HazardIcon hazard={e.hazard} size={17} />
-                    </button>
-                    <span className="tick">{e.start_date.slice(0, 4)}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </>
-        )}
-      </section>
-
-      <section className="detail-side">
-        <label className="field region-picker">
-          Region briefing
-          <select value={region ?? ''} onChange={(e) => setRegion(e.target.value || null)}>
-            <option value="">Choose a region</option>
-            {REGION_NAMES.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-        {region ? (
-          <BriefingPanel key={region} region={region} />
-        ) : view === 'work' ? (
-          <OpenWork notes={data[1].filter((n) => events.some((e) => e.id === n.event_id))} />
-        ) : (
-          <article aria-live="polite">
-            <p className="quiet">
-              {formatMonth(event.start_date)}
-              {event.end_date && formatMonth(event.end_date) !== formatMonth(event.start_date)
-                ? ` to ${formatMonth(event.end_date)}`
-                : ''}
-            </p>
-            <h2 className="event-name">
-              <span className={`event-badge hazard-${event.hazard}`}>
-                <HazardIcon hazard={event.hazard} size={20} />
+            {view === 'work' ? null : (
+              <span className="key quiet">
+                <span className="earlier" /> Hit by an earlier one
               </span>
-              {event.name}
-            </h2>
-            {event.area ? <p className="area">{event.area}</p> : null}
-            <p>{event.summary}</p>
-            {event.source_url ? (
-              <p className="source">
-                <a href={event.source_url} target="_blank" rel="noopener noreferrer">
-                  {event.source_title ?? 'Read the follow-up report'}
-                </a>
-                {event.source_page ? `, page ${event.source_page}` : ''}
+            )}
+          </div>
+          {view === 'work' ? (
+            <div className="legend">
+              <span className="key">
+                <span className="work-many" /> 5 or more still open
+              </span>
+              <span className="key">
+                <span className="work-some" /> 1 to 4 still open
+              </span>
+              <span className="key">
+                <span className="work-done" /> None still open
+              </span>
+              <span className="key">
+                <span className="work-none" /> No recommendations here
+              </span>
+              <p className="quiet">
+                The ring shows recommendations still open (amber), complete (green) and closed (grey) at the last
+                report. Most were made for the whole state, so the same one can count in several regions.
               </p>
-            ) : null}
-            {recommendations.length ? (
-              <>
-                <h3>What was recommended</h3>
-                <ul className="lines">
-                  {recommendations.map((n) => (
-                    <li key={n.id}>
-                      <Link to={`/notes/${n.id}`}>{n.title}</Link>
-                      <StatusMark status={n.status} asAt={formatMonth(n.as_at)} />
+            </div>
+          ) : (
+            <>
+              <div className="timeline-bar">
+                <button type="button" className="button button-main" onClick={togglePlay} disabled={events.length < 2}>
+                  {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+                  {playing ? 'Pause' : 'Play'}
+                </button>
+                <ol className="timeline">
+                  {events.map((e, i) => (
+                    <li key={e.id}>
+                      <button
+                        type="button"
+                        className={`marker hazard-${e.hazard} ${i === position ? 'is-now' : ''}`}
+                        onClick={() => pickEvent(e.id)}
+                        aria-pressed={i === position}
+                        aria-label={`${e.name}, ${formatMonth(e.start_date)}`}
+                        title={`${e.name}, ${formatMonth(e.start_date)}`}
+                      >
+                        <HazardIcon hazard={e.hazard} size={17} />
+                      </button>
+                      <span className="tick">{e.start_date.slice(0, 4)}</span>
                     </li>
                   ))}
-                </ul>
-              </>
-            ) : null}
-            {eventNotes.some((n) => n.type === 'lesson') ? (
-              <>
-                <h3>What was learned</h3>
-                <ul className="lines">
-                  {eventNotes
-                    .filter((n) => n.type === 'lesson')
-                    .map((n) => (
+                </ol>
+              </div>
+            </>
+          )}
+        </section>
+        <section className="stage-side" aria-label="Details">
+          <label className="field region-picker">
+            Region briefing
+            <select value={region ?? ''} onChange={(e) => setRegion(e.target.value || null)}>
+              <option value="">Choose a region</option>
+              {REGION_NAMES.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+          </label>
+          {region ? (
+            <BriefingPanel key={region} region={region} />
+          ) : view === 'work' ? (
+            <OpenWork notes={data[1].filter((n) => events.some((e) => e.id === n.event_id))} />
+          ) : (
+            <article aria-live="polite">
+              <p className="quiet">
+                {formatMonth(event.start_date)}
+                {event.end_date && formatMonth(event.end_date) !== formatMonth(event.start_date)
+                  ? ` to ${formatMonth(event.end_date)}`
+                  : ''}
+              </p>
+              <h2 className="event-name">
+                <span className={`event-badge hazard-${event.hazard}`}>
+                  <HazardIcon hazard={event.hazard} size={20} />
+                </span>
+                {event.name}
+              </h2>
+              {event.area ? <p className="area">{event.area}</p> : null}
+              <p>{event.summary}</p>
+              {event.source_url ? (
+                <p className="source">
+                  <a href={event.source_url} target="_blank" rel="noopener noreferrer">
+                    {event.source_title ?? 'Read the follow-up report'}
+                  </a>
+                  {event.source_page ? `, page ${event.source_page}` : ''}
+                </p>
+              ) : null}
+              {recommendations.length ? (
+                <>
+                  <h3>What was recommended</h3>
+                  <ul className="lines">
+                    {recommendations.map((n) => (
                       <li key={n.id}>
                         <Link to={`/notes/${n.id}`}>{n.title}</Link>
+                        <StatusMark status={n.status} asAt={formatMonth(n.as_at)} />
                       </li>
                     ))}
-                </ul>
-              </>
-            ) : null}
-          </article>
-        )}
-      </section>
-    </div>
+                  </ul>
+                </>
+              ) : null}
+              {eventNotes.some((n) => n.type === 'lesson') ? (
+                <>
+                  <h3>What was learned</h3>
+                  <ul className="lines">
+                    {eventNotes
+                      .filter((n) => n.type === 'lesson')
+                      .map((n) => (
+                        <li key={n.id}>
+                          <Link to={`/notes/${n.id}`}>{n.title}</Link>
+                        </li>
+                      ))}
+                  </ul>
+                </>
+              ) : null}
+            </article>
+          )}
+        </section>
+      </div>
+      <Evidence events={data[0]} notes={data[1]} />
+    </>
   );
 }
 
@@ -276,6 +284,7 @@ function OpenWork({ notes }: { notes: Note[] }) {
       ) : (
         <p>
           {open.length} of {recommendations.length} recommendations in these notes were still open at the last report.
+          The 11 promised fixes are a separate count: single actions from the 2019-20 fires only.
         </p>
       )}
       <ul className="lines">
