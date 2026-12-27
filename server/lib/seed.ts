@@ -12,7 +12,7 @@ interface SeedEvent {
   name: string;
   hazard: string;
   start: string;
-  end: string;
+  end: string | null;
   regions: string[];
   area: string;
   summary: string;

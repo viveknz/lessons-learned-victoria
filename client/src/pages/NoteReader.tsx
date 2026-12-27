@@ -177,6 +177,28 @@ function TimeTracker({ note, onChange }: { note: Note; onChange: (action: 'start
   );
 }
 
+/** Notes with a similar meaning that are not linked yet. A person decides whether to link them. */
+function SimilarNotes({ id, onAdd }: { id: number; onAdd: (to: number) => void }) {
+  const { data } = useLoad<[{ id: number; title: string; event_name: string | null }[]]>(`/api/notes/${id}/similar`);
+  if (!data?.[0].length) return null;
+  return (
+    <div className="similar">
+      <h4>Might be related</h4>
+      <ul className="lines">
+        {data[0].map((n) => (
+          <li key={n.id} className="link-line">
+            <Link to={`/notes/${n.id}`}>{n.title}</Link>
+            {n.event_name ? <span className="quiet">{n.event_name}</span> : null}
+            <button type="button" className="button" aria-label={`Link ${n.title}`} onClick={() => onAdd(n.id)}>
+              Link
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Links({
   note,
   notes,
@@ -207,6 +229,7 @@ function Links({
           </li>
         ))}
       </ul>
+      <SimilarNotes key={`${note.id}-${links.length}`} id={note.id} onAdd={(to) => onAdd(to, 'related to')} />
       <form
         className="tool-row"
         onSubmit={(e) => {

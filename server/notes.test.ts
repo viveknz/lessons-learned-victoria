@@ -205,6 +205,28 @@ describe('assistant', () => {
     await ask('Which evacuation work is still open for Gippsland?');
     expect(prompt()).toMatch(/Regions hit: .*Gippsland/);
   });
+  it('takes totals from the database, and points the source at the status board', async () => {
+    reply = 'There are 33 recommendations [1].';
+    const { body } = await ask('How many recommendations are still open?');
+    expect(prompt()).toContain('All recommendations with a status: 33. 13 still open, 18 complete, 2 closed.');
+    expect(prompt()).toContain('COVID-19 pandemic: no recommendations with a published status');
+    expect(body.citations[0]).toMatchObject({ noteId: 0, title: 'Status board' });
+    await ask('What was learned about warnings?');
+    expect(prompt()).not.toContain('Exact counts');
+    reply = 'A fact [1].';
+  });
+  it('suggests similar notes until they are linked', async () => {
+    const all = (await call('GET', '/api/notes')).body;
+    const id = all.find((n: any) => n.key === 'v3').id;
+    const before = (await call('GET', `/api/notes/${id}/similar`)).body;
+    expect(before).toHaveLength(3);
+    expect(before.map((n: any) => n.id)).not.toContain(id);
+    const added = await call('POST', `/api/notes/${id}/links`, { to_id: before[0].id, relation: 'related to' });
+    const after = (await call('GET', `/api/notes/${id}/similar`)).body;
+    expect(after.map((n: any) => n.id)).not.toContain(before[0].id);
+    const link = added.body.links.find((l: any) => l.note_id === before[0].id);
+    await call('DELETE', `/api/links/${link.id}`);
+  });
   it('remembers the conversation', async () => {
     const chatId = randomUUID();
     await ask('What did the evacuation review find?', chatId);
@@ -220,6 +242,7 @@ describe('region briefing', () => {
     expect(b.events.map((e: { name: string }) => e.name)).toEqual([
       'Black Saturday bushfires',
       '2019-20 bushfires',
+      'COVID-19 pandemic',
       'June 2021 storms and floods',
       'February 2024 fires and storms',
       'January 2026 bushfires',
@@ -256,6 +279,7 @@ describe('helpers', () => {
     const r = resolveCitations('First [3]. Second [1, 3]. Third [8].', p);
     expect(r.answer).toBe('First [1]. Second [2][1]. Third.');
     expect(r.citations.map((c) => c.noteId)).toEqual([3, 1]);
+    expect(resolveCitations('Same【2】.', p).answer).toBe('Same[1].');
   });
   it('keeps credentials out of the logs', () => {
     const out = redact('postgresql://u:p@h/db Bearer abc.def dapi1234567890abcdef password=hunter2');

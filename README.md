@@ -1,13 +1,15 @@
 # Lessons Learned Victoria
 
-After a disaster, a report says what should be fixed. This app shows what was learned from past emergencies in Victoria, Australia, and what the last report said about each fix.
+After an emergency, a report says what should be fixed. This app shows what was learned from past emergencies in Victoria, Australia, and what the last report said about each fix.
 
 Built for Databricks AppQuest Quest 5, on top of the Quest 4 to-do app. **Planning and learning aid. Not for emergency warnings.** For live warnings use [VicEmergency](https://emergency.vic.gov.au).
 
 ## What's in it
 - Map and timeline, region briefings, status board
 - Notes with a markdown editor, tags, priority, links and a timer
-- Assistant that answers only from the notes and names the report and page
+- Assistant that answers only from the notes and names the report and page. Totals are counted by the database
+- All 113 actions promised after the 2019-20 fires, with search and CSV download
+- Suggested links between notes with a similar meaning
 
 ## Run it
 You need Node, the Databricks CLI signed in, and a Lakebase project. Set the values in `.env`.

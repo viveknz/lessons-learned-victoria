@@ -79,7 +79,7 @@ export function SidePanel({ onClose }: { onClose: () => void }) {
       <details open>
         <summary>About</summary>
         <p>
-          After each disaster in Victoria, Australia, a report says what should be fixed. This app shows what was
+          After each emergency in Victoria, Australia, a report says what should be fixed. This app shows what was
           learned, what was recommended and what the last report said about it.
         </p>
         <p>It is for people who plan for emergencies, such as council teams getting ready for summer.</p>

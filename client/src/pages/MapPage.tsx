@@ -51,6 +51,7 @@ export function MapPage() {
   for (const e of events.slice(0, position)) for (const name of e.regions) past[name] = (past[name] ?? 0) + 1;
   const eventNotes = data[1].filter((n) => n.event_id === event.id);
   const recommendations = eventNotes.filter((n) => n.type === 'recommendation');
+  const followUps = eventNotes.filter((n) => n.type === 'progress');
   const lessons = eventNotes.filter((n) => n.type === 'lesson');
 
   const info: Record<string, RegionInfo> = {};
@@ -218,6 +219,7 @@ export function MapPage() {
           ) : (
             <article aria-live="polite">
               <p className="quiet">
+                {event.end_date ? '' : 'From '}
                 {formatMonth(event.start_date)}
                 {event.end_date && formatMonth(event.end_date) !== formatMonth(event.start_date)
                   ? ` to ${formatMonth(event.end_date)}`
@@ -262,6 +264,11 @@ export function MapPage() {
               {lessons.length ? (
                 <Fold key={`${event.id}-lesson`} tone="lesson" title="What was learned" count={lessons.length}>
                   <NoteLinks notes={lessons} />
+                </Fold>
+              ) : null}
+              {followUps.length ? (
+                <Fold key={`${event.id}-next`} tone="shut" title="What happened next" count={followUps.length}>
+                  <NoteLinks notes={followUps} />
                 </Fold>
               ) : null}
             </article>

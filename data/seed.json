@@ -54,6 +54,18 @@
    "url": "https://knowledge.aidr.org.au/resources/bushfire-black-saturday-victoria-2009/",
    "licence": "No open licence found, so facts only"
   },
+  "igem000": {
+   "title": "Review of Victoria's emergency ambulance call answer performance: COVID-19 pandemic-related 000 demand surge, September 2022",
+   "publisher": "Inspector-General for Emergency Management, State of Victoria",
+   "url": "https://files.igem.vic.gov.au/2022-09/Review%20of%20Victoria%27s%20emergency%20ambulance%20call%20answer%20performance%20-%20COVID-19%20pandemic-related%20000%20demand%20surge.pdf",
+   "licence": "CC BY 4.0"
+  },
+  "tzv24": {
+   "title": "Triple Zero Victoria Annual Report 2023-24",
+   "publisher": "Triple Zero Victoria",
+   "url": "https://www.parliament.vic.gov.au/4a244a/globalassets/tabled-paper-documents/tabled-paper-8930/triple-zero-victoria-annual-report-2023-24.pdf",
+   "licence": "No open licence found, so facts only"
+  },
   "flood25": {
    "title": "State Emergency Management Plan Flood Sub-Plan, Edition 4, June 2025",
    "publisher": "State of Victoria (Emergency Management Victoria)",
@@ -113,6 +125,27 @@
    "summary": "More than 1.5 million hectares burned between November 2019 and February 2020. Five people died and about 313 primary residences were lost.",
    "source": "igem22",
    "page": 23
+  },
+  {
+   "key": "covid2020",
+   "name": "COVID-19 pandemic",
+   "hazard": "health",
+   "start": "2020-01-25",
+   "end": null,
+   "regions": [
+    "Barwon South West",
+    "Eastern Metro",
+    "Gippsland",
+    "Grampians",
+    "Hume",
+    "Loddon Mallee",
+    "North West Metro",
+    "Southern Metro"
+   ],
+   "area": "All of Victoria",
+   "summary": "COVID-19 was a factor in the deaths of almost 4,000 Victorians by June 2022. At the worst point, in January 2022, only 39% of emergency ambulance calls to 000 were answered within five seconds. The target is 90%.",
+   "source": "igem000",
+   "page": "6 to 11"
   },
   {
    "key": "storm2021jun",
@@ -1103,6 +1136,77 @@
    "tags": [
     "response",
     "recovery"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "v1",
+   "event": "covid2020",
+   "type": "lesson",
+   "title": "Triple Zero could not keep up with ambulance calls",
+   "body": "On 14 January 2022, 139 calls waited more than 10 minutes to be answered. The longest waited over 76 minutes.\n\nThe review looked at 40 emergencies linked to slow answers, agency decisions or ambulance shortages. 33 of those people died. It did not decide whether delays caused any death, because that is for the coroner.\n\n**Main cause:** there were not enough ambulance call-takers for the demand.",
+   "status": "not_stated",
+   "as_at": "2022-09-03",
+   "source": "igem000",
+   "page": "6 to 12",
+   "tags": [
+    "health",
+    "workforce",
+    "triple zero"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "v2",
+   "event": "covid2020",
+   "type": "lesson",
+   "title": "The Triple Zero review made 8 recommendations",
+   "body": "1. Ask the Australian Government to change how 000 calls are queued and followed up\n2. Report publicly on staffing and plans for surges\n3. Bring the 000 service into health emergency planning\n4. Measure what happens to patients, not only how fast calls are answered\n5. Give one health commander responsibility for 000 demand\n6. Settle who manages 000 demand, and tell people when to call\n7. Research better shift patterns for call-takers\n8. Prepare recorded messages that can be changed quickly\n\nThe government supported all of them in principle in September 2022. They are not on the status board, because no public progress report was found when this was checked in December 2026.",
+   "status": "not_stated",
+   "as_at": "2022-09-03",
+   "source": "igem000",
+   "page": "21 to 29",
+   "tags": [
+    "health",
+    "triple zero",
+    "planning"
+   ],
+   "link": null,
+   "relation": null
+  },
+  {
+   "key": "v3",
+   "event": "covid2020",
+   "type": "progress",
+   "title": "Ambulance calls are answered quickly again",
+   "body": "Share of emergency ambulance calls answered within five seconds, across the state:\n\n- 2021-22: 64.2%\n- 2022-23: 96.4%\n- 2023-24: 97.2%\n\nThe target is 90%.",
+   "status": "not_stated",
+   "as_at": "2024-06-30",
+   "source": "tzv24",
+   "page": 120,
+   "tags": [
+    "health",
+    "triple zero"
+   ],
+   "link": "v1",
+   "relation": "follows"
+  },
+  {
+   "key": "v4",
+   "event": "covid2020",
+   "type": "lesson",
+   "title": "Plan for emergencies that last for months",
+   "body": "The 000 service had handled surges that lasted hours, days or a few weeks. In its 17 years it had never faced one that lasted more than 12 months.\n\n**Lesson:** the review found chances were missed in 2020 to hire and train more ambulance call-takers, partly because of how the service was funded.",
+   "status": "not_stated",
+   "as_at": "2022-09-03",
+   "source": "igem000",
+   "page": "6 and 11",
+   "tags": [
+    "workforce",
+    "planning",
+    "triple zero"
    ],
    "link": null,
    "relation": null

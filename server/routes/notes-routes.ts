@@ -2,7 +2,7 @@ import type { Application, Request } from 'express';
 import { z } from 'zod';
 import { briefingMarkdown, buildBriefing } from '../lib/briefing';
 import { logEvent, route, UserError } from '../lib/log';
-import { answerQuestion, indexNote } from '../lib/rag';
+import { answerQuestion, indexNote, similarNotes } from '../lib/rag';
 import { setTags } from '../lib/seed';
 import type { ChatTurn, Deps } from '../lib/types';
 
@@ -211,6 +211,13 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
       const id = idFrom(req);
       if (!(await reindex(id))) throw new UserError(503, 'The search model is not answering. Try again in a minute.');
       res.json(await loadNote(id));
+    })
+  );
+
+  app.get(
+    '/api/notes/:id/similar',
+    route(async (req, res) => {
+      res.json(await similarNotes(query, idFrom(req)));
     })
   );
 

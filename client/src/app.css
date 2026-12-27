@@ -1830,3 +1830,47 @@ main:has(.stage) {
   padding-left: 0.8rem;
   border-left: 4px solid var(--done);
 }
+
+/* Search and download on the fixes page, and suggested links under a note */
+.fix-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.1rem;
+}
+.shell .fix-tools input {
+  flex: 1 1 280px;
+  max-width: 460px;
+}
+.similar {
+  margin: 0.8rem 0 1rem;
+  padding: 0.7rem 0.9rem 0.4rem;
+  border-radius: 6px;
+  background: #e0edf9;
+}
+.similar h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #17588f;
+}
+.similar .lines li {
+  border-color: #c2d9ee;
+}
+.similar .link-line > a {
+  flex: 1;
+}
+
+@container (max-width: 480px) {
+  .evidence > div {
+    min-width: 0;
+    padding-inline: 0.8rem;
+  }
+  .shell .repeat {
+    width: 28px;
+    height: 28px;
+  }
+  .repeats .tick {
+    font-size: 0.7rem;
+    letter-spacing: -0.03em;
+  }
+}

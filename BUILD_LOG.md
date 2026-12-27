@@ -99,3 +99,19 @@ Prompts:
 - "this section "still open", "lessons to keep in mind" should be collapsible"
 
 Result: a deep green header, coloured headings, and section bars that open and close. Amber is open, blue is a lesson, green is complete and grey is closed, on every page.
+
+## Round 14: COVID-19, and ideas from other apps
+Prompts:
+- "analyse all other quest submission and any similar online apps to borrow some good features"
+- "does these emergencies cover covid?"
+
+Read about 35 Quest 5 posts, the UK government inquiry dashboards, UK Inquiry Tracker and Victoria's own implementation tracker.
+
+Borrowed:
+- Totals counted by the database, not the model
+- Suggested related notes, using the vectors already stored
+- Search and CSV download for the 113 actions, and a link to the official tracker
+
+Left out: knowledge graph, streaming, dark mode and AI-written tags. They would not help answer the question on the first page.
+
+COVID-19 was missing. It is now on the timeline, from the Inspector-General's review of the Triple Zero surge (CC BY 4.0). Its 8 recommendations are in one note without a status, because no public progress report was found.

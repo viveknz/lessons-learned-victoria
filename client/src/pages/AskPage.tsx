@@ -151,10 +151,13 @@ export function AskPage() {
   );
 }
 
+/** Counts come from the status board rather than one note. */
+const pathOf = (c: Citation) => (c.noteId ? `/notes/${c.noteId}` : '/status');
+
 function AnswerView({ turn }: { turn: Turn }) {
   const linked = turn.content.replace(/\[(\d+)\]/g, (match, digits: string) => {
     const source = turn.citations.find((c) => c.number === Number(digits));
-    return source ? `[\\[${digits}\\]](/notes/${source.noteId})` : match;
+    return source ? `[\\[${digits}\\]](${pathOf(source)})` : match;
   });
   return (
     <div className="answer">
@@ -163,7 +166,7 @@ function AnswerView({ turn }: { turn: Turn }) {
         <ol className="citations">
           {turn.citations.map((c) => (
             <li key={c.number}>
-              <Link to={`/notes/${c.noteId}`}>{c.title}</Link>
+              <Link to={pathOf(c)}>{c.title}</Link>
               {c.sourceTitle ? (
                 <span className="quiet">
                   {c.sourceUrl ? (
