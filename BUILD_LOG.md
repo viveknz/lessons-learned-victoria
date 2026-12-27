@@ -32,3 +32,4 @@ Result: the `plans/` folder, using `RAG_TEMPLATE.md` for the assistant. The map 
 ## Round 4: live test
 - Ran 18 checks against the deployed app. 17 passed.
 - The one that failed: the assistant could not say what was still open in a saved briefing, because it read only one passage per note. It now reads several, and headings stay with their lists.
+- That was only half of it. The live check failed again, because each passage of a briefing began with "Status: not stated" and the model took that as the answer. That line is now left out when there is no status.

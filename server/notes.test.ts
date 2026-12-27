@@ -208,7 +208,8 @@ describe('region briefing', () => {
     expect(saved.body.body).toContain('## Still open at the last report');
     expect(saved.body.searchable).toBe(true);
     await ask('What is still open at the last report in the Gippsland briefing?');
-    expect(prompt()).toContain('Still open at the last report\n- [');
+    expect(prompt()).toContain('Still open at the last report\n- Make fuel');
+    expect(prompt()).not.toContain('Status: not stated');
     expect(prompt()).toContain('Gippsland briefing');
     await call('DELETE', `/api/notes/${saved.body.id}`);
   });
