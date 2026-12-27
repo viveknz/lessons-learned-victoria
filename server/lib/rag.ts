@@ -43,6 +43,7 @@ interface IndexedNote {
   as_at: string | null;
   version: number;
   event_name: string | null;
+  regions: string | null;
   tags: string;
 }
 
@@ -53,6 +54,7 @@ interface IndexedNote {
 export async function indexNote(deps: { query: Query; embed: Embed }, noteId: number): Promise<number> {
   const { rows } = await deps.query<IndexedNote>(
     `SELECT n.title, n.body, n.status, to_char(n.as_at, 'FMMonth YYYY') AS as_at, n.version, e.name AS event_name,
+            array_to_string(e.regions, ', ') AS regions,
             COALESCE((SELECT string_agg(t.name, ', ' ORDER BY t.name) FROM app.note_tags nt
                       JOIN app.tags t ON t.id = nt.tag_id WHERE nt.note_id = n.id), '') AS tags
      FROM app.notes n LEFT JOIN app.events e ON e.id = n.event_id WHERE n.id = $1`,
@@ -63,6 +65,7 @@ export async function indexNote(deps: { query: Query; embed: Embed }, noteId: nu
   const heading = [
     note.title,
     note.event_name ? `Event: ${note.event_name}` : '',
+    note.regions ? `Regions hit: ${note.regions}` : '',
     note.tags ? `Tags: ${note.tags}` : '',
     note.status === 'not_stated'
       ? ''

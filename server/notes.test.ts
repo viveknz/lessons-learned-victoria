@@ -201,6 +201,10 @@ describe('assistant', () => {
     }
     reply = 'A fact [1].';
   });
+  it('gives the assistant the regions each emergency reached', async () => {
+    await ask('Which evacuation work is still open for Gippsland?');
+    expect(prompt()).toMatch(/Regions hit: .*Gippsland/);
+  });
   it('remembers the conversation', async () => {
     const chatId = randomUUID();
     await ask('What did the evacuation review find?', chatId);
