@@ -1,4 +1,4 @@
-import '@fontsource-variable/overpass';
+import '@fontsource-variable/public-sans';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';
 import { createBrowserRouter, NavLink, Outlet, RouterProvider } from 'react-router';
@@ -49,7 +49,7 @@ function Layout() {
           <Menu size={24} aria-hidden="true" />
         </button>
         <NavLink to="/" className="brand">
-          <img src="/favicon.svg" alt="" width="30" height="30" />
+          <img src="/favicon.svg" alt="" width="32" height="32" />
           Lessons Learned Victoria
         </NavLink>
         <nav aria-label="Main">

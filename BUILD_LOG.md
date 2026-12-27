@@ -39,3 +39,10 @@ Prompt:
 - "the todo list is still there. we need a collapsible side panel showing about section, glossary, citations and links, australia map with victoria high lighted. application icon and thumb nail for video"
 
 Result: the to-do page left the menu (its address still works for the Quest 4 entry). Added a side panel that closes and remembers it, a glossary taken from the reports, a source list built from the notes, an Australia map, and an app icon.
+
+## Round 7: look and layout
+Prompts:
+- "the menu name should not be about.. instead it should be a hamburger icon"
+- "the page looks somewhat clumsy check for display corrections, colour themes, fontgs , menu positioning"
+
+Result: new font, white pages with the map on sea blue, page menu moved to the right, fewer underlines, and details kept beside the map in narrower windows.

@@ -15,9 +15,9 @@ const LABELS: Record<string, [number, number]> = {
   Grampians: [168, 392],
   Hume: [600, 362],
   'Loddon Mallee': [318, 300],
-  'North West Metro': [432, 512],
+  'North West Metro': [430, 516],
   'Eastern Metro': [514, 520],
-  'Southern Metro': [462, 578],
+  'Southern Metro': [490, 568],
 };
 
 function Shapes({ hit, past, selected, onSelect, inset }: Props & { inset?: boolean }) {
@@ -63,8 +63,8 @@ export function VictoriaMap(props: Props) {
       <svg x="712" y="0" width="286" height="237" viewBox="378 466 204 169" className="inset">
         <Shapes {...props} inset />
       </svg>
-      <text x="704" y="22" className="inset-caption">
-        Melbourne, enlarged
+      <text x="855" y="262" className="inset-caption">
+        Melbourne up close
       </text>
     </svg>
   );

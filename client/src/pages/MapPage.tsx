@@ -71,13 +71,30 @@ export function MapPage() {
 
   return (
     <div className="map-page">
-      <section className="map-side" aria-label="Map and timeline">
-        <div className="map-head">
-          <h1>After the disaster, what got fixed?</h1>
-          <p>
-            Play the timeline to see where each emergency hit Victoria. Choose a region for a briefing on what was
-            learned there.
-          </p>
+      <div className="map-head">
+        <h1>After the disaster, what got fixed?</h1>
+        <p>
+          Play the timeline to see where each emergency hit. Choose a region for a briefing on what was learned there.
+        </p>
+      </div>
+      <section className="map-card" aria-label="Map and timeline">
+        <div className="filters" role="group" aria-label="Type of emergency">
+          {(['all', 'bushfire', 'flood', 'storm', 'health'] as const).map((h) => (
+            <button
+              key={h}
+              type="button"
+              className="filter"
+              aria-pressed={hazard === h}
+              onClick={() => {
+                setHazard(h);
+                setChosen(null);
+                setPlaying(false);
+              }}
+            >
+              {h === 'all' ? null : <span className={`swatch hazard-${h}`} aria-hidden="true" />}
+              {h === 'all' ? 'All' : HAZARDS[h]}
+            </button>
+          ))}
         </div>
         <VictoriaMap
           hit={hit}
@@ -88,6 +105,10 @@ export function MapPage() {
             setPlaying(false);
           }}
         />
+
+        <span className="key quiet">
+          <span aria-hidden="true" /> Hit by an earlier one
+        </span>
         <div className="timeline-bar">
           <button type="button" className="button button-main" onClick={togglePlay} disabled={events.length < 2}>
             {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
@@ -112,27 +133,6 @@ export function MapPage() {
               />
             ))}
           </div>
-        </div>
-        <div className="filters" role="group" aria-label="Type of emergency">
-          {(['all', 'bushfire', 'flood', 'storm', 'health'] as const).map((h) => (
-            <button
-              key={h}
-              type="button"
-              className="filter"
-              aria-pressed={hazard === h}
-              onClick={() => {
-                setHazard(h);
-                setChosen(null);
-                setPlaying(false);
-              }}
-            >
-              {h === 'all' ? 'All' : <span className={`swatch hazard-${h}`} aria-hidden="true" />}
-              {h === 'all' ? ' emergencies' : HAZARDS[h]}
-            </button>
-          ))}
-          <span className="key quiet">
-            <span aria-hidden="true" /> Hit by an earlier one
-          </span>
         </div>
       </section>
 
