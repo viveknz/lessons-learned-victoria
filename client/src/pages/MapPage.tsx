@@ -76,8 +76,8 @@ export function MapPage() {
   return (
     <div className="map-page">
       <div className="map-head">
-        <h1>After the disaster, what got fixed?</h1>
-        <p>Most of it. But the last fixes have slowed down, and the same failure keeps coming back.</p>
+        <h1>Is Victoria ready for the next disaster?</h1>
+        <p>Not fully. Most promised fixes are done, but 11 are still open, and phones and power keep failing.</p>
       </div>
       <Takeaway events={data[0]} notes={data[1]} />
       <h2 className="map-title">See it by place and time</h2>

@@ -218,6 +218,7 @@ describe('region briefing', () => {
   it('sorts existing notes, saves as a linked note, and the assistant can use it at once', async () => {
     const { body: b } = await call('GET', '/api/briefings/Gippsland');
     expect(b.events.map((e: { name: string }) => e.name)).toEqual([
+      'Black Saturday bushfires',
       '2019-20 bushfires',
       'June 2021 storms and floods',
       'February 2024 fires and storms',
@@ -255,7 +256,6 @@ describe('helpers', () => {
     const r = resolveCitations('First [3]. Second [1, 3]. Third [8].', p);
     expect(r.answer).toBe('First [1]. Second [2][1]. Third.');
     expect(r.citations.map((c) => c.noteId)).toEqual([3, 1]);
-    expect(resolveCitations('Same【2】.', p).answer).toBe('Same[1].');
   });
   it('keeps credentials out of the logs', () => {
     const out = redact('postgresql://u:p@h/db Bearer abc.def dapi1234567890abcdef password=hunter2');

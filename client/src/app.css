@@ -1501,3 +1501,92 @@ summary {
     letter-spacing: -0.02em;
   }
 }
+
+/* Fixes: the list behind the progress bar */
+.progress > * {
+  flex-basis: 0;
+  min-width: 34px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 30px;
+}
+.shell .progress a {
+  text-decoration: none;
+}
+.shell .progress a.progress-done {
+  color: #fff;
+}
+.shell .progress a.progress-open {
+  color: var(--ink);
+}
+.progress a:hover {
+  filter: brightness(0.86);
+}
+.progress-labels > * {
+  font-size: 0.8rem;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.shell .takeaway h2 a {
+  color: var(--ink);
+  text-decoration-color: var(--edge);
+}
+.fix-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.fix-tabs button {
+  height: 40px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fix-tabs button:hover {
+  background: var(--tint);
+}
+.fix-tabs button span {
+  margin-left: 0.3rem;
+  font-weight: 500;
+}
+.fix-tabs button[aria-pressed='true'] {
+  background: var(--done);
+  border-color: var(--done);
+  color: #fff;
+}
+.fix-tabs button.is-open[aria-pressed='true'] {
+  background: #ff9417;
+  border-color: #ff9417;
+  color: var(--ink);
+}
+.fixes-page {
+  max-width: 1000px;
+}
+.fixes-page section {
+  margin-top: 1.6rem;
+}
+.fixes-page section h2 {
+  font-size: 1.1rem;
+}
+.shell .fixes-page section h2 a {
+  text-decoration: none;
+}
+.shell .fixes-page section h2 a:hover {
+  text-decoration: underline;
+}
+.fixes-page .lines li {
+  gap: 0.25rem;
+}
+.shell .fix-foot {
+  margin-top: 2rem;
+  max-width: 80ch;
+}

@@ -6,6 +6,7 @@ import './app.css';
 import { SidePanel } from './components/SidePanel';
 import { AskPage } from './pages/AskPage';
 import { LakebasePage } from './pages/lakebase/LakebasePage';
+import { FixesPage } from './pages/FixesPage';
 import { MapPage } from './pages/MapPage';
 import { NotesPage } from './pages/NotesPage';
 import { StatusPage } from './pages/StatusPage';
@@ -90,6 +91,7 @@ const router = createBrowserRouter([
       { path: '/notes', element: <NotesPage /> },
       { path: '/notes/:id', element: <NotesPage /> },
       { path: '/status', element: <StatusPage /> },
+      { path: '/fixes', element: <FixesPage /> },
       { path: '/ask', element: <AskPage /> },
       // The Quest 4 page. It is not in the menu, but its address still works.
       { path: '/lakebase', element: <LakebasePage /> },

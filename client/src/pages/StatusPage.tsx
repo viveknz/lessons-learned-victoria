@@ -20,7 +20,7 @@ export function StatusPage() {
       <h1>Status board</h1>
       <p className="lead">
         Every recommendation from the 2019-20 fires (first inquiry) and thunderstorm asthma reviews, by what the last
-        report said. Work may have finished since.
+        report said. Work may have finished since. <Link to="/fixes">See all 113 fire actions</Link>.
       </p>
       {events.map((e) => {
         const mine = recommendations.filter((n) => n.event_id === e.id);

@@ -73,3 +73,14 @@ Result:
 - Live questions showed the assistant naming emergencies with power failures that the notes did not support.
 - Added a rule that a plan or risk is not proof something happened, and rewrote one note that read that way.
 - Compared two models on the same nine questions. Llama 3.3 70B still named wrong events. GPT OSS 120B gave the right four, so the app now uses it.
+
+## Round 11: a clearer question, and numbers that open
+Prompts:
+- "2009 is missing the bushfire highlight."
+- "Should it say something like Victoria emergency status or something relevant and make sense .. hook?"
+- "there is no link to the metric. should open the open items and relevant fixes."
+
+Result:
+- The page now asks "Is Victoria ready for the next disaster?" and answers it. "Emergency status" was avoided because it could be mistaken for live warnings.
+- Black Saturday is shaded on the map, using a few facts from the national disaster hub and the CFA.
+- Every block in the progress bar opens its fixes. All 113 actions are listed, and the counts match the official totals.

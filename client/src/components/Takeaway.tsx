@@ -18,22 +18,37 @@ export function Takeaway({ events, notes }: { events: EventItem[]; notes: Note[]
   return (
     <section className="takeaway" aria-label="Summary">
       <div>
-        <h2>{progress.open} promised fixes are still open</h2>
+        <h2>
+          <Link to="/fixes?show=open">{progress.open} promised fixes are still open</Link>
+        </h2>
         <p>
           {done} of {progress.promised} actions promised after the 2019-20 fires are done or closed. The last ones are
           slow: only {progress.finished[progress.finished.length - 1].count} were finished in the latest two years.
         </p>
-        <div className="progress" aria-hidden="true">
+        <div className="progress">
           {progress.finished.map((f) => (
-            <span key={f.report} className="progress-done" style={{ flexGrow: f.count }}>
+            <Link
+              key={f.report}
+              to={`/fixes?show=${f.report}`}
+              className="progress-done"
+              style={{ flexGrow: f.count }}
+              title={`See the ${f.count} fixes finished by the ${f.report} report`}
+              aria-label={`${f.count} finished by the ${f.report} report`}
+            >
               {f.count}
-            </span>
+            </Link>
           ))}
-          <span className="progress-open" style={{ flexGrow: progress.open }}>
+          <Link
+            to="/fixes?show=open"
+            className="progress-open"
+            style={{ flexGrow: progress.open }}
+            title={`See the ${progress.open} fixes still open`}
+            aria-label={`${progress.open} still open`}
+          >
             {progress.open}
-          </span>
+          </Link>
         </div>
-        <div className="progress progress-labels">
+        <div className="progress progress-labels" aria-hidden="true">
           {progress.finished.map((f) => (
             <span key={f.report} style={{ flexGrow: f.count }}>
               {f.report}
@@ -42,7 +57,7 @@ export function Takeaway({ events, notes }: { events: EventItem[]; notes: Note[]
           <span style={{ flexGrow: progress.open }}>Open</span>
         </div>
         <p className="quiet">
-          By progress report. At {progress.asAt},{' '}
+          Choose a block to see its fixes. Counted at {progress.asAt},{' '}
           <a href={progress.source} target="_blank" rel="noopener noreferrer">
             page {progress.page}
           </a>

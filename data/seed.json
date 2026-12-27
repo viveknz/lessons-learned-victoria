@@ -48,6 +48,12 @@
    "url": "https://www.parliament.vic.gov.au/4aa6ba/contentassets/423be397df674b51994618e2b8d1591d/final---lcepc-60-06-2026-summer-fires-across-victoria_.pdf",
    "licence": "No open licence found, so facts only"
   },
+  "aidrbs": {
+   "title": "Black Saturday, Victoria 2009",
+   "publisher": "Australian Institute for Disaster Resilience",
+   "url": "https://knowledge.aidr.org.au/resources/bushfire-black-saturday-victoria-2009/",
+   "licence": "No open licence found, so facts only"
+  },
   "flood25": {
    "title": "State Emergency Management Plan Flood Sub-Plan, Edition 4, June 2025",
    "publisher": "State of Victoria (Emergency Management Victoria)",
@@ -56,6 +62,26 @@
   }
  },
  "events": [
+  {
+   "key": "link-2009-02-07",
+   "name": "Black Saturday bushfires",
+   "hazard": "bushfire",
+   "start": "2009-02-07",
+   "end": "2009-02-07",
+   "regions": [
+    "Hume",
+    "Gippsland",
+    "Loddon Mallee",
+    "Grampians",
+    "Barwon South West",
+    "Eastern Metro",
+    "Southern Metro"
+   ],
+   "area": "Including Kinglake, Marysville, Churchill, Bendigo, Horsham and Narre Warren",
+   "summary": "173 people died, more than 2,000 homes were destroyed and over 450,000 hectares burned. The CFA also lists a fire at Coleraine.",
+   "source": "aidrbs",
+   "page": ""
+  },
   {
    "key": "asthma2016",
    "name": "Thunderstorm asthma",
@@ -1151,13 +1177,5 @@
    "relation": null
   }
  ],
- "link_only": [
-  {
-   "name": "Black Saturday bushfires",
-   "hazard": "bushfire",
-   "start": "2009-02-07",
-   "url": "https://apo.org.au/node/31048",
-   "why": "Link only: the follow-up report has no open licence."
-  }
- ]
+ "link_only": []
 }
