@@ -46,3 +46,11 @@ Prompts:
 - "the page looks somewhat clumsy check for display corrections, colour themes, fontgs , menu positioning"
 
 Result: new font, white pages with the map on sea blue, page menu moved to the right, fewer underlines, and details kept beside the map in narrower windows.
+
+## Round 8: work view, icons and hover
+Prompts:
+- "any map feature to indicate the work that were planned, ongoing"
+- "Add icons for bush fire , flood , storm etc.. to make it more attractive?"
+- "Hovering the map sections has no info"
+
+Result: a second map view shows the recommendations still open in each region. Icons mark each type of emergency. Hovering over a region shows what hit it and how much work was open. A click test found that the timeline's connecting line covered half of each button, and that was fixed.

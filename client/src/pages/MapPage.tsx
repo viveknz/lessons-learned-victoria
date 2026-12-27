@@ -2,7 +2,8 @@ import { Pause, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Problem, StatusMark } from '../components/bits';
-import { VictoriaMap } from '../components/VictoriaMap';
+import { HazardIcon } from '../components/HazardIcon';
+import { VictoriaMap, type MapView, type RegionInfo } from '../components/VictoriaMap';
 import map from '../data/regions.json';
 import {
   api,
@@ -14,25 +15,18 @@ import {
   type EventItem,
   type Hazard,
   type Note,
+  type Status,
 } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
 
 const REGION_NAMES = map.regions.map((r) => r.name).sort();
-const FIRST_YEAR = 2009;
-const LAST_YEAR = 2023;
-
-function yearPosition(iso: string) {
-  const date = new Date(iso);
-  const year = date.getUTCFullYear() + date.getUTCMonth() / 12;
-  return ((year - FIRST_YEAR) / (LAST_YEAR - FIRST_YEAR)) * 100;
-}
-
 export function MapPage() {
   const { data, error, reload } = useLoad<[EventItem[], Note[]]>('/api/events', '/api/notes');
   const [hazard, setHazard] = useState<Hazard | 'all'>('all');
   const [chosen, setChosen] = useState<number | null>(null);
   const [region, setRegion] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [view, setView] = useState<MapView>('emergencies');
 
   const events = (data?.[0] ?? []).filter((e) => hazard === 'all' || e.hazard === hazard);
   const position = Math.max(0, chosen === null ? events.length - 1 : events.findIndex((e) => e.id === chosen));
@@ -56,6 +50,15 @@ export function MapPage() {
   const eventNotes = data[1].filter((n) => n.event_id === event.id);
   const recommendations = eventNotes.filter((n) => n.type === 'recommendation');
 
+  const info: Record<string, RegionInfo> = {};
+  for (const name of REGION_NAMES) {
+    const reached = events.filter((e) => e.regions.includes(name));
+    const ids = new Set(reached.map((e) => e.id));
+    const work = data[1].filter((n) => n.type === 'recommendation' && n.event_id !== null && ids.has(n.event_id));
+    const count = (status: Status) => work.filter((n) => n.status === status).length;
+    info[name] = { events: reached, open: count('in_progress'), complete: count('complete'), closed: count('closed') };
+  }
+
   function pickEvent(id: number) {
     setChosen(id);
     setRegion(null);
@@ -74,10 +77,26 @@ export function MapPage() {
       <div className="map-head">
         <h1>After the disaster, what got fixed?</h1>
         <p>
-          Play the timeline to see where each emergency hit. Choose a region for a briefing on what was learned there.
+          Play the timeline to see where each emergency hit, or switch to the work still open. Choose a region for its
+          briefing.
         </p>
       </div>
       <section className="map-card" aria-label="Map and timeline">
+        <div className="view-switch" role="group" aria-label="What the map shows">
+          <button type="button" aria-pressed={view === 'emergencies'} onClick={() => setView('emergencies')}>
+            Emergencies
+          </button>
+          <button
+            type="button"
+            aria-pressed={view === 'work'}
+            onClick={() => {
+              setView('work');
+              setPlaying(false);
+            }}
+          >
+            Work still open
+          </button>
+        </div>
         <div className="filters" role="group" aria-label="Type of emergency">
           {(['all', 'bushfire', 'flood', 'storm', 'health'] as const).map((h) => (
             <button
@@ -91,12 +110,14 @@ export function MapPage() {
                 setPlaying(false);
               }}
             >
-              {h === 'all' ? null : <span className={`swatch hazard-${h}`} aria-hidden="true" />}
+              {h === 'all' ? null : <HazardIcon hazard={h} size={18} className={`hazard-icon hazard-${h}`} />}
               {h === 'all' ? 'All' : HAZARDS[h]}
             </button>
           ))}
         </div>
         <VictoriaMap
+          view={view}
+          info={info}
           hit={hit}
           past={past}
           selected={region}
@@ -106,34 +127,55 @@ export function MapPage() {
           }}
         />
 
-        <span className="key quiet">
-          <span aria-hidden="true" /> Hit by an earlier one
-        </span>
-        <div className="timeline-bar">
-          <button type="button" className="button button-main" onClick={togglePlay} disabled={events.length < 2}>
-            {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
-            {playing ? 'Pause' : 'Play'}
-          </button>
-          <div className="timeline">
-            {[2009, 2011, 2013, 2015, 2017, 2019, 2021, 2023].map((y) => (
-              <span key={y} className="tick" style={{ left: `${yearPosition(`${y}-01-01`)}%` }}>
-                {y}
-              </span>
-            ))}
-            {events.map((e, i) => (
-              <button
-                key={e.id}
-                type="button"
-                className={`marker hazard-${e.hazard} ${i === position ? 'is-now' : ''}`}
-                style={{ left: `${yearPosition(e.start_date)}%` }}
-                onClick={() => pickEvent(e.id)}
-                aria-pressed={i === position}
-                aria-label={`${e.name}, ${formatMonth(e.start_date)}`}
-                title={e.name}
-              />
-            ))}
+        {view === 'work' ? (
+          <div className="legend">
+            <span className="key">
+              <span className="work-many" /> 5 or more still open
+            </span>
+            <span className="key">
+              <span className="work-some" /> 1 to 4 still open
+            </span>
+            <span className="key">
+              <span className="work-done" /> None still open
+            </span>
+            <span className="key">
+              <span className="work-none" /> No recommendations here
+            </span>
+            <p className="quiet">
+              The ring shows recommendations still open (amber), complete (green) and closed (grey) at the last report.
+              Most were made for the whole state, so the same one can count in several regions.
+            </p>
           </div>
-        </div>
+        ) : (
+          <>
+            <span className="key quiet">
+              <span className="earlier" /> Hit by an earlier one
+            </span>
+            <div className="timeline-bar">
+              <button type="button" className="button button-main" onClick={togglePlay} disabled={events.length < 2}>
+                {playing ? <Pause size={16} aria-hidden="true" /> : <Play size={16} aria-hidden="true" />}
+                {playing ? 'Pause' : 'Play'}
+              </button>
+              <ol className="timeline">
+                {events.map((e, i) => (
+                  <li key={e.id}>
+                    <button
+                      type="button"
+                      className={`marker hazard-${e.hazard} ${i === position ? 'is-now' : ''}`}
+                      onClick={() => pickEvent(e.id)}
+                      aria-pressed={i === position}
+                      aria-label={`${e.name}, ${formatMonth(e.start_date)}`}
+                      title={`${e.name}, ${formatMonth(e.start_date)}`}
+                    >
+                      <HazardIcon hazard={e.hazard} size={17} />
+                    </button>
+                    <span className="tick">{e.start_date.slice(0, 4)}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </>
+        )}
       </section>
 
       <section className="detail-side">
@@ -148,6 +190,8 @@ export function MapPage() {
         </label>
         {region ? (
           <BriefingPanel key={region} region={region} />
+        ) : view === 'work' ? (
+          <OpenWork notes={data[1].filter((n) => events.some((e) => e.id === n.event_id))} />
         ) : (
           <article aria-live="polite">
             <p className="quiet">
@@ -156,7 +200,12 @@ export function MapPage() {
                 ? ` to ${formatMonth(event.end_date)}`
                 : ''}
             </p>
-            <h2>{event.name}</h2>
+            <h2 className="event-name">
+              <span className={`event-badge hazard-${event.hazard}`}>
+                <HazardIcon hazard={event.hazard} size={20} />
+              </span>
+              {event.name}
+            </h2>
             {event.area ? <p className="area">{event.area}</p> : null}
             <p>{event.summary}</p>
             {event.source_url ? (
@@ -198,6 +247,33 @@ export function MapPage() {
         )}
       </section>
     </div>
+  );
+}
+
+function OpenWork({ notes }: { notes: Note[] }) {
+  const recommendations = notes.filter((n) => n.type === 'recommendation');
+  const open = recommendations.filter((n) => n.status === 'in_progress');
+  return (
+    <article>
+      <h2>Work still open</h2>
+      {recommendations.length === 0 ? (
+        <p>These notes have lessons for this type of emergency, but no recommendations.</p>
+      ) : (
+        <p>
+          {open.length} of {recommendations.length} recommendations in these notes were still open at the last report.
+        </p>
+      )}
+      <ul className="lines">
+        {open.map((n) => (
+          <li key={n.id}>
+            <Link to={`/notes/${n.id}`}>{n.title}</Link>
+            <span className="quiet">
+              {n.event_name}, as at {formatMonth(n.as_at)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }
 
