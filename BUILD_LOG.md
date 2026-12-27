@@ -68,3 +68,8 @@ Result:
 - The page now opens with the answer: 102 of 113 promised actions are done or closed, 11 are open, and the last ones are slow.
 - Added "Don't count on these yet" and the pattern of phones and power failing.
 - A check removed the 2019-20 fires from that pattern, because the reports showed a program to strengthen phone networks, not a failure.
+
+## Round 10: a stricter assistant
+- Live questions showed the assistant naming emergencies with power failures that the notes did not support.
+- Added a rule that a plan or risk is not proof something happened, and rewrote one note that read that way.
+- Compared two models on the same nine questions. Llama 3.3 70B still named wrong events. GPT OSS 120B gave the right four, so the app now uses it.

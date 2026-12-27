@@ -183,7 +183,8 @@ function AnswerView({ turn }: { turn: Turn }) {
         </ol>
       ) : (
         <p className="quiet">
-          Try other words, or <Link to="/notes/new">add a note</Link> that covers it. For live warnings use{' '}
+          Try other words, or <Link to="/notes/new">add a note</Link> that covers it. If you are in danger, call 000.
+          For live warnings use{' '}
           <a href="https://emergency.vic.gov.au" target="_blank" rel="noopener noreferrer">
             VicEmergency
           </a>

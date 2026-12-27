@@ -34,7 +34,7 @@ resources:
             permission: CAN_QUERY
         - name: chat-model
           serving_endpoint:
-            name: databricks-meta-llama-3-3-70b-instruct
+            name: databricks-gpt-oss-120b
             permission: CAN_QUERY
 
 targets:

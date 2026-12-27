@@ -69,7 +69,8 @@ function Layout() {
       </div>
       <footer>
         <p>
-          <strong>Planning and learning aid. Not for emergency warnings.</strong> For live warnings use{' '}
+          <strong>Planning and learning aid. Not for emergency warnings.</strong> If you are in danger, call 000. For
+          live warnings use{' '}
           <a href="https://emergency.vic.gov.au" target="_blank" rel="noopener noreferrer">
             VicEmergency
           </a>

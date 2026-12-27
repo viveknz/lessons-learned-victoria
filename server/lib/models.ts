@@ -2,7 +2,7 @@ import { WorkspaceClient } from '@databricks/sdk-experimental';
 import type { Chat, Embed } from './types';
 
 export const EMBEDDING_ENDPOINT = process.env.EMBEDDING_ENDPOINT ?? 'databricks-gte-large-en';
-export const CHAT_ENDPOINT = process.env.CHAT_ENDPOINT ?? 'databricks-meta-llama-3-3-70b-instruct';
+export const CHAT_ENDPOINT = process.env.CHAT_ENDPOINT ?? 'databricks-gpt-oss-120b';
 export const EMBEDDING_DIMENSION = 1024;
 
 let client: WorkspaceClient | undefined;
@@ -42,7 +42,7 @@ export const embed: Embed = async (texts) => {
 };
 
 export const chat: Chat = async (messages) => {
-  const result = (await invoke(CHAT_ENDPOINT, { messages, max_tokens: 700, temperature: 0 })) as {
+  const result = (await invoke(CHAT_ENDPOINT, { messages, max_tokens: 1500, temperature: 0 })) as {
     choices: { message: { content: string | { type: string; text?: string }[] } }[];
   };
   const content = result.choices[0]?.message.content ?? '';
