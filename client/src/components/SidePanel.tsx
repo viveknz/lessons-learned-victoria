@@ -1,3 +1,6 @@
+/**
+ * Side panel on every page: where Victoria is, what the app is for, glossary, sources and links.
+ */
 import { X } from 'lucide-react';
 import australia from '../data/australia.json';
 import type { Note } from '../lib/api';

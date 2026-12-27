@@ -1,3 +1,7 @@
+/**
+ * The tables. Events have notes. Notes have tags, links to each other, time entries and search passages.
+ * Links store how two notes relate, such as "progress on", so they work as a small knowledge graph.
+ */
 import { EMBEDDING_DIMENSION } from './models';
 
 /** Every statement is safe to run again. Nothing here drops or changes existing data. */

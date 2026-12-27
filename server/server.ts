@@ -1,3 +1,7 @@
+/**
+ * Starts the app: connects to Lakebase, then adds the Quest 4 to-do routes and the notes routes.
+ * The database, search model and chat model are passed in, so tests can use stand-ins for all three.
+ */
 import { createApp, lakebase, server } from '@databricks/appkit';
 import { logEvent } from './lib/log';
 import { chat, embed } from './lib/models';

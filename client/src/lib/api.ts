@@ -1,3 +1,6 @@
+/**
+ * Calls the server, and holds the types and wording that the pages share.
+ */
 export type Status = 'complete' | 'in_progress' | 'closed' | 'not_stated';
 export type NoteType = 'note' | 'lesson' | 'recommendation' | 'progress';
 export type Hazard = 'bushfire' | 'flood' | 'storm' | 'health';
@@ -66,10 +69,16 @@ export interface Citation {
   sourceUrl: string | null;
   sourcePage: string | null;
 }
+export interface Trace {
+  searched: number;
+  model: string;
+  found: { noteId: number; title: string; score: number | null; used: boolean }[];
+}
 export interface Answer {
   answer: string;
   covered: boolean;
   citations: Citation[];
+  trace?: Trace;
 }
 export interface BriefingNote {
   id: number;

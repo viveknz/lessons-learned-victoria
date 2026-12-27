@@ -1001,9 +1001,7 @@ summary {
   margin-left: auto;
 }
 .empty {
-  max-width: 30rem;
-  padding-top: 4rem;
-  margin: 0 auto;
+  min-width: 0;
 }
 .editor {
   display: grid;
@@ -1873,4 +1871,201 @@ main:has(.stage) {
     font-size: 0.7rem;
     letter-spacing: -0.03em;
   }
+}
+
+/* Notes page: topics that repeat, and clearer rows */
+.topics {
+  margin-bottom: 1.6rem;
+}
+.topics-scroll {
+  /* Holds the hidden column names, which would otherwise widen the page on a phone. */
+  position: relative;
+  overflow-x: auto;
+  margin: 0.8rem 0 0.5rem;
+}
+.topics table {
+  border-collapse: collapse;
+}
+.topics th,
+.topics td {
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  font-weight: 500;
+}
+.topics thead th {
+  font-size: 0.85rem;
+  color: var(--quiet);
+  vertical-align: bottom;
+}
+.topics th:first-child {
+  padding-left: 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.shell .topics tbody th a {
+  font-weight: 650;
+  text-decoration: none;
+}
+.shell .topics tbody th a::first-letter {
+  text-transform: uppercase;
+}
+.shell .topics tbody th a {
+  display: inline-block;
+}
+.topic-event {
+  display: block;
+  color: var(--hazard);
+}
+.topic-event svg {
+  display: block;
+  margin: 0 auto 0.1rem;
+}
+.shell .topics a.topic-count {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+  border-radius: 6px;
+  background: var(--hazard);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+.topic-count:hover {
+  filter: brightness(0.86);
+}
+.topic-total {
+  font-weight: 700;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.list-count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+}
+.shell .list-count p {
+  margin: 0;
+}
+.text-button {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.row-event {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* Status board: totals first, and reviews nobody reports on */
+.status-sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+}
+.status-sum > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+}
+.status-sum dt {
+  order: 2;
+  font-weight: 600;
+}
+.status-sum dd {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sum-open {
+  background: #ffe9c9;
+  color: #8a4d00;
+}
+.sum-done {
+  background: #e3f2e8;
+  color: var(--done);
+}
+.sum-shut {
+  background: #e9eef0;
+  color: #4b5b62;
+}
+.shell .status-sum p {
+  margin: 0;
+}
+.untracked {
+  margin-top: 2rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: 8px;
+  background: #f0ecf8;
+}
+.shell .untracked h2 {
+  color: #513a85;
+}
+
+/* Ask page: how the assistant works */
+.shell .ask-start {
+  margin: 1.2rem 0 0;
+  font-size: 1.05rem;
+}
+.how {
+  margin: 0.9rem 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 6px;
+  background: #e0edf9;
+}
+.how summary {
+  color: #17588f;
+  font-weight: 700;
+  cursor: pointer;
+}
+.shell .how ol {
+  margin: 0.7rem 0 0.4rem;
+  padding-left: 1.3rem;
+  list-style: decimal;
+}
+.how li {
+  margin-bottom: 0.5rem;
+}
+.how table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+.how th,
+.how td {
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  border-bottom: 1px solid #c2d9ee;
+  text-align: left;
+}
+.how td:not(:first-child),
+.how th:not(:first-child) {
+  white-space: nowrap;
+}
+.how .is-used td {
+  font-weight: 700;
+}
+.notes-page > * {
+  min-width: 0;
 }

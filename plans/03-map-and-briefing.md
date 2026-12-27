@@ -9,3 +9,7 @@ Goal: open on something people understand in five seconds, and give a planner so
 - [x] Save a briefing as a note, linked to every note it used and searchable straight away
 - [x] Status board with the date of each status
 - [x] Side panel on every page: Australia map, about, glossary, sources and links
+- [x] The map fills the first screen, with the question and answer beside it
+- [x] Second map view: how much work is still open in each region
+- [x] Fixes page: all 113 actions, with search and CSV download
+- [x] Status board also lists reviews with no public progress report

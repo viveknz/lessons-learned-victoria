@@ -1,4 +1,8 @@
+/**
+ * Every recommendation by status, then the reviews that have no public progress report.
+ */
 import { Link } from 'react-router';
+import { HazardIcon } from '../components/HazardIcon';
 import { Fold, type FoldTone } from '../components/Fold';
 import { Problem } from '../components/bits';
 import { formatMonth, type EventItem, type Note, type Status } from '../lib/api';
@@ -18,19 +22,44 @@ export function StatusPage() {
   if (!data) return <p className="quiet">Loading the status board</p>;
   const recommendations = data[1].filter((n) => n.type === 'recommendation');
   const events = data[0].filter((e) => recommendations.some((n) => n.event_id === e.id)).reverse();
+  const count = (status: Status) => recommendations.filter((n) => n.status === status).length;
+  const untracked = data[1].filter((n) => n.tags.includes('no progress report'));
   return (
     <div className="status-page">
       <h1>Status board</h1>
       <p className="lead">
         Every recommendation from the 2019-20 fires (first inquiry) and thunderstorm asthma reviews, by what the last
-        report said. Work may have finished since. <Link to="/fixes">See all 113 fire actions</Link>.
+        report said. Work may have finished since.
       </p>
+      <dl className="status-sum">
+        <div className="sum-open">
+          <dt>Still open</dt>
+          <dd>{count('in_progress')}</dd>
+        </div>
+        <div className="sum-done">
+          <dt>Complete</dt>
+          <dd>{count('complete')}</dd>
+        </div>
+        <div className="sum-shut">
+          <dt>Closed</dt>
+          <dd>{count('closed')}</dd>
+        </div>
+        <p>
+          of {recommendations.length} recommendations. One recommendation can hold several actions:{' '}
+          <Link to="/fixes">see the 113 fire actions one by one</Link>.
+        </p>
+      </dl>
       {events.map((e) => {
         const mine = recommendations.filter((n) => n.event_id === e.id);
         const dates = [...new Set(mine.map((n) => formatMonth(n.as_at)).filter(Boolean))];
         return (
           <section key={e.id}>
-            <h2>{e.name}</h2>
+            <h2 className="event-name">
+              <span className={`event-badge hazard-${e.hazard}`}>
+                <HazardIcon hazard={e.hazard} size={20} />
+              </span>
+              {e.name}
+            </h2>
             <p className="quiet">{dates.length ? `Status in ${dates.join(' and ')}` : 'No status date given'}</p>
             <div className="bar" aria-hidden="true">
               {COLUMNS.map(([s]) => {
@@ -62,6 +91,25 @@ export function StatusPage() {
           </section>
         );
       })}
+      {untracked.length ? (
+        <section className="untracked">
+          <h2>No public progress report found</h2>
+          <p>
+            These reviews made recommendations too. We looked in December 2026 and found no public report on whether the
+            work was done, so they have no status here.
+          </p>
+          <ul className="lines">
+            {untracked.map((n) => (
+              <li key={n.id}>
+                <Link to={`/notes/${n.id}`}>{n.title}</Link>
+                <span className="quiet">
+                  {n.event_name}, {formatMonth(n.as_at)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

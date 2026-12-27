@@ -1,3 +1,6 @@
+/**
+ * The frame around every page: header, side panel, footer and the list of page addresses.
+ */
 import '@fontsource-variable/public-sans';
 import { Menu } from 'lucide-react';
 import { useState } from 'react';

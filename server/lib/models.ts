@@ -1,3 +1,7 @@
+/**
+ * Calls the two Databricks models: one turns text into vectors for search, the other writes answers.
+ * The app signs in as its own service principal, so there are no tokens in the code or settings.
+ */
 import { WorkspaceClient } from '@databricks/sdk-experimental';
 import type { Chat, Embed } from './types';
 
@@ -7,6 +11,7 @@ export const EMBEDDING_DIMENSION = 1024;
 
 let client: WorkspaceClient | undefined;
 
+/** Calls a model endpoint. A busy or failing endpoint is tried three times before giving up. */
 async function invoke(endpoint: string, payload: unknown): Promise<unknown> {
   client ??= new WorkspaceClient({});
   const host = (await client.config.getHost()).toString();
@@ -29,6 +34,7 @@ async function invoke(endpoint: string, payload: unknown): Promise<unknown> {
   }
 }
 
+/** Turns text into vectors, 16 passages at a time. */
 export const embed: Embed = async (texts) => {
   if (texts.length === 0) return [];
   const out: number[][] = [];
@@ -41,6 +47,7 @@ export const embed: Embed = async (texts) => {
   return out;
 };
 
+/** Gets one finished reply. Temperature 0 keeps answers steady. Some models reply in parts, so parts are joined. */
 export const chat: Chat = async (messages) => {
   const result = (await invoke(CHAT_ENDPOINT, { messages, max_tokens: 1500, temperature: 0 })) as {
     choices: { message: { content: string | { type: string; text?: string }[] } }[];

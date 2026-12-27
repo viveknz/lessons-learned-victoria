@@ -1,5 +1,7 @@
 # PLAN
 
+> The approved plan, kept as it was written. What changed while building is listed at the end.
+
 Status: APPROVED for autonomous build by Vivek, 27 December 2026. Deadline: Thursday 31 December 2026, 3:00 pm Melbourne time.
 
 This app is built on top of the Lakebase starter template from AppQuest Quest 4 (`appquest-notes`). It is a basic CRUD to-do app that we extend into a knowledge base.
@@ -15,7 +17,7 @@ Important files and directories:
 
 **Working name:** Lessons Learned Victoria
 
-A note-taking knowledge base about real emergencies in Victoria. It answers one question: *what did we learn from past disasters, and was it fixed?*
+A note-taking knowledge base about real emergencies in Victoria. It answers one question: _what did we learn from past disasters, and was it fixed?_
 
 **Who it is for:** an emergency planning team preparing for the next season.
 
@@ -40,13 +42,13 @@ Target size: about 30 notes on 4 emergencies. Other emergencies appear on the ti
 
 ### Cleared sources (licence read on 27 December 2026)
 
-| Source | Used for | Licence |
-|---|---|---|
-| IGEM progress report 2022 (10 Year Review and 2019-20 Fire Season Inquiry) | 2019-20 fires, 12 to 15 notes | CC BY 4.0, State of Victoria |
-| IGEM review of the thunderstorm asthma event, final report, April 2017 | November 2016, 8 notes | CC BY 3.0 AU, State of Victoria |
-| AIDR Major Incidents Report 2021-22 | June 2021 storms, 4 to 5 notes | CC BY 4.0, except items marked otherwise |
-| SEMP Flood Sub-Plan, Edition 4 | October 2022 floods, 4 to 5 notes | CC BY 4.0, not images or logos |
-| Vicmap Admin, Emergency Management Region Polygon | map | CC BY 4.0 |
+| Source                                                                     | Used for                          | Licence                                  |
+| -------------------------------------------------------------------------- | --------------------------------- | ---------------------------------------- |
+| IGEM progress report 2022 (10 Year Review and 2019-20 Fire Season Inquiry) | 2019-20 fires, 12 to 15 notes     | CC BY 4.0, State of Victoria             |
+| IGEM review of the thunderstorm asthma event, final report, April 2017     | November 2016, 8 notes            | CC BY 3.0 AU, State of Victoria          |
+| AIDR Major Incidents Report 2021-22                                        | June 2021 storms, 4 to 5 notes    | CC BY 4.0, except items marked otherwise |
+| SEMP Flood Sub-Plan, Edition 4                                             | October 2022 floods, 4 to 5 notes | CC BY 4.0, not images or logos           |
+| Vicmap Admin, Emergency Management Region Polygon                          | map                               | CC BY 4.0                                |
 
 Link only, no notes: Bushfires Royal Commission Implementation Monitor 2012 (all rights reserved); Government response to the 2022 flood inquiry (no licence found).
 Wanted: IGEM progress report of 19 October 2026. Vivek to download. Until then, statuses are "as at" the 2022 report.
@@ -78,15 +80,15 @@ Live warnings, user accounts, file uploads, prediction, precise fire or flood bo
 
 ## Data model (schema `app`)
 
-| Table | Purpose |
-|---|---|
-| `events` | name, hazard, start and end date, affected regions, summary, source |
-| `notes` | title, markdown body, type (recommendation, action, progress, lesson), status, as-at date, priority, event, source fields |
-| `tags`, `note_tags` | tagging |
-| `note_links` | from note, to note, relation |
-| `time_entries` | note, minutes, date |
-| `note_chunks` | note, chunk text, embedding (pgvector) |
-| `chat_messages` | conversation history |
+| Table               | Purpose                                                                                                                   |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `events`            | name, hazard, start and end date, affected regions, summary, source                                                       |
+| `notes`             | title, markdown body, type (recommendation, action, progress, lesson), status, as-at date, priority, event, source fields |
+| `tags`, `note_tags` | tagging                                                                                                                   |
+| `note_links`        | from note, to note, relation                                                                                              |
+| `time_entries`      | note, minutes, date                                                                                                       |
+| `note_chunks`       | note, chunk text, embedding (pgvector)                                                                                    |
+| `chat_messages`     | conversation history                                                                                                      |
 
 Keep the existing `todos` table and page.
 
@@ -107,14 +109,14 @@ Shade the 8 official regions, simplified and bundled with the app, so the map do
 
 ## Build order
 
-| Step | Work | Done when |
-|---|---|---|
-| 1 | Collect sources, check licences, write the seed notes | Every note has a source, page and as-at date |
-| 2 | Tables, notes, markdown, tags, links | Works locally with tests passing |
-| 3 | RAG assistant from `RAG_TEMPLATE.md` | Cites notes, and a live edit changes the next answer |
-| 4 | Deploy and fix permissions | All required features work on the live URL |
-| 5 | Timeline, then status board, then map | Shared filter works |
-| 6 | Priority and time tracking polish, final test | Every box above ticked on the live URL |
+| Step | Work                                                  | Done when                                            |
+| ---- | ----------------------------------------------------- | ---------------------------------------------------- |
+| 1    | Collect sources, check licences, write the seed notes | Every note has a source, page and as-at date         |
+| 2    | Tables, notes, markdown, tags, links                  | Works locally with tests passing                     |
+| 3    | RAG assistant from `RAG_TEMPLATE.md`                  | Cites notes, and a live edit changes the next answer |
+| 4    | Deploy and fix permissions                            | All required features work on the live URL           |
+| 5    | Timeline, then status board, then map                 | Shared filter works                                  |
+| 6    | Priority and time tracking polish, final test         | Every box above ticked on the live URL               |
 
 Deploy at step 4, before the extras, so there is always a working version to submit.
 
@@ -131,3 +133,15 @@ Plan mode first. Ask questions before building. Show SQL before running it. No `
 ## What stays with Vivek
 
 Checking the notes, recording the video, posting to the community, submitting the quest, and approving a public GitHub repository. The agent does not post, submit, publish, spend money or change account settings.
+
+## What changed while building
+
+| Planned                                      | Built                                                                                    | Why                                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| About 30 notes on 4 emergencies              | 60 notes on 10 emergencies                                                               | Newer reports came out, and COVID-19 was missing                                                  |
+| Statuses from the 2022 report                | Statuses from the October 2026 report                                                    | The old figures made the open work look much worse                                                |
+| Leave a source out if its licence is unclear | Three such sources used for a few facts and a link, with no copied text                  | The January 2026 fires, the Triple Zero recovery and Black Saturday had no openly licensed source |
+| Map as an extra, last                        | Map as the first page                                                                    | It is the quickest way to understand the problem                                                  |
+| Llama 3.3 70B                                | GPT OSS 120B                                                                             | It named the right emergencies on the same questions                                              |
+| No totals from the assistant                 | Totals counted by the database                                                           | People ask "how many", and a model can't count notes it hasn't seen                               |
+|                                              | Added: fixes page, topic table, suggested links, side panel, "How this answer was found" | From testing, and from reading other entries                                                      |

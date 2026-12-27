@@ -1,3 +1,6 @@
+/**
+ * Small pieces used on several pages: status label, rendered markdown and error message.
+ */
 import Markdown from 'react-markdown';
 import { Link } from 'react-router';
 import remarkGfm from 'remark-gfm';

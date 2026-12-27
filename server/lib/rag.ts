@@ -1,8 +1,22 @@
+/**
+ * The assistant (retrieval-augmented generation, or RAG).
+ *
+ * 1. indexNote: when a note is saved, split it into passages and store a vector for each one.
+ * 2. retrieve: turn the question into a vector and find the closest passages in Lakebase.
+ * 3. answerQuestion: ask the chat model to answer from those passages only.
+ * 4. resolveCitations: keep only sources that were supplied, and refuse an answer that has none.
+ *
+ * Totals come from countsPassage, because a model can only count the passages it was shown.
+ * Based on RAG_TEMPLATE.md. The changes are listed in plans/02-assistant.md.
+ */
 import { logEvent } from './log';
+import { CHAT_ENDPOINT } from './models';
 import type { ChatTurn, Deps, Embed, Query } from './types';
 
 export const NOT_COVERED = "The notes don't cover this.";
+// About a paragraph. Long enough to keep a list whole, short enough to stay on one topic.
 const MAX_CHUNK = 900;
+// Passages per question. Fewer missed facts spread over several notes; more added noise.
 const TOP_K = 14;
 
 /** Splits a note into paragraph-sized pieces so each search result is a readable passage. */
@@ -194,10 +208,18 @@ export interface Citation {
   sourcePage: string | null;
 }
 
+/** What the search found and what the model used, so a person can see how an answer was made. */
+export interface Trace {
+  searched: number;
+  model: string;
+  found: { noteId: number; title: string; score: number | null; used: boolean }[];
+}
+
 export interface Answer {
   answer: string;
   covered: boolean;
   citations: Citation[];
+  trace?: Trace;
 }
 
 const SYSTEM_PROMPT = `You answer questions about past emergencies in Victoria, Australia, using only the numbered notes you are given.
@@ -245,6 +267,7 @@ export function resolveCitations(raw: string, passages: Passage[]): Answer {
   };
 }
 
+/** Answers one question: search, write, check the sources, and record what was found. */
 export async function answerQuestion(deps: Deps, question: string, history: ChatTurn[] = []): Promise<Answer> {
   // A short follow-up such as "and the floods?" needs the previous question to be searchable.
   const lastQuestion = [...history].reverse().find((turn) => turn.role === 'user')?.content;
@@ -259,6 +282,22 @@ export async function answerQuestion(deps: Deps, question: string, history: Chat
     { role: 'user', content: `${notes}\n\nQuestion: ${question}` },
   ]);
   const result = resolveCitations(raw, passages);
+  const { rows } = await deps.query<{ searched: number }>(
+    `SELECT count(*)::int AS searched FROM app.note_chunks c
+     JOIN app.notes n ON n.id = c.note_id AND n.version = c.note_version`
+  );
+  const used = new Set(result.citations.map((c) => c.noteId));
+  result.trace = {
+    searched: rows[0].searched,
+    model: CHAT_ENDPOINT,
+    found: passages.map((p) => ({
+      noteId: p.noteId,
+      title: p.title,
+      // The counts are looked up, not searched for, so they have no closeness score.
+      score: p.noteId ? Number(p.score.toFixed(2)) : null,
+      used: used.has(p.noteId),
+    })),
+  };
   logEvent('info', 'Question answered', {
     covered: result.covered,
     passages: passages.length,

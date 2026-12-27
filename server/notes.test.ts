@@ -193,7 +193,7 @@ describe('assistant', () => {
   it('says so when the notes do not cover a question, including when the model gives no source', async () => {
     for (const r of [NOT_COVERED, 'Paris is the capital.', 'Made up [99].']) {
       reply = r;
-      expect((await ask('What is the capital of France?')).body).toEqual({
+      expect((await ask('What is the capital of France?')).body).toMatchObject({
         answer: NOT_COVERED,
         covered: false,
         citations: [],
@@ -211,6 +211,9 @@ describe('assistant', () => {
     expect(prompt()).toContain('All recommendations with a status: 33. 13 still open, 18 complete, 2 closed.');
     expect(prompt()).toContain('COVID-19 pandemic: no recommendations with a published status');
     expect(body.citations[0]).toMatchObject({ noteId: 0, title: 'Status board' });
+    expect(body.trace.searched).toBeGreaterThanOrEqual(seed.notes.length);
+    expect(body.trace.found[0]).toMatchObject({ noteId: 0, score: null, used: true });
+    expect(body.trace.found[1].used).toBe(false);
     await ask('What was learned about warnings?');
     expect(prompt()).not.toContain('Exact counts');
     reply = 'A fact [1].';
@@ -220,10 +223,10 @@ describe('assistant', () => {
     const id = all.find((n: any) => n.key === 'v3').id;
     const before = (await call('GET', `/api/notes/${id}/similar`)).body;
     expect(before).toHaveLength(3);
-    expect(before.map((n: any) => n.id)).not.toContain(id);
+    expect(before.map((n: { id: number }) => n.id)).not.toContain(id);
     const added = await call('POST', `/api/notes/${id}/links`, { to_id: before[0].id, relation: 'related to' });
     const after = (await call('GET', `/api/notes/${id}/similar`)).body;
-    expect(after.map((n: any) => n.id)).not.toContain(before[0].id);
+    expect(after.map((n: { id: number }) => n.id)).not.toContain(before[0].id);
     const link = added.body.links.find((l: any) => l.note_id === before[0].id);
     await call('DELETE', `/api/links/${link.id}`);
   });

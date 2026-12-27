@@ -34,20 +34,20 @@ Result: the `plans/` folder, using `RAG_TEMPLATE.md` for the assistant. The map 
 - The one that failed: the assistant could not say what was still open in a saved briefing, because it read only one passage per note. It now reads several, and headings stay with their lists.
 - That was only half of it. The live check failed again, because each passage of a briefing began with "Status: not stated" and the model took that as the answer. That line is now left out when there is no status.
 
-## Round 6: side panel, icon and thumbnail
+## Round 5: side panel, icon and thumbnail
 Prompt:
 - "the todo list is still there. we need a collapsible side panel showing about section, glossary, citations and links, australia map with victoria high lighted. application icon and thumb nail for video"
 
 Result: the to-do page left the menu (its address still works for the Quest 4 entry). Added a side panel that closes and remembers it, a glossary taken from the reports, a source list built from the notes, an Australia map, and an app icon.
 
-## Round 7: look and layout
+## Round 6: look and layout
 Prompts:
 - "the menu name should not be about.. instead it should be a hamburger icon"
 - "the page looks somewhat clumsy check for display corrections, colour themes, fontgs , menu positioning"
 
 Result: new font, white pages with the map on sea blue, page menu moved to the right, fewer underlines, and details kept beside the map in narrower windows.
 
-## Round 8: work view, icons and hover
+## Round 7: work view, icons and hover
 Prompts:
 - "any map feature to indicate the work that were planned, ongoing"
 - "Add icons for bush fire , flood , storm etc.. to make it more attractive?"
@@ -55,7 +55,7 @@ Prompts:
 
 Result: a second map view shows the recommendations still open in each region. Icons mark each type of emergency. Hovering over a region shows what hit it and how much work was open. A click test found that the timeline's connecting line covered half of each button, and that was fixed.
 
-## Round 9: the takeaway, and data to 2026
+## Round 8: the takeaway, and data to 2026
 Prompts:
 - "Any data upto 2026? Do we need a top line showing some sort of metric? Mention about angel hack appquest?"
 - "There is still no metric that summarises whats going on. think from what the value of the applicaiton is and the take away should be . not just an app for app sake"
@@ -69,12 +69,12 @@ Result:
 - Added "Don't count on these yet" and the pattern of phones and power failing.
 - A check removed the 2019-20 fires from that pattern, because the reports showed a program to strengthen phone networks, not a failure.
 
-## Round 10: a stricter assistant
+## Round 9: a stricter assistant
 - Live questions showed the assistant naming emergencies with power failures that the notes did not support.
 - Added a rule that a plan or risk is not proof something happened, and rewrote one note that read that way.
 - Compared two models on the same nine questions. Llama 3.3 70B still named wrong events. GPT OSS 120B gave the right four, so the app now uses it.
 
-## Round 11: a clearer question, and numbers that open
+## Round 10: a clearer question, and numbers that open
 Prompts:
 - "2009 is missing the bushfire highlight."
 - "Should it say something like Victoria emergency status or something relevant and make sense .. hook?"
@@ -88,19 +88,19 @@ Result:
 - "this should say what this map is about and provide hint to hover the map and click": the map now has a heading that changes with the view, and a hint.
 - "instead of Is Victoria ready for the next disaster? should it be is Victoria ready for next emergency.. Victoria emergency preparedness analysis?": both used. The question is now the headline and the second phrase says what the page is.
 
-## Round 12: the map leads
+## Round 11: the map leads
 Prompt: "need to rethink the layout for this .. map is the hero"
 
 Result: the map and timeline now fill the first screen. The question, the answer and the progress bar sit on the left, and details open on the right. The supporting lists moved below. On phones the map comes before the numbers.
 
-## Round 13: colour with a meaning, and lists that fold
+## Round 12: colour with a meaning, and lists that fold
 Prompts:
 - "need some colours to sections and headings.. looks too plain"
 - "this section "still open", "lessons to keep in mind" should be collapsible"
 
 Result: a deep green header, coloured headings, and section bars that open and close. Amber is open, blue is a lesson, green is complete and grey is closed, on every page.
 
-## Round 14: COVID-19, and ideas from other apps
+## Round 13: COVID-19, and ideas from other apps
 Prompts:
 - "analyse all other quest submission and any similar online apps to borrow some good features"
 - "does these emergencies cover covid?"
@@ -115,3 +115,18 @@ Borrowed:
 Left out: knowledge graph, streaming, dark mode and AI-written tags. They would not help answer the question on the first page.
 
 COVID-19 was missing. It is now on the timeline, from the Inspector-General's review of the Triple Zero surge (CC BY 4.0). Its 8 recommendations are in one note without a status, because no public progress report was found.
+
+## Round 14: the other pages, a code audit and the documents
+Prompts:
+- "Do full code audit, add comments, page links, the part of the code which prepared the data and automations."
+- "Verify all pages notes , statusboard and ask - check for any enhancements.. we were too focused only on the main page."
+- "Is RAG functionality well explained and covered?"
+- "do we need to think about knowledge graph or knowledge domain?"
+
+Result:
+- Notes: the empty first screen now shows which problems come back in three or more emergencies. Power outages are in five. Rows show the emergency, and filters stay while you read.
+- Status board: totals at the top, and a section for reviews with no public progress report.
+- Ask: "How the assistant works", and "How this answer was found" under each answer.
+- Knowledge graph: no graph database. Links between notes already say how they relate, and the topic table shows the useful part.
+- The scripts that prepared the notes, actions and maps are now in the project. Each one stops if its numbers don't match the reports.
+- The audit found that the plans still described the first version, and that a preview copy had an older assistant without the stricter rules. Both were fixed before deploying.

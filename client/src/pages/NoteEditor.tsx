@@ -1,3 +1,6 @@
+/**
+ * Markdown editor with a live preview. Warns before unsaved changes are lost.
+ */
 import { Bold, Heading2, Link2, List, X } from 'lucide-react';
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
 import { useBlocker, useNavigate } from 'react-router';

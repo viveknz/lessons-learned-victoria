@@ -1,925 +1,917 @@
 [
- {
-  "id": "1.1",
-  "rec": 1,
-  "text": "EMV is working with the sector to adapt its preparedness planning arrangements, including training and accreditation, to accommodate COVID-19 restrictions.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 60
- },
- {
-  "id": "1.2",
-  "rec": 1,
-  "text": "The emergency management sector is on track to deliver earlier pre-season preparedness briefings, including its State seasonal outlook, to inform briefings and training sessions across regional and municipal levels.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 60
- },
- {
-  "id": "1.3",
-  "rec": 1,
-  "text": "Ahead of this fire season, the Victorian Government will invest in sector capacity and capability through recruitment, training and accreditation of key roles.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 60
- },
- {
-  "id": "1.4",
-  "rec": 1,
-  "text": "Before the 2020–21 bushfire season, EMV will release an updated Emergency Risk in Victoria report, confirming the highest priority risks in Victoria.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 60
- },
- {
-  "id": "1.5",
-  "rec": 1,
-  "text": "EMV will release the first Victorian SEMP in September 2020, which will articulate Victoria’s preparedness arrangements, including the command and control structures and plans and procedures necessary to efficiently and effectively undertake emergency responses.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 60
- },
- {
-  "id": "1.6",
-  "rec": 1,
-  "text": "In the lead-up to the 2020–21 fire season, EMV will work with responder agencies to review arrangements to ensure all required plans and procedures, recruitment, briefings and training are in place and completed.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 60
- },
- {
-  "id": "1.7",
-  "rec": 1,
-  "text": "EMV and the sector will commence a review of Victoria’s State Bushfire Plan ahead of the 2021–22 fire season.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 61
- },
- {
-  "id": "1.8",
-  "rec": 1,
-  "text": "The attestation process will be broadened to address a wider range of emergency risks, including non-seasonal risks.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 61
- },
- {
-  "id": "2.1",
-  "rec": 2,
-  "text": "DELWP will continue to work with Traditional Owners to implement the Cultural Fire Strategy.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 61
- },
- {
-  "id": "2.2",
-  "rec": 2,
-  "text": "DELWP and DJCS will lead a review of the legislative framework and consider legislative change. Changes will be introduced in 2022.",
-  "status": "In progress",
-  "report": "open",
-  "page": 61,
-  "title": "Change the law on reducing bushfire fuel"
- },
- {
-  "id": "2.3",
-  "rec": 2,
-  "text": "DELWP will work with road and rail managers, local government and other stakeholders to ensure clarity on regulatory controls and deliver efficient approvals processes relevant to activities to reduce bushfire risk, such as permitted native vegetation removal and permits to burn off while ensuring environmental protections are maintained.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 62
- },
- {
-  "id": "3.1",
-  "rec": 3,
-  "text": "DELWP will deliver an expanded Safer Together program, including increased involvement for EMV, the CFA, DoT and its agencies, and local government by December 2020.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 62
- },
- {
-  "id": "3.2",
-  "rec": 3,
-  "text": "DELWP and CFA will release updated regional Bushfire Management Strategies to guide fuel management activities across public and private land by December 2020.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 62
- },
- {
-  "id": "3.3",
-  "rec": 3,
-  "text": "DELWP, in collaboration with EMV and other land and fire managers, will lead the development of a whole of sector strategy to guide land and fire management in the context of a changing climate, growing population and changing demographics by November 2021.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 63
- },
- {
-  "id": "3.4",
-  "rec": 3,
-  "text": "DELWP will review risk-based strategic and operational planning frameworks and processes to better incorporate roadsides and private land by December 2022.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 63
- },
- {
-  "id": "3.5",
-  "rec": 3,
-  "text": "DELWP will review the fuel management Monitoring, Evaluation and Reporting Framework and the annual Fuel Management Report to identify changes required to more fully incorporate private land and roadsides.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 63
- },
- {
-  "id": "3.6",
-  "rec": 3,
-  "text": "DELWP, in partnership with DoT, local government and other road and rail managers, will review existing roadside spatial datasets to identify gaps and opportunities to improve the consistency and usability of these datasets to manage bushfire risk on roadsides and rail corridors.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 63
- },
- {
-  "id": "4.1",
-  "rec": 4,
-  "text": "DELWP will establish an Office of Bushfire Risk Management (OBRM) to lead and coordinate the implementation of evidence-based fuel management policy, practice and assurance and reporting on activities on both public and private land in Victoria.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 63
- },
- {
-  "id": "4.2",
-  "rec": 4,
-  "text": "DELWP will establish an Advisory Panel to advise the Secretary to DELWP on agreed priority focus areas that assist the OBRM to effectively acquit its accountability to lead and coordinate the implementation of bushfire risk management (including advice on target setting), planning, delivery, assurance mechanisms and frameworks, and reporting across all public and private land in Victoria.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 63
- },
- {
-  "id": "4.3",
-  "rec": 4,
-  "text": "DELWP will deliver an expanded Safer Together program, including increased involvement for EMV, the CFA, DoT and its agencies, and local government by December 2020, as outlined in response to Recommendation 3.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 64
- },
- {
-  "id": "4.4",
-  "rec": 4,
-  "text": "DELWP and CFA will release updated regional Bushfire Management Strategies to guide fuel management activities across public and private land by December 2020, as outlined in response to Recommendation 3.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 64
- },
- {
-  "id": "5.1",
-  "rec": 5,
-  "text": "DELWP and CFA will release updated regional Bushfire Management Strategies by December 2020, with information to help communities understand bushfire risk at a landscape level.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 64
- },
- {
-  "id": "5.2",
-  "rec": 5,
-  "text": "DELWP will update and simplify its public information about fuel management and bushfire risk by June 2021.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 64,
-  "short": true
- },
- {
-  "id": "5.3",
-  "rec": 5,
-  "text": "DELWP will develop a community engagement process as part of the review of the bushfire risk target.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 65,
-  "short": true
- },
- {
-  "id": "5.4",
-  "rec": 5,
-  "text": "By December 2021, DELWP will develop shared guidance and principles for engaging with communities and with other agencies involved in bushfire risk management.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 65
- },
- {
-  "id": "5.5",
-  "rec": 5,
-  "text": "The whole of sector strategy for bushfire management will draw on behavioural change work being carried out under Safer Together to support people to take action to address bushfire risk in their local area and on their own land.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 65
- },
- {
-  "id": "6.1",
-  "rec": 6,
-  "text": "DELWP is enhancing Victoria’s network of strategic fuel breaks and is planning for how this can be expanded further in preparation for the 2020–21 fire season.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 65
- },
- {
-  "id": "6.2",
-  "rec": 6,
-  "text": "DELWP will include additional data regarding the non-burn component of fuel management treatment on public land, track annual change, and provide a comparison to the previous three years as detailed in DELWP’s 2019-20 fuel management report",
-  "status": "Complete",
-  "report": "2022",
-  "page": 65
- },
- {
-  "id": "6.3",
-  "rec": 6,
-  "text": "DELWP will work in partnership with DoT, other road and rail managers, CFA and local government to identify key arterial roads that provide strategic advantage for firefighting, and work together to conduct priority fuel treatment works ahead of the 2020–21 fire season.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 65
- },
- {
-  "id": "6.4",
-  "rec": 6,
-  "text": "The Victorian Government will increase its investment in non-burning fuel management treatment, including mechanical treatment, through DELWP, CFA, DoT and local government.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 66
- },
- {
-  "id": "6.5",
-  "rec": 6,
-  "text": "DELWP will expand the permanent network of strategic fuel breaks across Victoria by December 2022.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 66
- },
- {
-  "id": "6.6",
-  "rec": 6,
-  "text": "DELWP will continue to deliver an expanded 365-day per year fuel management program to respond to earlier and longer bushfire seasons and enhance Victoria’s first attack capacity including personnel, plant and equipment.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 66
- },
- {
-  "id": "6.7",
-  "rec": 6,
-  "text": "DELWP will develop a strategy for the transition and retention of forestry contractors by June 2021, to ensure ready availability of specialist skills and machinery for the creation of fuel breaks, removal of hazardous trees and reopening of roads remain available to support bushfire and emergency management operations.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 66
- },
- {
-  "id": "6.8",
-  "rec": 6,
-  "text": "The Victorian Government will increase its investment in the construction and maintenance of public land roads and bridges (for example, upgrading timber structures to fire-resistant materials), management of hazardous trees, vehicles and equipment to ensure that firefighters can safely access the forest for fire prevention, preparedness, fuel management (including planned burning and mechanical treatment), suppression and recovery operations, under conditions of increased fire frequency and intensity.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 66
- },
- {
-  "id": "6.9",
-  "rec": 6,
-  "text": "To complement new fuel breaks on public land, DELWP and DoT will work in partnership to identify, prioritise and conduct fuel management along major arterial roads where road positioning provides strategic advantage for bushfire suppression.",
-  "status": "Closed",
-  "report": "2024",
-  "page": 66
- },
- {
-  "id": "6.10",
-  "rec": 6,
-  "text": "DoT will also investigate vegetation management measures for the benefit of both biodiversity conservation and fuel reduction, such as the removal of invasive shrubs and the restoration of low biomass native grasslands.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 66
- },
- {
-  "id": "7.1",
-  "rec": 7,
-  "text": "DELWP and CFA are currently improving how weather conditions are reflected in bushfire risk modelling, improving data on house loss and asset location, and improving understanding of the likelihood of ignition events.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 67
- },
- {
-  "id": "7.2",
-  "rec": 7,
-  "text": "DELWP has recently developed methods to measure the specific contribution of fuel management to risk reduction, improving Victoria’s ability to measure the effectiveness of fuel management in reducing bushfire risk.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 67
- },
- {
-  "id": "7.3",
-  "rec": 7,
-  "text": "DELWP will improve its bushfire risk data and modelling through the Risk 2.0 project.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 67,
-  "short": true
- },
- {
-  "id": "7.4",
-  "rec": 7,
-  "text": "DELWP will prepare a bushfire science, fire ecology and knowledge and predictive services strategic plan, to identify priority investment areas by April 2021.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 67
- },
- {
-  "id": "7.5",
-  "rec": 7,
-  "text": "DELWP will ensure that all land and fire management agencies and local government have ongoing access to current bushfire risk information and will investigate the appropriate mechanism/s to deliver this by June 2021.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 67
- },
- {
-  "id": "7.6",
-  "rec": 7,
-  "text": "The Victorian Government will provide additional funding to support Traditional Owners to lead implementation of the Cultural Fire Strategy.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 67
- },
- {
-  "id": "7.7",
-  "rec": 7,
-  "text": "DELWP will work in partnership with the CFA to develop and coordinate the state-wide application of tools to support risk-based bushfire management across public and private land.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 67
- },
- {
-  "id": "8.1",
-  "rec": 8,
-  "text": "DELWP will release its 2019-20 fuel management report by December 2020.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 68
- },
- {
-  "id": "8.2",
-  "rec": 8,
-  "text": "DELWP will engage with legislated fuel managers to identify additional existing data that can be incorporated into the 2020–21 fuel management report.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 68
- },
- {
-  "id": "8.3",
-  "rec": 8,
-  "text": "DELWP will expand the fuel management Monitoring, Evaluation and Reporting Framework and the annual Fuel Management Report, to incorporate private land, roadsides and public land managed by other agencies.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 68
- },
- {
-  "id": "9.1",
-  "rec": 9,
-  "text": "DELWP and CFA are undertaking work to improve bushfire risk data and modelling.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 69
- },
- {
-  "id": "9.2",
-  "rec": 9,
-  "text": "DELWP and CFA are currently updating approaches to modelling risk, centred on a metric of house loss.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 69
- },
- {
-  "id": "9.3",
-  "rec": 9,
-  "text": "DELWP is currently undertaking work to improve modelling of the impact of fuel management on environmental values, including threatened species.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 69
- },
- {
-  "id": "9.4",
-  "rec": 9,
-  "text": "DELWP will deliver a new spatial dataset (to underpin bushfire risk modelling) that provides enhanced understanding of asset location by June 2021.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 69
- },
- {
-  "id": "9.5",
-  "rec": 9,
-  "text": "DELWP will commission a comprehensive review of fuel management targets and provide advice to Victorian Government.",
-  "status": "In progress",
-  "report": "open",
-  "page": 69,
-  "title": "Set new targets for bushfire risk"
- },
- {
-  "id": "10.1",
-  "rec": 10,
-  "text": "EMV released the SEMP in September 2020. The SEMP sets out the roles and responsibilities of individuals and households, as well as clarifies roles and assign responsibilities to the emergency management sector agencies, business, community groups and networks.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 70
- },
- {
-  "id": "10.2",
-  "rec": 10,
-  "text": "As part of the development of a state-wide community led preparedness strategy in response to the community preparedness recommendation of the 10-year Review report EMV will work with the sector to ensure that the shared responsibility model in the SEMP is further progressed through the regional and municipal emergency management planning processes.",
-  "status": "In progress",
-  "report": "open",
-  "page": 70,
-  "title": "Finish the last council emergency plans, so everyone knows their role"
- },
- {
-  "id": "10.3",
-  "rec": 10,
-  "text": "EMV and its sector partners will use the Victorian Preparedness Framework to plan and test different high-impact, plausible scenarios across the sector and with communities, to embed what shared responsibility means.",
-  "status": "Complete",
-  "report": "2026",
-  "page": 70
- },
- {
-  "id": "10.4",
-  "rec": 10,
-  "text": "EMV and responder agencies will forge stronger partnerships with the private sector in emergency planning and response as part of the shared responsibility model, building on the Critical Infrastructure Resilience Plans and Sector Resilience Networks.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 70
- },
- {
-  "id": "10.5",
-  "rec": 10,
-  "text": "The Victorian Government will continue to invest in different communication strategies to build a common understanding of risk and what individuals, households and communities can do to act and mitigate risk (for example, seasonal campaigns, engagement through the Safer Together Program and other year-round opportunities).",
-  "status": "Complete",
-  "report": "2024",
-  "page": 70
- },
- {
-  "id": "11.1",
-  "rec": 11,
-  "text": "The Victorian Government is reviewing State of Disaster legislation to ensure that existing powers in relation to evacuation are adequate for different emergency scenarios.",
-  "status": "In progress",
-  "report": "open",
-  "page": 71,
-  "title": "Finish the review of State of Disaster and evacuation powers"
- },
- {
-  "id": "11.2",
-  "rec": 11,
-  "text": "Evacuation plans for flood risk communities are being refined to reflect a possible wet spring and COVID-19 requirements.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 71
- },
- {
-  "id": "11.3",
-  "rec": 11,
-  "text": "The Victorian Government has committed to reviewing Victoria’s Code Red arrangements to ensure there is absolute clarity in relation to evacuation requirements and expectations.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 71
- },
- {
-  "id": "11.4",
-  "rec": 11,
-  "text": "Prior to the 2021–22 financial year, the Victorian Government will make sure consistent processes and communications are developed in relation to evacuations and the closure of access roads, parks and reserves.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 71
- },
- {
-  "id": "11.5",
-  "rec": 11,
-  "text": "Victoria Police, in collaboration with relevant agencies, will update the Joint Standard Operating Procedure (JSOP) for evacuations and other relevant doctrine to incorporate learnings from evacuations during the 2019-20 summer.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 71
- },
- {
-  "id": "11.6",
-  "rec": 11,
-  "text": "Victoria Police, in conjunction with responder agencies will update and enhance risk intelligence and predictive service offerings to support evacuation decision-making as it applies to evacuation planning and support the development of modelling to enhance the future development of risk-based evacuation and localised emergency management plans.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 71
- },
- {
-  "id": "11.7",
-  "rec": 11,
-  "text": "Victoria Police in conjunction with sector partners, commit to applying learnings from Exercise Praesidio - a simulated bushfire evacuation in 2019 involving the Powelltown, Three Bridges and Gilderoy communities – to improve future evacuation plans, processes and capability.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 72
- },
- {
-  "id": "11.8",
-  "rec": 11,
-  "text": "Victoria Police will work with regions, partner agencies and the community to review, enhance and further develop evacuation plans for high-risk communities including those in remote locations.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 72
- },
- {
-  "id": "11.9",
-  "rec": 11,
-  "text": "To further strengthen evacuation plans and processes, Victoria Police commits to work with the Bureau of Meteorology (BoM), land managers, fire agencies and the community to better understand and identify risks on a year-to-year basis, taking into account factors such as climate change, seasonal conditions, and previous bushfire history.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 72
- },
- {
-  "id": "11.10",
-  "rec": 11,
-  "text": "Victoria Police, in conjunction with sector partners, will develop and deliver training and exercising to key incident management and decision-making personnel on improved evacuation doctrine and processes.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 72
- },
- {
-  "id": "11.11",
-  "rec": 11,
-  "text": "Victoria Police will look at creating a cadre of specially trained personnel equipped to undertake evacuation and traffic management roles required in an emergency, to ensure evacuation and early departure from at-risk areas occurs seamlessly.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 72
- },
- {
-  "id": "11.12",
-  "rec": 11,
-  "text": "The Victorian Government commits to improving evacuation decision-making processes – for example, through expanded use of more sophisticated tools such as spatially based evacuation planning currently being trialled along the Great Ocean Road.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 72
- },
- {
-  "id": "12.1",
-  "rec": 12,
-  "text": "The SEMP incorporates command and control arrangement flexibility to enable a more agile response to concurrent and compounding emergencies.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 73
- },
- {
-  "id": "12.2",
-  "rec": 12,
-  "text": "EMV and agencies will confirm control arrangements in readiness for 2020–21 summer season, including the intended use and application of any area of operation, and subsequently exercise the state and regional control teams to ensure arrangements and processes are understood.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 73
- },
- {
-  "id": "12.3",
-  "rec": 12,
-  "text": "EMV and its partners will train personnel on any consequential changes to the tiers of control through the introduction of the SEMP and undertaking scenario exercises to test the respective state, regional and municipal emergency management plans.",
-  "status": "Complete",
-  "report": "2026",
-  "page": 73
- },
- {
-  "id": "12.4",
-  "rec": 12,
-  "text": "State, regional and incident tier arrangements will be reinforced through the delivery of the Regional and Municipal Emergency Management plans to better support emergency response activities.",
-  "status": "In progress",
-  "report": "open",
-  "page": 73,
-  "title": "Finish the council plans that support regional and local control"
- },
- {
-  "id": "12.5",
-  "rec": 12,
-  "text": "The revised State Bushfire Plan will inform any changes to arrangements to the existing tiers of command and control for bushfire, while improving the doctrine that supports the operation of each tier by clearly defining roles and responsibilities, supported by consistent implementation of agreed Australasian Inter-service Incident Management System structures.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 73
- },
- {
-  "id": "12.6",
-  "rec": 12,
-  "text": "The Victorian Government commits to developing community-focused communication and engagement strategies to build greater understanding of operational structures and arrangements across all phases of emergencies.",
-  "status": "Complete",
-  "report": "2026",
-  "page": 73
- },
- {
-  "id": "12.7",
-  "rec": 12,
-  "text": "EMV will conduct a review of the introduction of the first SEMP following the 2020–21 fire season, to inform any necessary changes, prior to the 2021–22 fire season.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 73
- },
- {
-  "id": "13.1",
-  "rec": 13,
-  "text": "EMV will commence work with the sector to update shift roster and handover processes including the use and application of existing incident action planning guidance and tools, as well as creation of new tools such as standardised handover templates.",
-  "status": "Complete",
-  "report": "2026",
-  "page": 74
- },
- {
-  "id": "13.2",
-  "rec": 13,
-  "text": "EMV will update the pre-season training content so that handover practices and processes are properly understood in state, regional and incident control centres, as well as reinforcing consistent application of incident action planning, especially during protracted and complex events.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 74
- },
- {
-  "id": "13.3",
-  "rec": 13,
-  "text": "The Real Time Monitoring and Evaluation (RTM&E) program will include examination of handover processes and incident action planning as part of the state’s Assurance and Learning Unit 2020–21 season activity.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 74
- },
- {
-  "id": "13.4",
-  "rec": 13,
-  "text": "EMV will consider compliance auditing across a range of critical incident management practices, such as measuring progress towards achieving incident objectives and completing handovers, as part of the development of a sector-wide outcomes framework in response to the sector-wide outcomes recommendation in the Review report.",
-  "status": "Closed",
-  "report": "2024",
-  "page": 74
- },
- {
-  "id": "13.5",
-  "rec": 13,
-  "text": "As part of the investment in training for the sector identified in the sector capability and capacity recommendation in the review report, the Victorian Government will ensure that Incident Management Team personnel are provided with the training, exercising and simulation experiences required to effectively perform their roles and apply these processes in an environment with increasing complexities and overlapping emergencies.",
-  "status": "In progress",
-  "report": "open",
-  "page": 74,
-  "title": "Give incident teams the training and simulation they need"
- },
- {
-  "id": "13.6",
-  "rec": 13,
-  "text": "IGEM recognised the significant achievements of Victoria’s response to the 2019-20 bushfires, despite the challenges presented by the scale, extent and duration of the season.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 75
- },
- {
-  "id": "13.7",
-  "rec": 13,
-  "text": "The Victorian Government is committed to improving handover processes, particularly across different shifts and personnel changes, to facilitate more effective and consistent handover and incident management practices.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 75
- },
- {
-  "id": "14.1",
-  "rec": 14,
-  "text": "EMV will work with the sector to examine the application and constraints of resource management, with a view to developing a standing state strategic resource plan.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 75
- },
- {
-  "id": "14.2",
-  "rec": 14,
-  "text": "EMV will as a priority, develop common incident resourcing principles to maximise deployment and resourcing, along with a fit for purpose safety management system that can integrate information from across agencies.",
-  "status": "Closed",
-  "report": "2022",
-  "page": 75
- },
- {
-  "id": "14.3",
-  "rec": 14,
-  "text": "EMV will work with the sector to update and re-issue the multi-agency Fatigue Management Safety Fact Sheet and include fatigue management content within pre-season briefings.",
-  "status": "Closed",
-  "report": "2022",
-  "page": 75
- },
- {
-  "id": "14.4",
-  "rec": 14,
-  "text": "EMV will work on guidelines for deploying people safely, as part of a new operating model.",
-  "status": "Closed",
-  "report": "2024",
-  "page": 76,
-  "short": true
- },
- {
-  "id": "14.5",
-  "rec": 14,
-  "text": "EMV will work with the sector to develop and implement a robust system for Occupational Health and Safety (OH&S) incident management.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 76
- },
- {
-  "id": "14.6",
-  "rec": 14,
-  "text": "EMV will initiate research into interstate and international rostering and resourcing management arrangements, to identify potential improvements or alternative models to the current Victorian arrangements.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 76
- },
- {
-  "id": "14.7",
-  "rec": 14,
-  "text": "EMV will, in consultation with all agencies, develop consolidated fatigue management guidance to inform multi-agency incident operations.",
-  "status": "Closed",
-  "report": "2021",
-  "page": 76
- },
- {
-  "id": "15.1",
-  "rec": 15,
-  "text": "EMV has appointed critical roles following the response to the 2019-20 fire season.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 76
- },
- {
-  "id": "15.2",
-  "rec": 15,
-  "text": "EMV and sector partners have been and will continue to utilise the Victorian Preparedness Framework to assess the capability and inform capacity requirements required to plan for, withstand and recover from emergencies.",
-  "status": "In progress",
-  "report": "open",
-  "page": 76,
-  "title": "Assess all the skills Victoria needs for the next emergency"
- },
- {
-  "id": "15.3",
-  "rec": 15,
-  "text": "Local Government Victoria will continue its work with local government authorities to implement its Councils and Emergencies Project.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 76
- },
- {
-  "id": "15.4",
-  "rec": 15,
-  "text": "The sector, supported by EMV's leadership, commits to a set of capacity improvements.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 77,
-  "short": true
- },
- {
-  "id": "15.5",
-  "rec": 15,
-  "text": "Review the training and accreditation program for incident management staff and critical roles.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 77,
-  "short": true
- },
- {
-  "id": "15.6",
-  "rec": 15,
-  "text": "Recruit the people needed to manage seasonal risks before the 2020–21 season.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 77,
-  "short": true
- },
- {
-  "id": "15.7",
-  "rec": 15,
-  "text": "Work with agencies to document the services and supports they bring to emergencies.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 77,
-  "short": true
- },
- {
-  "id": "15.8",
-  "rec": 15,
-  "text": "As part of the development of a contemporary emergency management operating model identified in the response to the Review, EMV will work with the sector to review workforce needs, to inform the design of a capability model that incorporates strategic recruitment, accreditation and retention, in paid and volunteer workforces.",
-  "status": "Closed",
-  "report": "2024",
-  "page": 77
- },
- {
-  "id": "15.9",
-  "rec": 15,
-  "text": "EMV will work with responder agencies to ensure that the assets, tools and equipment required to effectively and safely respond to bushfire emergencies in a changing climate and physical environment are identified and incorporated in future business cases.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 77
- },
- {
-  "id": "15.10",
-  "rec": 15,
-  "text": "EMV will work with climate scientists to undertake a review of emergency risks under climate scenarios across a range of hazard types to inform future capacity requirements.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 77
- },
- {
-  "id": "16.1",
-  "rec": 16,
-  "text": "EMV has appointed a dedicated Cross-Border and Preparedness Operations Manager since the end of the 2019-20 fire season, whose immediate priorities are to assess existing cross-border mutual aid agreements for emergency management.",
-  "status": "Complete",
-  "report": "2021",
-  "page": 78
- },
- {
-  "id": "16.2",
-  "rec": 16,
-  "text": "EMV will lead a sector review to ensure cohesive and consistent warnings and advice messages are broadcast along borders.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 78
- },
- {
-  "id": "16.3",
-  "rec": 16,
-  "text": "EMV will work closely with relevant stakeholders in Victoria, New South Wales, South Australia and Tasmania to implement improvements in emergency preparedness and response, including formalising procedures for deployment of liaison officers across borders.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 78
- },
- {
-  "id": "16.4",
-  "rec": 16,
-  "text": "Prior to the 2020–21 fire season, EMV will work with the Department of Jobs, Precincts and Regions and the Victorian Cross-Border Commissioner to clarify emergency management roles and responsibilities of the Victorian Cross-Border Commissioner.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 78
- },
- {
-  "id": "16.5",
-  "rec": 16,
-  "text": "The EMC will continue to strengthen the interests of Victoria through representation on the Commissioners and Chief Officers Strategic Committee in relation to the Arrangement for Interstate Assistance.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 78
- },
- {
-  "id": "16.6",
-  "rec": 16,
-  "text": "EMV and the sector will identify cross-border risks and opportunities through the Regional and Municipal Emergency Management Planning processes.",
-  "status": "Complete",
-  "report": "2026",
-  "page": 78
- },
- {
-  "id": "16.7",
-  "rec": 16,
-  "text": "EMV commits to undertaking scenario exercises with cross-border emergency management partners to foster interoperability and stronger relationships between states.",
-  "status": "In progress",
-  "report": "open",
-  "page": 78,
-  "title": "Practise with every neighbouring border committee"
- },
- {
-  "id": "16.8",
-  "rec": 16,
-  "text": "Victoria will work with other states to ensure interoperability of systems and standardised tools as far as possible, to support cross border assistance.",
-  "status": "In progress",
-  "report": "open",
-  "page": 78,
-  "title": "Make systems and tools work across state borders"
- },
- {
-  "id": "17.1",
-  "rec": 17,
-  "text": "EMV will enhance the VicEmergency app and website to better accommodate needs of CALD communities ahead of the 2020–21 fire season.",
-  "status": "In progress",
-  "report": "open",
-  "page": 79,
-  "title": "Make the VicEmergency app work for people from different language backgrounds"
- },
- {
-  "id": "17.2",
-  "rec": 17,
-  "text": "Before the 2021–22 financial year, EMV - in collaboration with agencies - will review and update the Victorian Warning Protocol, Joint Standard Operating Procedure 4.01 – Public Information and Warnings, and other guidelines and documentation, to incorporate the findings of the IGEM Inquiry.",
-  "status": "Complete",
-  "report": "2022",
-  "page": 79
- },
- {
-  "id": "17.3",
-  "rec": 17,
-  "text": "Victoria will continue to take the lead in working with other states and territories to agree to, and seek national funding for, enhancements to the Emergency Alert platform.",
-  "status": "Closed",
-  "report": "2024",
-  "page": 79
- },
- {
-  "id": "17.4",
-  "rec": 17,
-  "text": "The Victorian Government will investigate options for disseminating critical information across a range of emergencies in multiple languages, building on lessons learned from both the bushfires and COVID-19 pandemic.",
-  "status": "Complete",
-  "report": "2026",
-  "page": 79
- },
- {
-  "id": "17.5",
-  "rec": 17,
-  "text": "Victoria will look to partner with the Commonwealth and target its $37.1 million package to strengthen telecommunications resilience in socially and geographically isolated communities in bushfire and disaster-prone areas.",
-  "status": "Complete",
-  "report": "2024",
-  "page": 79
- },
- {
-  "id": "17.6",
-  "rec": 17,
-  "text": "To support dissemination and improved individual and community awareness of the impacts, disruptions and closures to the road network due to emergencies, DoT will seek funding to upgrade and modernise the VicTraffic App.",
-  "status": "In progress",
-  "report": "open",
-  "page": 80,
-  "title": "Finish modernising VicTraffic for road closures in emergencies"
- }
+  {
+    "id": "1.1",
+    "rec": 1,
+    "text": "EMV is working with the sector to adapt its preparedness planning arrangements, including training and accreditation, to accommodate COVID-19 restrictions.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 60
+  },
+  {
+    "id": "1.2",
+    "rec": 1,
+    "text": "The emergency management sector is on track to deliver earlier pre-season preparedness briefings, including its State seasonal outlook, to inform briefings and training sessions across regional and municipal levels.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 60
+  },
+  {
+    "id": "1.3",
+    "rec": 1,
+    "text": "Ahead of this fire season, the Victorian Government will invest in sector capacity and capability through recruitment, training and accreditation of key roles.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 60
+  },
+  {
+    "id": "1.4",
+    "rec": 1,
+    "text": "Before the 2020–21 bushfire season, EMV will release an updated Emergency Risk in Victoria report, confirming the highest priority risks in Victoria.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 60
+  },
+  {
+    "id": "1.5",
+    "rec": 1,
+    "text": "EMV will release the first Victorian SEMP in September 2020, which will articulate Victoria’s preparedness arrangements, including the command and control structures and plans and procedures necessary to efficiently and effectively undertake emergency responses.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 60
+  },
+  {
+    "id": "1.6",
+    "rec": 1,
+    "text": "In the lead-up to the 2020–21 fire season, EMV will work with responder agencies to review arrangements to ensure all required plans and procedures, recruitment, briefings and training are in place and completed.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 60
+  },
+  {
+    "id": "1.7",
+    "rec": 1,
+    "text": "EMV and the sector will commence a review of Victoria’s State Bushfire Plan ahead of the 2021–22 fire season.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 61
+  },
+  {
+    "id": "1.8",
+    "rec": 1,
+    "text": "The attestation process will be broadened to address a wider range of emergency risks, including non-seasonal risks.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 61
+  },
+  {
+    "id": "2.1",
+    "rec": 2,
+    "text": "DELWP will continue to work with Traditional Owners to implement the Cultural Fire Strategy.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 61
+  },
+  {
+    "id": "2.2",
+    "rec": 2,
+    "text": "DELWP and DJCS will lead a review of the legislative framework and consider legislative change. Changes will be introduced in 2022.",
+    "status": "In progress",
+    "report": "open",
+    "page": 61,
+    "title": "Change the law on reducing bushfire fuel"
+  },
+  {
+    "id": "2.3",
+    "rec": 2,
+    "text": "DELWP will work with road and rail managers, local government and other stakeholders to ensure clarity on regulatory controls and deliver efficient approvals processes relevant to activities to reduce bushfire risk, such as permitted native vegetation removal and permits to burn off while ensuring environmental protections are maintained.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 62
+  },
+  {
+    "id": "3.1",
+    "rec": 3,
+    "text": "DELWP will deliver an expanded Safer Together program, including increased involvement for EMV, the CFA, DoT and its agencies, and local government by December 2020.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 62
+  },
+  {
+    "id": "3.2",
+    "rec": 3,
+    "text": "DELWP and CFA will release updated regional Bushfire Management Strategies to guide fuel management activities across public and private land by December 2020.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 62
+  },
+  {
+    "id": "3.3",
+    "rec": 3,
+    "text": "DELWP, in collaboration with EMV and other land and fire managers, will lead the development of a whole of sector strategy to guide land and fire management in the context of a changing climate, growing population and changing demographics by November 2021.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 63
+  },
+  {
+    "id": "3.4",
+    "rec": 3,
+    "text": "DELWP will review risk-based strategic and operational planning frameworks and processes to better incorporate roadsides and private land by December 2022.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 63
+  },
+  {
+    "id": "3.5",
+    "rec": 3,
+    "text": "DELWP will review the fuel management Monitoring, Evaluation and Reporting Framework and the annual Fuel Management Report to identify changes required to more fully incorporate private land and roadsides.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 63
+  },
+  {
+    "id": "3.6",
+    "rec": 3,
+    "text": "DELWP, in partnership with DoT, local government and other road and rail managers, will review existing roadside spatial datasets to identify gaps and opportunities to improve the consistency and usability of these datasets to manage bushfire risk on roadsides and rail corridors.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 63
+  },
+  {
+    "id": "4.1",
+    "rec": 4,
+    "text": "DELWP will establish an Office of Bushfire Risk Management (OBRM) to lead and coordinate the implementation of evidence-based fuel management policy, practice and assurance and reporting on activities on both public and private land in Victoria.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 63
+  },
+  {
+    "id": "4.2",
+    "rec": 4,
+    "text": "DELWP will establish an Advisory Panel to advise the Secretary to DELWP on agreed priority focus areas that assist the OBRM to effectively acquit its accountability to lead and coordinate the implementation of bushfire risk management (including advice on target setting), planning, delivery, assurance mechanisms and frameworks, and reporting across all public and private land in Victoria.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 63
+  },
+  {
+    "id": "4.3",
+    "rec": 4,
+    "text": "DELWP will deliver an expanded Safer Together program, including increased involvement for EMV, the CFA, DoT and its agencies, and local government by December 2020, as outlined in response to Recommendation 3.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 64
+  },
+  {
+    "id": "4.4",
+    "rec": 4,
+    "text": "DELWP and CFA will release updated regional Bushfire Management Strategies to guide fuel management activities across public and private land by December 2020, as outlined in response to Recommendation 3.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 64
+  },
+  {
+    "id": "5.1",
+    "rec": 5,
+    "text": "DELWP and CFA will release updated regional Bushfire Management Strategies by December 2020, with information to help communities understand bushfire risk at a landscape level.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 64
+  },
+  {
+    "id": "5.2",
+    "rec": 5,
+    "text": "DELWP will update and simplify its public information about fuel management and bushfire risk by June 2021.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 64
+  },
+  {
+    "id": "5.3",
+    "rec": 5,
+    "text": "DELWP will develop a community engagement process as part of the review of the bushfire risk target.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 65
+  },
+  {
+    "id": "5.4",
+    "rec": 5,
+    "text": "By December 2021, DELWP will develop shared guidance and principles for engaging with communities and with other agencies involved in bushfire risk management.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 65
+  },
+  {
+    "id": "5.5",
+    "rec": 5,
+    "text": "The whole of sector strategy for bushfire management will draw on behavioural change work being carried out under Safer Together to support people to take action to address bushfire risk in their local area and on their own land.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 65
+  },
+  {
+    "id": "6.1",
+    "rec": 6,
+    "text": "DELWP is enhancing Victoria’s network of strategic fuel breaks and is planning for how this can be expanded further in preparation for the 2020–21 fire season.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 65
+  },
+  {
+    "id": "6.2",
+    "rec": 6,
+    "text": "DELWP will include additional data regarding the non-burn component of fuel management treatment on public land, track annual change, and provide a comparison to the previous three years as detailed in DELWP’s 2019-20 fuel management report",
+    "status": "Complete",
+    "report": "2022",
+    "page": 65
+  },
+  {
+    "id": "6.3",
+    "rec": 6,
+    "text": "DELWP will work in partnership with DoT, other road and rail managers, CFA and local government to identify key arterial roads that provide strategic advantage for firefighting, and work together to conduct priority fuel treatment works ahead of the 2020–21 fire season.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 65
+  },
+  {
+    "id": "6.4",
+    "rec": 6,
+    "text": "The Victorian Government will increase its investment in non-burning fuel management treatment, including mechanical treatment, through DELWP, CFA, DoT and local government.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 66
+  },
+  {
+    "id": "6.5",
+    "rec": 6,
+    "text": "DELWP will expand the permanent network of strategic fuel breaks across Victoria by December 2022.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 66
+  },
+  {
+    "id": "6.6",
+    "rec": 6,
+    "text": "DELWP will continue to deliver an expanded 365-day per year fuel management program to respond to earlier and longer bushfire seasons and enhance Victoria’s first attack capacity including personnel, plant and equipment.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 66
+  },
+  {
+    "id": "6.7",
+    "rec": 6,
+    "text": "DELWP will develop a strategy for the transition and retention of forestry contractors by June 2021, to ensure ready availability of specialist skills and machinery for the creation of fuel breaks, removal of hazardous trees and reopening of roads remain available to support bushfire and emergency management operations.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 66
+  },
+  {
+    "id": "6.8",
+    "rec": 6,
+    "text": "The Victorian Government will increase its investment in the construction and maintenance of public land roads and bridges (for example, upgrading timber structures to fire-resistant materials), management of hazardous trees, vehicles and equipment to ensure that firefighters can safely access the forest for fire prevention, preparedness, fuel management (including planned burning and mechanical treatment), suppression and recovery operations, under conditions of increased fire frequency and intensity.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 66
+  },
+  {
+    "id": "6.9",
+    "rec": 6,
+    "text": "To complement new fuel breaks on public land, DELWP and DoT will work in partnership to identify, prioritise and conduct fuel management along major arterial roads where road positioning provides strategic advantage for bushfire suppression.",
+    "status": "Closed",
+    "report": "2024",
+    "page": 66
+  },
+  {
+    "id": "6.10",
+    "rec": 6,
+    "text": "DoT will also investigate vegetation management measures for the benefit of both biodiversity conservation and fuel reduction, such as the removal of invasive shrubs and the restoration of low biomass native grasslands.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 66
+  },
+  {
+    "id": "7.1",
+    "rec": 7,
+    "text": "DELWP and CFA are currently improving how weather conditions are reflected in bushfire risk modelling, improving data on house loss and asset location, and improving understanding of the likelihood of ignition events.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 67
+  },
+  {
+    "id": "7.2",
+    "rec": 7,
+    "text": "DELWP has recently developed methods to measure the specific contribution of fuel management to risk reduction, improving Victoria’s ability to measure the effectiveness of fuel management in reducing bushfire risk.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 67
+  },
+  {
+    "id": "7.3",
+    "rec": 7,
+    "text": "DELWP will improve its bushfire risk data and modelling through the Risk 2.0 project.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 67
+  },
+  {
+    "id": "7.4",
+    "rec": 7,
+    "text": "DELWP will prepare a bushfire science, fire ecology and knowledge and predictive services strategic plan, to identify priority investment areas by April 2021.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 67
+  },
+  {
+    "id": "7.5",
+    "rec": 7,
+    "text": "DELWP will ensure that all land and fire management agencies and local government have ongoing access to current bushfire risk information and will investigate the appropriate mechanism/s to deliver this by June 2021.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 67
+  },
+  {
+    "id": "7.6",
+    "rec": 7,
+    "text": "The Victorian Government will provide additional funding to support Traditional Owners to lead implementation of the Cultural Fire Strategy.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 67
+  },
+  {
+    "id": "7.7",
+    "rec": 7,
+    "text": "DELWP will work in partnership with the CFA to develop and coordinate the state-wide application of tools to support risk-based bushfire management across public and private land.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 67
+  },
+  {
+    "id": "8.1",
+    "rec": 8,
+    "text": "DELWP will release its 2019-20 fuel management report by December 2020.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 68
+  },
+  {
+    "id": "8.2",
+    "rec": 8,
+    "text": "DELWP will engage with legislated fuel managers to identify additional existing data that can be incorporated into the 2020–21 fuel management report.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 68
+  },
+  {
+    "id": "8.3",
+    "rec": 8,
+    "text": "DELWP will expand the fuel management Monitoring, Evaluation and Reporting Framework and the annual Fuel Management Report, to incorporate private land, roadsides and public land managed by other agencies.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 68
+  },
+  {
+    "id": "9.1",
+    "rec": 9,
+    "text": "DELWP and CFA are undertaking work to improve bushfire risk data and modelling.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 69
+  },
+  {
+    "id": "9.2",
+    "rec": 9,
+    "text": "DELWP and CFA are currently updating approaches to modelling risk, centred on a metric of house loss.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 69
+  },
+  {
+    "id": "9.3",
+    "rec": 9,
+    "text": "DELWP is currently undertaking work to improve modelling of the impact of fuel management on environmental values, including threatened species.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 69
+  },
+  {
+    "id": "9.4",
+    "rec": 9,
+    "text": "DELWP will deliver a new spatial dataset (to underpin bushfire risk modelling) that provides enhanced understanding of asset location by June 2021.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 69
+  },
+  {
+    "id": "9.5",
+    "rec": 9,
+    "text": "DELWP will commission a comprehensive review of fuel management targets and provide advice to Victorian Government.",
+    "status": "In progress",
+    "report": "open",
+    "page": 69,
+    "title": "Set new targets for bushfire risk"
+  },
+  {
+    "id": "10.1",
+    "rec": 10,
+    "text": "EMV released the SEMP in September 2020. The SEMP sets out the roles and responsibilities of individuals and households, as well as clarifies roles and assign responsibilities to the emergency management sector agencies, business, community groups and networks.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 70
+  },
+  {
+    "id": "10.2",
+    "rec": 10,
+    "text": "As part of the development of a state-wide community led preparedness strategy in response to the community preparedness recommendation of the 10-year Review report EMV will work with the sector to ensure that the shared responsibility model in the SEMP is further progressed through the regional and municipal emergency management planning processes.",
+    "status": "In progress",
+    "report": "open",
+    "page": 70,
+    "title": "Finish the last council emergency plans, so everyone knows their role"
+  },
+  {
+    "id": "10.3",
+    "rec": 10,
+    "text": "EMV and its sector partners will use the Victorian Preparedness Framework to plan and test different high-impact, plausible scenarios across the sector and with communities, to embed what shared responsibility means.",
+    "status": "Complete",
+    "report": "2026",
+    "page": 70
+  },
+  {
+    "id": "10.4",
+    "rec": 10,
+    "text": "EMV and responder agencies will forge stronger partnerships with the private sector in emergency planning and response as part of the shared responsibility model, building on the Critical Infrastructure Resilience Plans and Sector Resilience Networks.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 70
+  },
+  {
+    "id": "10.5",
+    "rec": 10,
+    "text": "The Victorian Government will continue to invest in different communication strategies to build a common understanding of risk and what individuals, households and communities can do to act and mitigate risk (for example, seasonal campaigns, engagement through the Safer Together Program and other year-round opportunities).",
+    "status": "Complete",
+    "report": "2024",
+    "page": 70
+  },
+  {
+    "id": "11.1",
+    "rec": 11,
+    "text": "The Victorian Government is reviewing State of Disaster legislation to ensure that existing powers in relation to evacuation are adequate for different emergency scenarios.",
+    "status": "In progress",
+    "report": "open",
+    "page": 71,
+    "title": "Finish the review of State of Disaster and evacuation powers"
+  },
+  {
+    "id": "11.2",
+    "rec": 11,
+    "text": "Evacuation plans for flood risk communities are being refined to reflect a possible wet spring and COVID-19 requirements.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 71
+  },
+  {
+    "id": "11.3",
+    "rec": 11,
+    "text": "The Victorian Government has committed to reviewing Victoria’s Code Red arrangements to ensure there is absolute clarity in relation to evacuation requirements and expectations.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 71
+  },
+  {
+    "id": "11.4",
+    "rec": 11,
+    "text": "Prior to the 2021–22 financial year, the Victorian Government will make sure consistent processes and communications are developed in relation to evacuations and the closure of access roads, parks and reserves.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 71
+  },
+  {
+    "id": "11.5",
+    "rec": 11,
+    "text": "Victoria Police, in collaboration with relevant agencies, will update the Joint Standard Operating Procedure (JSOP) for evacuations and other relevant doctrine to incorporate learnings from evacuations during the 2019-20 summer.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 71
+  },
+  {
+    "id": "11.6",
+    "rec": 11,
+    "text": "Victoria Police, in conjunction with responder agencies will update and enhance risk intelligence and predictive service offerings to support evacuation decision-making as it applies to evacuation planning and support the development of modelling to enhance the future development of risk-based evacuation and localised emergency management plans.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 71
+  },
+  {
+    "id": "11.7",
+    "rec": 11,
+    "text": "Victoria Police in conjunction with sector partners, commit to applying learnings from Exercise Praesidio - a simulated bushfire evacuation in 2019 involving the Powelltown, Three Bridges and Gilderoy communities – to improve future evacuation plans, processes and capability.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 72
+  },
+  {
+    "id": "11.8",
+    "rec": 11,
+    "text": "Victoria Police will work with regions, partner agencies and the community to review, enhance and further develop evacuation plans for high-risk communities including those in remote locations.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 72
+  },
+  {
+    "id": "11.9",
+    "rec": 11,
+    "text": "To further strengthen evacuation plans and processes, Victoria Police commits to work with the Bureau of Meteorology (BoM), land managers, fire agencies and the community to better understand and identify risks on a year-to-year basis, taking into account factors such as climate change, seasonal conditions, and previous bushfire history.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 72
+  },
+  {
+    "id": "11.10",
+    "rec": 11,
+    "text": "Victoria Police, in conjunction with sector partners, will develop and deliver training and exercising to key incident management and decision-making personnel on improved evacuation doctrine and processes.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 72
+  },
+  {
+    "id": "11.11",
+    "rec": 11,
+    "text": "Victoria Police will look at creating a cadre of specially trained personnel equipped to undertake evacuation and traffic management roles required in an emergency, to ensure evacuation and early departure from at-risk areas occurs seamlessly.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 72
+  },
+  {
+    "id": "11.12",
+    "rec": 11,
+    "text": "The Victorian Government commits to improving evacuation decision-making processes – for example, through expanded use of more sophisticated tools such as spatially based evacuation planning currently being trialled along the Great Ocean Road.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 72
+  },
+  {
+    "id": "12.1",
+    "rec": 12,
+    "text": "The SEMP incorporates command and control arrangement flexibility to enable a more agile response to concurrent and compounding emergencies.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 73
+  },
+  {
+    "id": "12.2",
+    "rec": 12,
+    "text": "EMV and agencies will confirm control arrangements in readiness for 2020–21 summer season, including the intended use and application of any area of operation, and subsequently exercise the state and regional control teams to ensure arrangements and processes are understood.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 73
+  },
+  {
+    "id": "12.3",
+    "rec": 12,
+    "text": "EMV and its partners will train personnel on any consequential changes to the tiers of control through the introduction of the SEMP and undertaking scenario exercises to test the respective state, regional and municipal emergency management plans.",
+    "status": "Complete",
+    "report": "2026",
+    "page": 73
+  },
+  {
+    "id": "12.4",
+    "rec": 12,
+    "text": "State, regional and incident tier arrangements will be reinforced through the delivery of the Regional and Municipal Emergency Management plans to better support emergency response activities.",
+    "status": "In progress",
+    "report": "open",
+    "page": 73,
+    "title": "Finish the council plans that support regional and local control"
+  },
+  {
+    "id": "12.5",
+    "rec": 12,
+    "text": "The revised State Bushfire Plan will inform any changes to arrangements to the existing tiers of command and control for bushfire, while improving the doctrine that supports the operation of each tier by clearly defining roles and responsibilities, supported by consistent implementation of agreed Australasian Inter-service Incident Management System structures.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 73
+  },
+  {
+    "id": "12.6",
+    "rec": 12,
+    "text": "The Victorian Government commits to developing community-focused communication and engagement strategies to build greater understanding of operational structures and arrangements across all phases of emergencies.",
+    "status": "Complete",
+    "report": "2026",
+    "page": 73
+  },
+  {
+    "id": "12.7",
+    "rec": 12,
+    "text": "EMV will conduct a review of the introduction of the first SEMP following the 2020–21 fire season, to inform any necessary changes, prior to the 2021–22 fire season.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 73
+  },
+  {
+    "id": "13.1",
+    "rec": 13,
+    "text": "EMV will commence work with the sector to update shift roster and handover processes including the use and application of existing incident action planning guidance and tools, as well as creation of new tools such as standardised handover templates.",
+    "status": "Complete",
+    "report": "2026",
+    "page": 74
+  },
+  {
+    "id": "13.2",
+    "rec": 13,
+    "text": "EMV will update the pre-season training content so that handover practices and processes are properly understood in state, regional and incident control centres, as well as reinforcing consistent application of incident action planning, especially during protracted and complex events.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 74
+  },
+  {
+    "id": "13.3",
+    "rec": 13,
+    "text": "The Real Time Monitoring and Evaluation (RTM&E) program will include examination of handover processes and incident action planning as part of the state’s Assurance and Learning Unit 2020–21 season activity.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 74
+  },
+  {
+    "id": "13.4",
+    "rec": 13,
+    "text": "EMV will consider compliance auditing across a range of critical incident management practices, such as measuring progress towards achieving incident objectives and completing handovers, as part of the development of a sector-wide outcomes framework in response to the sector-wide outcomes recommendation in the Review report.",
+    "status": "Closed",
+    "report": "2024",
+    "page": 74
+  },
+  {
+    "id": "13.5",
+    "rec": 13,
+    "text": "As part of the investment in training for the sector identified in the sector capability and capacity recommendation in the review report, the Victorian Government will ensure that Incident Management Team personnel are provided with the training, exercising and simulation experiences required to effectively perform their roles and apply these processes in an environment with increasing complexities and overlapping emergencies.",
+    "status": "In progress",
+    "report": "open",
+    "page": 74,
+    "title": "Give incident teams the training and simulation they need"
+  },
+  {
+    "id": "13.6",
+    "rec": 13,
+    "text": "IGEM recognised the significant achievements of Victoria’s response to the 2019-20 bushfires, despite the challenges presented by the scale, extent and duration of the season.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 75
+  },
+  {
+    "id": "13.7",
+    "rec": 13,
+    "text": "The Victorian Government is committed to improving handover processes, particularly across different shifts and personnel changes, to facilitate more effective and consistent handover and incident management practices.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 75
+  },
+  {
+    "id": "14.1",
+    "rec": 14,
+    "text": "EMV will work with the sector to examine the application and constraints of resource management, with a view to developing a standing state strategic resource plan.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 75
+  },
+  {
+    "id": "14.2",
+    "rec": 14,
+    "text": "EMV will as a priority, develop common incident resourcing principles to maximise deployment and resourcing, along with a fit for purpose safety management system that can integrate information from across agencies.",
+    "status": "Closed",
+    "report": "2022",
+    "page": 75
+  },
+  {
+    "id": "14.3",
+    "rec": 14,
+    "text": "EMV will work with the sector to update and re-issue the multi-agency Fatigue Management Safety Fact Sheet and include fatigue management content within pre-season briefings.",
+    "status": "Closed",
+    "report": "2022",
+    "page": 75
+  },
+  {
+    "id": "14.4",
+    "rec": 14,
+    "text": "EMV will work on guidelines for deploying people safely, as part of a new operating model.",
+    "status": "Closed",
+    "report": "2024",
+    "page": 76
+  },
+  {
+    "id": "14.5",
+    "rec": 14,
+    "text": "EMV will work with the sector to develop and implement a robust system for Occupational Health and Safety (OH&S) incident management.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 76
+  },
+  {
+    "id": "14.6",
+    "rec": 14,
+    "text": "EMV will initiate research into interstate and international rostering and resourcing management arrangements, to identify potential improvements or alternative models to the current Victorian arrangements.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 76
+  },
+  {
+    "id": "14.7",
+    "rec": 14,
+    "text": "EMV will, in consultation with all agencies, develop consolidated fatigue management guidance to inform multi-agency incident operations.",
+    "status": "Closed",
+    "report": "2021",
+    "page": 76
+  },
+  {
+    "id": "15.1",
+    "rec": 15,
+    "text": "EMV has appointed critical roles following the response to the 2019-20 fire season.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 76
+  },
+  {
+    "id": "15.2",
+    "rec": 15,
+    "text": "EMV and sector partners have been and will continue to utilise the Victorian Preparedness Framework to assess the capability and inform capacity requirements required to plan for, withstand and recover from emergencies.",
+    "status": "In progress",
+    "report": "open",
+    "page": 76,
+    "title": "Assess all the skills Victoria needs for the next emergency"
+  },
+  {
+    "id": "15.3",
+    "rec": 15,
+    "text": "Local Government Victoria will continue its work with local government authorities to implement its Councils and Emergencies Project.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 76
+  },
+  {
+    "id": "15.4",
+    "rec": 15,
+    "text": "The sector, supported by EMV's leadership, commits to a set of capacity improvements.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 77
+  },
+  {
+    "id": "15.5",
+    "rec": 15,
+    "text": "Review the training and accreditation program for incident management staff and critical roles.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 77
+  },
+  {
+    "id": "15.6",
+    "rec": 15,
+    "text": "Recruit the people needed to manage seasonal risks before the 2020–21 season.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 77
+  },
+  {
+    "id": "15.7",
+    "rec": 15,
+    "text": "Work with agencies to document the services and supports they bring to emergencies.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 77
+  },
+  {
+    "id": "15.8",
+    "rec": 15,
+    "text": "As part of the development of a contemporary emergency management operating model identified in the response to the Review, EMV will work with the sector to review workforce needs, to inform the design of a capability model that incorporates strategic recruitment, accreditation and retention, in paid and volunteer workforces.",
+    "status": "Closed",
+    "report": "2024",
+    "page": 77
+  },
+  {
+    "id": "15.9",
+    "rec": 15,
+    "text": "EMV will work with responder agencies to ensure that the assets, tools and equipment required to effectively and safely respond to bushfire emergencies in a changing climate and physical environment are identified and incorporated in future business cases.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 77
+  },
+  {
+    "id": "15.10",
+    "rec": 15,
+    "text": "EMV will work with climate scientists to undertake a review of emergency risks under climate scenarios across a range of hazard types to inform future capacity requirements.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 77
+  },
+  {
+    "id": "16.1",
+    "rec": 16,
+    "text": "EMV has appointed a dedicated Cross-Border and Preparedness Operations Manager since the end of the 2019-20 fire season, whose immediate priorities are to assess existing cross-border mutual aid agreements for emergency management.",
+    "status": "Complete",
+    "report": "2021",
+    "page": 78
+  },
+  {
+    "id": "16.2",
+    "rec": 16,
+    "text": "EMV will lead a sector review to ensure cohesive and consistent warnings and advice messages are broadcast along borders.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 78
+  },
+  {
+    "id": "16.3",
+    "rec": 16,
+    "text": "EMV will work closely with relevant stakeholders in Victoria, New South Wales, South Australia and Tasmania to implement improvements in emergency preparedness and response, including formalising procedures for deployment of liaison officers across borders.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 78
+  },
+  {
+    "id": "16.4",
+    "rec": 16,
+    "text": "Prior to the 2020–21 fire season, EMV will work with the Department of Jobs, Precincts and Regions and the Victorian Cross-Border Commissioner to clarify emergency management roles and responsibilities of the Victorian Cross-Border Commissioner.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 78
+  },
+  {
+    "id": "16.5",
+    "rec": 16,
+    "text": "The EMC will continue to strengthen the interests of Victoria through representation on the Commissioners and Chief Officers Strategic Committee in relation to the Arrangement for Interstate Assistance.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 78
+  },
+  {
+    "id": "16.6",
+    "rec": 16,
+    "text": "EMV and the sector will identify cross-border risks and opportunities through the Regional and Municipal Emergency Management Planning processes.",
+    "status": "Complete",
+    "report": "2026",
+    "page": 78
+  },
+  {
+    "id": "16.7",
+    "rec": 16,
+    "text": "EMV commits to undertaking scenario exercises with cross-border emergency management partners to foster interoperability and stronger relationships between states.",
+    "status": "In progress",
+    "report": "open",
+    "page": 78,
+    "title": "Practise with every neighbouring border committee"
+  },
+  {
+    "id": "16.8",
+    "rec": 16,
+    "text": "Victoria will work with other states to ensure interoperability of systems and standardised tools as far as possible, to support cross border assistance.",
+    "status": "In progress",
+    "report": "open",
+    "page": 78,
+    "title": "Make systems and tools work across state borders"
+  },
+  {
+    "id": "17.1",
+    "rec": 17,
+    "text": "EMV will enhance the VicEmergency app and website to better accommodate needs of CALD communities ahead of the 2020–21 fire season.",
+    "status": "In progress",
+    "report": "open",
+    "page": 79,
+    "title": "Make the VicEmergency app work for people from different language backgrounds"
+  },
+  {
+    "id": "17.2",
+    "rec": 17,
+    "text": "Before the 2021–22 financial year, EMV - in collaboration with agencies - will review and update the Victorian Warning Protocol, Joint Standard Operating Procedure 4.01 – Public Information and Warnings, and other guidelines and documentation, to incorporate the findings of the IGEM Inquiry.",
+    "status": "Complete",
+    "report": "2022",
+    "page": 79
+  },
+  {
+    "id": "17.3",
+    "rec": 17,
+    "text": "Victoria will continue to take the lead in working with other states and territories to agree to, and seek national funding for, enhancements to the Emergency Alert platform.",
+    "status": "Closed",
+    "report": "2024",
+    "page": 79
+  },
+  {
+    "id": "17.4",
+    "rec": 17,
+    "text": "The Victorian Government will investigate options for disseminating critical information across a range of emergencies in multiple languages, building on lessons learned from both the bushfires and COVID-19 pandemic.",
+    "status": "Complete",
+    "report": "2026",
+    "page": 79
+  },
+  {
+    "id": "17.5",
+    "rec": 17,
+    "text": "Victoria will look to partner with the Commonwealth and target its $37.1 million package to strengthen telecommunications resilience in socially and geographically isolated communities in bushfire and disaster-prone areas.",
+    "status": "Complete",
+    "report": "2024",
+    "page": 79
+  },
+  {
+    "id": "17.6",
+    "rec": 17,
+    "text": "To support dissemination and improved individual and community awareness of the impacts, disruptions and closures to the road network due to emergencies, DoT will seek funding to upgrade and modernise the VicTraffic App.",
+    "status": "In progress",
+    "report": "open",
+    "page": 80,
+    "title": "Finish modernising VicTraffic for road closures in emergencies"
+  }
 ]

@@ -1,3 +1,6 @@
+/**
+ * The 113 actions behind the progress bar. The list comes from data/actions.json, built by scripts/data/make_actions.py.
+ */
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';

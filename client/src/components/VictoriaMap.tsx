@@ -1,3 +1,6 @@
+/**
+ * The map. Shapes come from data/regions.json, built by scripts/data/make_maps.py, so no map service is needed.
+ */
 import { useRef, useState, type PointerEvent } from 'react';
 import map from '../data/regions.json';
 import type { EventItem, Hazard } from '../lib/api';

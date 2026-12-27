@@ -1,6 +1,9 @@
+/**
+ * One note: text, tags, source, timer, links and suggested links.
+ */
 import { Timer, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { MarkdownView, Problem, StatusMark } from '../components/bits';
 import {
   api,
@@ -46,6 +49,13 @@ export function NoteReader({ id, editing, notes, events, tags, onChanged }: Prop
   const [problem, setProblem] = useState('');
   const [confirming, setConfirming] = useState(false);
   const navigate = useNavigate();
+  // The list keeps its filters while someone reads, edits or deletes a note.
+  const [params] = useSearchParams();
+  const filters = new URLSearchParams(params);
+  filters.delete('edit');
+  const back = filters.toString() ? `/notes?${filters.toString()}` : '/notes';
+  const edit = new URLSearchParams(filters);
+  edit.set('edit', '1');
   const note = fresh ?? data?.[0];
   if (error) return <Problem message={error} retry={reload} />;
   if (!note) return <p className="quiet">Opening the note</p>;
@@ -65,7 +75,7 @@ export function NoteReader({ id, editing, notes, events, tags, onChanged }: Prop
     try {
       await api('DELETE', `/api/notes/${id}`);
       onChanged();
-      await navigate('/notes');
+      await navigate(back);
     } catch (err) {
       setProblem(messageOf(err));
     }
@@ -73,13 +83,13 @@ export function NoteReader({ id, editing, notes, events, tags, onChanged }: Prop
 
   return (
     <article className="reader">
-      <Link to="/notes" className="back">
+      <Link to={back} className="back">
         All notes
       </Link>
       <div className="reader-head">
         <h2>{note.title}</h2>
         <div className="reader-actions">
-          <Link className="button" to={`/notes/${id}?edit=1`}>
+          <Link className="button" to={`/notes/${id}?${edit.toString()}`}>
             Edit
           </Link>
           <button type="button" className="button" onClick={() => setConfirming(true)}>

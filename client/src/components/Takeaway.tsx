@@ -1,3 +1,6 @@
+/**
+ * The numbers behind the answer on the first page: the progress bar beside the map and the lists below it.
+ */
 import { Link } from 'react-router';
 import progress from '../data/progress.json';
 import { HAZARDS, type EventItem, type Note } from '../lib/api';

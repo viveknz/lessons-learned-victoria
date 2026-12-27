@@ -1,3 +1,10 @@
+/**
+ * The API used by every page.
+ *
+ * Map: /api/events, /api/notes, /api/briefings/:region
+ * Notes: /api/notes, /api/tags, /api/notes/:id/links, /similar, /timer and /reindex
+ * Ask: /api/ask, /api/chat/:chatId
+ */
 import type { Application, Request } from 'express';
 import { z } from 'zod';
 import { briefingMarkdown, buildBriefing } from '../lib/briefing';
@@ -6,6 +13,7 @@ import { answerQuestion, indexNote, similarNotes } from '../lib/rag';
 import { setTags } from '../lib/seed';
 import type { ChatTurn, Deps } from '../lib/types';
 
+// Every request is checked here before it reaches the database.
 const text = (max: number) => z.string().trim().max(max);
 const NoteBody = z.object({
   title: text(200).min(1, 'Give the note a title.'),
@@ -27,6 +35,7 @@ const LinkBody = z.object({ to_id: z.number().int().positive(), relation: text(4
 const TagBody = z.object({ name: text(40).min(1, 'Give the tag a name.') });
 const AskBody = z.object({ chatId: z.uuid(), question: text(500).min(3, 'Type a question first.') });
 
+/** Checks a request and turns the first problem into a message the person can act on. */
 function parse<T>(schema: z.ZodType<T>, value: unknown): T {
   const result = schema.safeParse(value);
   if (!result.success) throw new UserError(400, result.error.issues[0].message);
@@ -39,6 +48,7 @@ function idFrom(req: Request, name = 'id'): number {
   return id;
 }
 
+// "searchable" is true only when the search passages match the latest version of the note.
 const NOTE_COLUMNS = `
   n.id::int, n.key, n.event_id::int, e.name AS event_name, e.hazard, n.type, n.title, n.body, n.status,
   n.as_at::text, n.priority, n.source_title, n.source_publisher, n.source_url, n.source_page, n.licence, n.edited,
@@ -80,6 +90,7 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     }
   }
 
+  // Events and tags
   app.get(
     '/api/events',
     route(async (_req, res) => {
@@ -116,6 +127,7 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     })
   );
 
+  // Notes: each save also updates the search, so the next question can use it
   app.get(
     '/api/notes',
     route(async (_req, res) => {
@@ -214,6 +226,7 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     })
   );
 
+  // Links between notes, and suggestions for new ones
   app.get(
     '/api/notes/:id/similar',
     route(async (req, res) => {
@@ -246,6 +259,7 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     })
   );
 
+  // Time tracking: the database allows one running timer per note
   app.post(
     '/api/notes/:id/timer',
     route(async (req, res) => {
@@ -261,6 +275,7 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     })
   );
 
+  // Region briefings
   app.get(
     '/api/briefings/:region',
     route(async (req, res) => {
@@ -293,6 +308,7 @@ export function setupNotesRoutes(app: Application, deps: Deps) {
     })
   );
 
+  // Assistant
   app.get(
     '/api/chat/:chatId',
     route(async (req, res) => {

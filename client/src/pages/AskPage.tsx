@@ -1,12 +1,16 @@
+/**
+ * The assistant. Shows each answer with its sources, and how the answer was found.
+ */
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { MarkdownView, Problem } from '../components/bits';
-import { api, messageOf, type Answer, type Citation } from '../lib/api';
+import { api, messageOf, type Answer, type Citation, type Trace } from '../lib/api';
 
 interface Turn {
   role: 'user' | 'assistant';
   content: string;
   citations: Citation[];
+  trace?: Trace;
 }
 
 const SUGGESTIONS = [
@@ -14,6 +18,8 @@ const SUGGESTIONS = [
   'Did Victoria finish the pollen monitoring that was recommended?',
   'How were lessons from the June 2021 storms used later?',
   'What helped speed up water rescues in 2022?',
+  'What happened to Triple Zero during COVID-19, and was it fixed?',
+  'How many recommendations are still open?',
 ];
 const CHAT_KEY = 'lessons-chat-id';
 
@@ -68,7 +74,7 @@ export function AskPage() {
       setTurns((t) => [
         ...t,
         { role: 'user', content: clean, citations: [] },
-        { role: 'assistant', content: reply.answer, citations: reply.citations },
+        { role: 'assistant', content: reply.answer, citations: reply.citations, trace: reply.trace },
       ]);
     } catch (err) {
       setProblem(messageOf(err));
@@ -99,6 +105,7 @@ export function AskPage() {
         Answers come only from the notes, with the report and page for each fact. When you save a note, it can be used
         in the next answer.
       </p>
+      {turns.length === 0 && !waiting ? <h2 className="ask-start">Try one of these</h2> : null}
       {turns.length === 0 && !waiting ? (
         <ul className="suggestions">
           {SUGGESTIONS.map((s) => (
@@ -110,6 +117,7 @@ export function AskPage() {
           ))}
         </ul>
       ) : null}
+      {turns.length === 0 && !waiting ? <HowItWorks /> : null}
       <div className="turns" aria-live="polite">
         {turns.map((t, i) =>
           t.role === 'user' ? (
@@ -194,6 +202,72 @@ function AnswerView({ turn }: { turn: Turn }) {
           .
         </p>
       )}
+      {turn.trace ? <HowFound trace={turn.trace} /> : null}
     </div>
+  );
+}
+
+/** The steps behind every answer, in plain words. */
+function HowItWorks() {
+  return (
+    <details className="how">
+      <summary>How the assistant works</summary>
+      <ol>
+        <li>
+          <strong>Every note is made searchable by meaning.</strong> When a note is saved, a model turns its text into a
+          list of 1,024 numbers, called a vector. Notes about similar things get similar numbers.
+        </li>
+        <li>
+          <strong>Your question is searched the same way.</strong> The database finds the passages closest in meaning,
+          even when the words are different.
+        </li>
+        <li>
+          <strong>A second model writes the answer from those passages only.</strong> It is told not to use anything it
+          knows from elsewhere.
+        </li>
+        <li>
+          <strong>The app checks the sources.</strong> An answer without a source is not shown. You see &ldquo;The notes
+          don&apos;t cover this&rdquo; instead.
+        </li>
+      </ol>
+      <p>
+        This is called retrieval-augmented generation, or RAG. Totals are different: the database counts them, because a
+        model only sees the notes the search found.
+      </p>
+    </details>
+  );
+}
+
+/** What the search returned for one answer, closest first, and which notes the answer used. */
+function HowFound({ trace }: { trace: Trace }) {
+  return (
+    <details className="how">
+      <summary>How this answer was found</summary>
+      <p>
+        Searched {trace.searched} passages. These notes were the closest in meaning. {trace.model} wrote the answer from
+        them.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Note</th>
+            <th scope="col">Closeness</th>
+            <th scope="col">In the answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          {trace.found.map((f) => (
+            <tr key={f.noteId} className={f.used ? 'is-used' : ''}>
+              <td>
+                <Link to={f.noteId ? `/notes/${f.noteId}` : '/status'}>{f.title}</Link>
+              </td>
+              <td>{f.score === null ? 'Counted' : f.score.toFixed(2)}</td>
+              <td>{f.used ? 'Used' : 'Not used'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="quiet">A higher number means a closer meaning. An exact match would be 1.</p>
+    </details>
   );
 }

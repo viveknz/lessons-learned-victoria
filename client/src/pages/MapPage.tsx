@@ -1,3 +1,6 @@
+/**
+ * First page. The map and timeline share one filter. The panel on the right shows an emergency, a region or open work.
+ */
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';

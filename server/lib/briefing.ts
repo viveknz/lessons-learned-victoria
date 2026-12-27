@@ -1,3 +1,6 @@
+/**
+ * The region briefing: sorts existing notes for one region, and can turn them into a note.
+ */
 import { UserError } from './log';
 import type { Query, Row } from './types';
 
@@ -69,8 +72,10 @@ const readable = (iso: string) =>
     timeZone: 'UTC',
   });
 
+/** Stops characters in a title from being read as markdown. */
 const escape = (text: string) => text.replace(/([\\`*_[\]<>])/g, '\\$1');
 
+/** Writes the briefing as markdown, with a link to every note it used. */
 export function briefingMarkdown(b: Briefing): string {
   const line = (n: BriefingNote) =>
     `- [${escape(n.title)}](/notes/${n.id}) (${escape(n.event_name)}${n.as_at && n.type === 'recommendation' ? `, as at ${readable(n.as_at)}` : ''}${n.source_page ? `, report page ${n.source_page}` : ''})`;

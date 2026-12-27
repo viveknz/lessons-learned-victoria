@@ -1,3 +1,6 @@
+/**
+ * Loads data/seed.json, which scripts/data/make_notes.py builds and checks against the reports.
+ */
 import { indexNote } from './rag';
 import type { Embed, Query } from './types';
 
@@ -121,6 +124,7 @@ export async function seedDatabase(deps: { query: Query; embed: Embed }, seed: S
   return { notesAdded: added.length, notesUpdated: updated.length };
 }
 
+/** Makes a note's tags match the list given, creating any tag that is new. */
 export async function setTags(query: Query, noteId: number, names: string[]) {
   const clean = [...new Set(names.map((name) => name.trim().toLowerCase()).filter(Boolean))];
   await query(`INSERT INTO app.tags (name) SELECT unnest($1::text[]) ON CONFLICT DO NOTHING`, [clean]);

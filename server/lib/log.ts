@@ -1,3 +1,6 @@
+/**
+ * Logging and error replies. Each log line is JSON, and credentials are removed before it is written.
+ */
 import { randomUUID } from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 

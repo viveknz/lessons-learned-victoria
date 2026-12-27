@@ -1,7 +1,12 @@
+/**
+ * Notes list with filters kept in the address, so a filtered list can be shared. Opens a note, the editor or the topic table.
+ */
 import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { Problem, StatusMark } from '../components/bits';
+import { HazardIcon } from '../components/HazardIcon';
+import { TopicTable } from '../components/TopicTable';
 import { TYPES, type EventItem, type Note, type Tag } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
 import { NoteEditor } from './NoteEditor';
@@ -78,16 +83,35 @@ export function NotesPage() {
             ))}
           </select>
         </div>
-        <p className="quiet" aria-live="polite">
-          {shown.length === notes.length ? `${notes.length} notes` : `${shown.length} of ${notes.length} notes`}
-        </p>
+        <div className="list-count">
+          <p className="quiet" aria-live="polite">
+            {shown.length === notes.length ? `${notes.length} notes` : `${shown.length} of ${notes.length} notes`}
+          </p>
+          {search || tag || event || type ? (
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                setSearch('');
+                setParams({}, { replace: true });
+              }}
+            >
+              Clear filters
+            </button>
+          ) : null}
+        </div>
         <ul>
           {shown.map((n) => (
             <li key={n.id}>
               <Link to={`/notes/${n.id}${query}`} className={`note-row ${open === n.id ? 'is-open' : ''}`}>
                 <strong>{n.title}</strong>
                 <span className="row-facts">
-                  <span className="quiet">{TYPES[n.type]}</span>
+                  <span className="quiet row-event">
+                    {n.hazard ? (
+                      <HazardIcon hazard={n.hazard} size={15} className={`hazard-icon hazard-${n.hazard}`} />
+                    ) : null}
+                    {n.event_name ? `${n.event_name}, ${TYPES[n.type].toLowerCase()}` : TYPES[n.type]}
+                  </span>
                   {n.status !== 'not_stated' ? <StatusMark status={n.status} /> : null}
                   {n.priority ? <span className={`priority priority-${n.priority}`}>{n.priority} priority</span> : null}
                 </span>
@@ -112,8 +136,11 @@ export function NotesPage() {
           />
         ) : (
           <div className="empty">
-            <h2>Choose a note to read it</h2>
-            <p>Each one names its report and page, so you can check it. You can edit any note or write your own.</p>
+            <TopicTable notes={notes} events={events} />
+            <p>
+              <strong>Choose a note from the list to read it.</strong> Each one names its report and page, so you can
+              check it. You can edit any note or write your own.
+            </p>
           </div>
         )}
       </section>
