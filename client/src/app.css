@@ -1616,3 +1616,10 @@ summary {
   font-size: 0.78rem;
   letter-spacing: -0.03em;
 }
+
+/* Says what the page is, under the headline answer */
+.shell .map-head .what-this-is {
+  margin-top: 0.2rem;
+  color: var(--quiet);
+  font-size: 0.95rem;
+}

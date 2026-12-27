@@ -86,3 +86,4 @@ Result:
 - Every block in the progress bar opens its fixes. All 113 actions are listed, and the counts match the official totals.
 
 - "this should say what this map is about and provide hint to hover the map and click": the map now has a heading that changes with the view, and a hint.
+- "instead of Is Victoria ready for the next disaster? should it be is Victoria ready for next emergency.. Victoria emergency preparedness analysis?": both used. The question is now the headline and the second phrase says what the page is.

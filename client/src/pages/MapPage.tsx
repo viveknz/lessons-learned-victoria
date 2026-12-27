@@ -76,12 +76,17 @@ export function MapPage() {
   return (
     <div className="map-page">
       <div className="map-head">
-        <h1>Is Victoria ready for the next disaster?</h1>
+        <h1>Is Victoria ready for the next emergency?</h1>
         <p>Not fully. Most promised fixes are done, but 11 are still open, and phones and power keep failing.</p>
+        <p className="what-this-is">
+          Emergency preparedness analysis for Victoria, built from official public reports.
+        </p>
       </div>
       <Takeaway events={data[0]} notes={data[1]} />
       <div className="map-title">
-        <h2>{view === 'work' ? 'Where promised work is still open' : 'Where disasters hit Victoria, 2009 to 2026'}</h2>
+        <h2>
+          {view === 'work' ? 'Where promised work is still open' : 'Where emergencies hit Victoria, 2009 to 2026'}
+        </h2>
         <p>
           <span className="for-mouse">
             Point to a region to see {view === 'work' ? 'how much is open' : 'what hit it'}, then click it for a full
