@@ -1,20 +1,54 @@
 import '@fontsource-variable/overpass';
+import { PanelLeft } from 'lucide-react';
+import { useState } from 'react';
 import { createBrowserRouter, NavLink, Outlet, RouterProvider } from 'react-router';
 import './app.css';
+import { SidePanel } from './components/SidePanel';
 import { AskPage } from './pages/AskPage';
 import { LakebasePage } from './pages/lakebase/LakebasePage';
 import { MapPage } from './pages/MapPage';
 import { NotesPage } from './pages/NotesPage';
 import { StatusPage } from './pages/StatusPage';
 
+const PANEL_KEY = 'side-panel';
+const WIDE = 1280;
+
+function startOpen(): boolean {
+  if (window.innerWidth < WIDE) return false;
+  try {
+    return localStorage.getItem(PANEL_KEY) !== 'closed';
+  } catch {
+    return true;
+  }
+}
+
 function Layout() {
+  const [panel, setPanel] = useState(startOpen);
+  function togglePanel(open: boolean) {
+    setPanel(open);
+    try {
+      localStorage.setItem(PANEL_KEY, open ? 'open' : 'closed');
+    } catch {
+      // Storage can be blocked. The panel still works, but the choice isn't remembered.
+    }
+  }
   return (
     <div className="shell">
       <a className="skip" href="#main">
         Skip to content
       </a>
       <header className="top">
+        <button
+          type="button"
+          className="panel-toggle"
+          aria-expanded={panel}
+          aria-controls="side-panel"
+          onClick={() => togglePanel(!panel)}
+        >
+          <PanelLeft size={18} aria-hidden="true" /> About
+        </button>
         <NavLink to="/" className="brand">
+          <img src="/favicon.svg" alt="" width="30" height="30" />
           Lessons Learned Victoria
         </NavLink>
         <nav aria-label="Main">
@@ -24,12 +58,14 @@ function Layout() {
           <NavLink to="/notes">Notes</NavLink>
           <NavLink to="/status">Status board</NavLink>
           <NavLink to="/ask">Ask</NavLink>
-          <NavLink to="/lakebase">To-do</NavLink>
         </nav>
       </header>
-      <main id="main">
-        <Outlet />
-      </main>
+      <div className={`body ${panel ? 'has-panel' : ''}`}>
+        {panel ? <SidePanel onClose={() => togglePanel(false)} /> : null}
+        <main id="main">
+          <Outlet />
+        </main>
+      </div>
       <footer>
         <p>
           <strong>Planning and learning aid. Not for emergency warnings.</strong> For live warnings use{' '}
@@ -38,16 +74,6 @@ function Layout() {
           </a>
           .
         </p>
-        <details>
-          <summary>Sources and licences</summary>
-          <p>
-            Notes summarise reports by the State of Victoria (Inspector-General for Emergency Management, and Emergency
-            Management Victoria) and the Australian Institute for Disaster Resilience, used under Creative Commons
-            Attribution licences. Each note names its report, page and licence. Region boundaries are simplified from
-            Vicmap Admin, © State of Victoria, CC BY 4.0. Regions are matched to each emergency from the place names in
-            its report, so treat the shading as a guide. This app is independent and not endorsed by any of them.
-          </p>
-        </details>
       </footer>
     </div>
   );
@@ -62,6 +88,7 @@ const router = createBrowserRouter([
       { path: '/notes/:id', element: <NotesPage /> },
       { path: '/status', element: <StatusPage /> },
       { path: '/ask', element: <AskPage /> },
+      // The Quest 4 page. It is not in the menu, but its address still works.
       { path: '/lakebase', element: <LakebasePage /> },
       { path: '*', element: <p>That page doesn&apos;t exist. Use the menu above to get back.</p> },
     ],

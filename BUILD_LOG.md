@@ -33,3 +33,9 @@ Result: the `plans/` folder, using `RAG_TEMPLATE.md` for the assistant. The map 
 - Ran 18 checks against the deployed app. 17 passed.
 - The one that failed: the assistant could not say what was still open in a saved briefing, because it read only one passage per note. It now reads several, and headings stay with their lists.
 - That was only half of it. The live check failed again, because each passage of a briefing began with "Status: not stated" and the model took that as the answer. That line is now left out when there is no status.
+
+## Round 6: side panel, icon and thumbnail
+Prompt:
+- "the todo list is still there. we need a collapsible side panel showing about section, glossary, citations and links, australia map with victoria high lighted. application icon and thumb nail for video"
+
+Result: the to-do page left the menu (its address still works for the Quest 4 entry). Added a side panel that closes and remembers it, a glossary taken from the reports, a source list built from the notes, an Australia map, and an app icon.

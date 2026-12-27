@@ -137,7 +137,7 @@ export function NoteReader({ id, editing, notes, events, tags, onChanged }: Prop
             {note.source_page ? `, page ${note.source_page}` : ''}
           </p>
           <p className="quiet">
-            {[note.source_publisher, note.licence, note.key ? 'summarised in our own words' : '']
+            {[note.source_publisher, note.licence, note.key ? 'Summarised in our own words' : '']
               .filter(Boolean)
               .join('. ')}
             {note.edited ? '. Edited since it was added.' : ''}

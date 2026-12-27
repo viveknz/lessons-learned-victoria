@@ -8,3 +8,4 @@ Goal: open on something people understand in five seconds, and give a planner so
 - [x] Region briefing: still open, lessons, complete, closed. It only sorts existing notes, so no model writes it
 - [x] Save a briefing as a note, linked to every note it used and searchable straight away
 - [x] Status board with the date of each status
+- [x] Side panel on every page: Australia map, about, glossary, sources and links
