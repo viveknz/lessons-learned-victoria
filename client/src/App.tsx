@@ -1,5 +1,5 @@
 import '@fontsource-variable/overpass';
-import { PanelLeft } from 'lucide-react';
+import { Menu } from 'lucide-react';
 import { useState } from 'react';
 import { createBrowserRouter, NavLink, Outlet, RouterProvider } from 'react-router';
 import './app.css';
@@ -43,9 +43,10 @@ function Layout() {
           className="panel-toggle"
           aria-expanded={panel}
           aria-controls="side-panel"
+          aria-label={panel ? 'Close side panel' : 'Open side panel'}
           onClick={() => togglePanel(!panel)}
         >
-          <PanelLeft size={18} aria-hidden="true" /> About
+          <Menu size={24} aria-hidden="true" />
         </button>
         <NavLink to="/" className="brand">
           <img src="/favicon.svg" alt="" width="30" height="30" />

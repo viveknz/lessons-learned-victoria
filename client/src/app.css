@@ -984,7 +984,7 @@ summary {
 
 /* Side panel */
 .brand { display: inline-flex; align-items: center; gap: 0.6rem; }
-.panel-toggle { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 36px; padding: 0.2rem 0.75rem; border: 1px solid #ffffff80; border-radius: 4px; background: none; color: #fff; font: inherit; font-size: 0.95rem; cursor: pointer; }
+.panel-toggle { display: grid; place-items: center; width: 42px; height: 42px; margin: 0 -1rem 0 -0.6rem; padding: 0; border: 0; border-radius: 4px; background: none; color: #fff; cursor: pointer; }
 .panel-toggle:hover { background: #ffffff1f; }
 .panel-toggle[aria-expanded='true'] { background: #ffffff2e; }
 .body { flex: 1; display: flex; align-items: stretch; min-width: 0; }
