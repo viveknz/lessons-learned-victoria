@@ -84,3 +84,5 @@ Result:
 - The page now asks "Is Victoria ready for the next disaster?" and answers it. "Emergency status" was avoided because it could be mistaken for live warnings.
 - Black Saturday is shaded on the map, using a few facts from the national disaster hub and the CFA.
 - Every block in the progress bar opens its fixes. All 113 actions are listed, and the counts match the official totals.
+
+- "this should say what this map is about and provide hint to hover the map and click": the map now has a heading that changes with the view, and a hint.

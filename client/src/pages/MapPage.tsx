@@ -80,7 +80,17 @@ export function MapPage() {
         <p>Not fully. Most promised fixes are done, but 11 are still open, and phones and power keep failing.</p>
       </div>
       <Takeaway events={data[0]} notes={data[1]} />
-      <h2 className="map-title">See it by place and time</h2>
+      <div className="map-title">
+        <h2>{view === 'work' ? 'Where promised work is still open' : 'Where disasters hit Victoria, 2009 to 2026'}</h2>
+        <p>
+          <span className="for-mouse">
+            Point to a region to see {view === 'work' ? 'how much is open' : 'what hit it'}, then click it for a full
+            briefing.
+          </span>
+          <span className="for-touch">Tap a region for its full briefing.</span>
+          {view === 'work' ? '' : ' Press Play to go through the years.'}
+        </p>
+      </div>
       <section className="map-card" aria-label="Map and timeline">
         <div className="view-switch" role="group" aria-label="What the map shows">
           <button type="button" aria-pressed={view === 'emergencies'} onClick={() => setView('emergencies')}>
