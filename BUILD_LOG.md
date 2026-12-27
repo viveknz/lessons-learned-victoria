@@ -92,3 +92,10 @@ Result:
 Prompt: "need to rethink the layout for this .. map is the hero"
 
 Result: the map and timeline now fill the first screen. The question, the answer and the progress bar sit on the left, and details open on the right. The supporting lists moved below. On phones the map comes before the numbers.
+
+## Round 13: colour with a meaning, and lists that fold
+Prompts:
+- "need some colours to sections and headings.. looks too plain"
+- "this section "still open", "lessons to keep in mind" should be collapsible"
+
+Result: a deep green header, coloured headings, and section bars that open and close. Amber is open, blue is a lesson, green is complete and grey is closed, on every page.

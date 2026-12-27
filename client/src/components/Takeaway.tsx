@@ -67,7 +67,7 @@ export function Evidence({ events, notes }: { events: EventItem[]; notes: Note[]
 
   return (
     <section className="evidence" aria-label="Why the answer is not fully">
-      <div>
+      <div className="tint-open">
         <h2>Don&apos;t count on these yet</h2>
         <ul className="lines">
           {notReady.map((n) => (
@@ -77,7 +77,7 @@ export function Evidence({ events, notes }: { events: EventItem[]; notes: Note[]
           ))}
         </ul>
       </div>
-      <div>
+      <div className="tint-storm">
         <h2>Phones and power keep failing</h2>
         <p>
           It happened in {count} of the {recent.length} emergencies here since {SINCE}, most recently in January 2026.

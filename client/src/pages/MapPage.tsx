@@ -1,7 +1,8 @@
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { Problem, StatusMark } from '../components/bits';
+import { Problem } from '../components/bits';
+import { Fold, type FoldTone } from '../components/Fold';
 import { HazardIcon } from '../components/HazardIcon';
 import { Evidence, FixBar } from '../components/Takeaway';
 import { VictoriaMap, type MapView, type RegionInfo } from '../components/VictoriaMap';
@@ -50,6 +51,7 @@ export function MapPage() {
   for (const e of events.slice(0, position)) for (const name of e.regions) past[name] = (past[name] ?? 0) + 1;
   const eventNotes = data[1].filter((n) => n.event_id === event.id);
   const recommendations = eventNotes.filter((n) => n.type === 'recommendation');
+  const lessons = eventNotes.filter((n) => n.type === 'lesson');
 
   const info: Record<string, RegionInfo> = {};
   for (const name of REGION_NAMES) {
@@ -237,32 +239,30 @@ export function MapPage() {
                   {event.source_page ? `, page ${event.source_page}` : ''}
                 </p>
               ) : null}
-              {recommendations.length ? (
-                <>
-                  <h3>What was recommended</h3>
-                  <ul className="lines">
-                    {recommendations.map((n) => (
-                      <li key={n.id}>
-                        <Link to={`/notes/${n.id}`}>{n.title}</Link>
-                        <StatusMark status={n.status} asAt={formatMonth(n.as_at)} />
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-              {eventNotes.some((n) => n.type === 'lesson') ? (
-                <>
-                  <h3>What was learned</h3>
-                  <ul className="lines">
-                    {eventNotes
-                      .filter((n) => n.type === 'lesson')
-                      .map((n) => (
-                        <li key={n.id}>
-                          <Link to={`/notes/${n.id}`}>{n.title}</Link>
-                        </li>
-                      ))}
-                  </ul>
-                </>
+              {(
+                [
+                  ['open', 'Recommended, still open', 'in_progress'],
+                  ['done', 'Recommended, complete', 'complete'],
+                  ['shut', 'Recommended, then closed', 'closed'],
+                ] as const
+              ).map(([tone, title, status]) => {
+                const list = recommendations.filter((n) => n.status === status);
+                return list.length ? (
+                  <Fold
+                    key={`${event.id}-${tone}`}
+                    tone={tone}
+                    title={title}
+                    count={list.length}
+                    startOpen={tone === 'open'}
+                  >
+                    <NoteLinks notes={list} />
+                  </Fold>
+                ) : null;
+              })}
+              {lessons.length ? (
+                <Fold key={`${event.id}-lesson`} tone="lesson" title="What was learned" count={lessons.length}>
+                  <NoteLinks notes={lessons} />
+                </Fold>
               ) : null}
             </article>
           )}
@@ -270,6 +270,19 @@ export function MapPage() {
       </div>
       <Evidence events={data[0]} notes={data[1]} />
     </>
+  );
+}
+
+function NoteLinks({ notes }: { notes: Note[] }) {
+  return (
+    <ul className="lines">
+      {notes.map((n) => (
+        <li key={n.id}>
+          <Link to={`/notes/${n.id}`}>{n.title}</Link>
+          {n.as_at ? <span className="quiet">As at {formatMonth(n.as_at)}</span> : null}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -339,23 +352,26 @@ function BriefingPanel({ region }: { region: string }) {
             {saving ? 'Saving' : 'Save as a note'}
           </button>
           {problem ? <Problem message={problem} /> : null}
-          <BriefingList title="Still open at the last report" notes={b.open} />
-          <BriefingList title="Lessons to keep in mind" notes={b.lessons} />
-          <BriefingList title="Reported as complete" notes={b.fixed} />
-          <BriefingList title="Closed, with no further work planned" notes={b.closed} />
+          <BriefingList tone="open" title="Still open at the last report" startOpen notes={b.open} />
+          <BriefingList tone="lesson" title="Lessons to keep in mind" notes={b.lessons} />
+          <BriefingList tone="done" title="Reported as complete" notes={b.fixed} />
+          <BriefingList tone="shut" title="Closed, with no further work planned" notes={b.closed} />
         </>
       )}
     </article>
   );
 }
 
-function BriefingList({ title, notes }: { title: string; notes: BriefingNote[] }) {
+interface BriefingListProps {
+  tone: FoldTone;
+  title: string;
+  notes: BriefingNote[];
+  startOpen?: boolean;
+}
+function BriefingList({ tone, title, notes, startOpen = false }: BriefingListProps) {
   if (!notes.length) return null;
   return (
-    <>
-      <h3>
-        {title} <span className="count">{notes.length}</span>
-      </h3>
+    <Fold tone={tone} title={title} count={notes.length} startOpen={startOpen}>
       <ul className="lines">
         {notes.map((n) => (
           <li key={n.id}>
@@ -368,6 +384,6 @@ function BriefingList({ title, notes }: { title: string; notes: BriefingNote[] }
           </li>
         ))}
       </ul>
-    </>
+    </Fold>
   );
 }

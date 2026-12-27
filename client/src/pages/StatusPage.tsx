@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { Fold, type FoldTone } from '../components/Fold';
 import { Problem } from '../components/bits';
 import { formatMonth, type EventItem, type Note, type Status } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
@@ -8,6 +9,8 @@ const COLUMNS: [Status, string][] = [
   ['complete', 'Complete'],
   ['closed', 'Closed, no more work planned'],
 ];
+
+const TONES: Record<Status, FoldTone> = { in_progress: 'open', complete: 'done', closed: 'shut', not_stated: 'shut' };
 
 export function StatusPage() {
   const { data, error, reload } = useLoad<[EventItem[], Note[]]>('/api/events', '/api/notes');
@@ -40,20 +43,18 @@ export function StatusPage() {
                 const list = mine.filter((n) => n.status === s);
                 return (
                   <div key={s}>
-                    <h3 className={`status status-${s}`}>
-                      <span className="status-dot" aria-hidden="true" /> {label}{' '}
-                      <span className="count">{list.length}</span>
-                    </h3>
-                    <ul className="lines">
-                      {list.map((n) => (
-                        <li key={n.id}>
-                          <Link to={`/notes/${n.id}`}>{n.title}</Link>
-                          {n.priority ? (
-                            <span className={`priority priority-${n.priority}`}>{n.priority} priority</span>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
+                    <Fold tone={TONES[s]} title={label} count={list.length}>
+                      <ul className="lines">
+                        {list.map((n) => (
+                          <li key={n.id}>
+                            <Link to={`/notes/${n.id}`}>{n.title}</Link>
+                            {n.priority ? (
+                              <span className={`priority priority-${n.priority}`}>{n.priority} priority</span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ul>
+                    </Fold>
                   </div>
                 );
               })}

@@ -1701,3 +1701,132 @@ main:has(.stage) {
 .stage .filter {
   padding: 0 0.55rem;
 }
+
+/* Colour. Header and headings are deep green. Amber is open, blue is a lesson, green is done, grey is closed. */
+:root {
+  --deep: #17322d;
+  --amber: #ff9417;
+}
+.shell h1,
+.shell h2 {
+  color: var(--brand-dark);
+}
+.top {
+  background: var(--deep);
+  border-bottom: 0;
+}
+.panel-toggle,
+.shell .brand,
+.shell .top nav a.active,
+.shell .top nav a:hover {
+  color: #fff;
+}
+.panel-toggle:hover {
+  background: #ffffff1f;
+}
+.shell .top nav a {
+  color: #c9dbd6;
+}
+.shell .top nav a.active {
+  border-bottom-color: var(--amber);
+}
+.top :focus-visible {
+  outline-color: var(--amber);
+}
+.shell .brand img {
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #ffffff55;
+}
+.fold {
+  --tone: var(--done);
+  --wash: #e3f2e8;
+  margin-top: 0.7rem;
+}
+.fold-open {
+  --tone: #8a4d00;
+  --wash: #ffe9c9;
+}
+.fold-lesson {
+  --tone: #17588f;
+  --wash: #e0edf9;
+}
+.fold-shut {
+  --tone: #4b5b62;
+  --wash: #e9eef0;
+}
+.fold summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: var(--wash);
+  color: var(--tone);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+.fold summary::before {
+  content: '';
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.fold[open] summary::before {
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.fold summary:hover {
+  background: color-mix(in srgb, var(--wash) 92%, var(--tone));
+}
+.fold-title {
+  flex: 1;
+}
+.fold-count {
+  min-width: 26px;
+  padding: 0 0.45rem;
+  box-sizing: border-box;
+  border-radius: 13px;
+  background: var(--tone);
+  color: #fff;
+  font-size: 0.88rem;
+  line-height: 26px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.fold .lines {
+  padding: 0.2rem 0.75rem 0.3rem;
+}
+.evidence > div {
+  padding: 1.1rem 1.4rem 1.2rem;
+  border-radius: 8px;
+}
+.evidence > .tint-open {
+  background: #fff4e2;
+}
+.evidence > .tint-open h2 {
+  color: #7d4600;
+}
+.evidence > .tint-open .lines li {
+  border-color: #f0d9b3;
+}
+.evidence > .tint-storm {
+  background: #f0ecf8;
+}
+.evidence > .tint-storm h2 {
+  color: #513a85;
+}
+.evidence > .tint-storm .is-clear {
+  background: #fff;
+}
+.fixes-page section h2 {
+  padding-left: 0.8rem;
+  border-left: 4px solid var(--done);
+}
