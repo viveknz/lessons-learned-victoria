@@ -130,3 +130,17 @@ Result:
 - Knowledge graph: no graph database. Links between notes already say how they relate, and the topic table shows the useful part.
 - The scripts that prepared the notes, actions and maps are now in the project. Each one stops if its numbers don't match the reports.
 - The audit found that the plans still described the first version, and that a preview copy had an older assistant without the stricter rules. Both were fixed before deploying.
+
+## Round 15: feedback from using the live app
+
+Prompts:
+- "Can this be put on the map instead ?" (the view switch and the filters)
+- "i need clear button like for these navigation"
+- "where is save as a note"
+
+Result:
+- The view switch and the filters are now on the map.
+- The menu looks like buttons, and the page you are on is amber.
+- Each page says which question it answers.
+- The button in a region briefing now says "Save this briefing as a note".
+- In a narrow window, the table of problems comes before the long list of notes.

@@ -2,7 +2,7 @@
  * The frame around every page: header, side panel, footer and the list of page addresses.
  */
 import '@fontsource-variable/public-sans';
-import { Menu } from 'lucide-react';
+import { ClipboardCheck, Map as MapIcon, Menu, MessageCircleQuestion, NotebookText } from 'lucide-react';
 import { useState } from 'react';
 import { createBrowserRouter, NavLink, Outlet, RouterProvider } from 'react-router';
 import './app.css';
@@ -58,11 +58,17 @@ function Layout() {
         </NavLink>
         <nav aria-label="Main">
           <NavLink to="/" end>
-            Map
+            <MapIcon size={18} aria-hidden="true" /> Map
           </NavLink>
-          <NavLink to="/notes">Notes</NavLink>
-          <NavLink to="/status">Status board</NavLink>
-          <NavLink to="/ask">Ask</NavLink>
+          <NavLink to="/notes">
+            <NotebookText size={18} aria-hidden="true" /> Notes
+          </NavLink>
+          <NavLink to="/status">
+            <ClipboardCheck size={18} aria-hidden="true" /> Status board
+          </NavLink>
+          <NavLink to="/ask">
+            <MessageCircleQuestion size={18} aria-hidden="true" /> Ask
+          </NavLink>
         </nav>
       </header>
       <div className={`body ${panel ? 'has-panel' : ''}`}>

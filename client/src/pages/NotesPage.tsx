@@ -50,6 +50,7 @@ export function NotesPage() {
             <Plus size={16} aria-hidden="true" /> New note
           </Link>
         </div>
+        <p className="page-question">What did we learn?</p>
         <input
           type="search"
           aria-label="Search notes"

@@ -101,6 +101,7 @@ export function AskPage() {
           </button>
         ) : null}
       </div>
+      <p className="page-question">What do you want to know?</p>
       <p className="lead">
         Answers come only from the notes, with the report and page for each fact. When you save a note, it can be used
         in the next answer.

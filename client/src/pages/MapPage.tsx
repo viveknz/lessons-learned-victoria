@@ -1,7 +1,7 @@
 /**
  * First page. The map and timeline share one filter. The panel on the right shows an emergency, a region or open work.
  */
-import { Pause, Play } from 'lucide-react';
+import { NotebookPen, Pause, Play } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Problem } from '../components/bits';
@@ -88,9 +88,23 @@ export function MapPage() {
             Not fully. Most promised fixes are done, but 11 are still open, and phones and power keep failing.
           </p>
           <p className="quiet about-line">
-            Emergency preparedness analysis for Victoria, built from official public reports.
+            Victoria&apos;s Inspector-General checks whether promised fixes were made. This app puts those public
+            reports, and others like them, in one place.
           </p>
           <FixBar />
+        </div>
+        <section className="stage-map" aria-label="Map and timeline">
+          <h2>
+            {view === 'work' ? 'Where promised work is still open' : 'Where emergencies hit Victoria, 2009 to 2026'}
+          </h2>
+          <p>
+            <span className="for-mouse">
+              Point to a region to see {view === 'work' ? 'how much is open' : 'what hit it'}, then click it for a full
+              briefing.
+            </span>
+            <span className="for-touch">Tap a region for its full briefing.</span>
+            {view === 'work' ? '' : ' Press Play to go through the years.'}
+          </p>
           <div className="controls">
             <div className="view-switch" role="group" aria-label="What the map shows">
               <button type="button" aria-pressed={view === 'emergencies'} onClick={() => setView('emergencies')}>
@@ -126,19 +140,6 @@ export function MapPage() {
               ))}
             </div>
           </div>
-        </div>
-        <section className="stage-map" aria-label="Map and timeline">
-          <h2>
-            {view === 'work' ? 'Where promised work is still open' : 'Where emergencies hit Victoria, 2009 to 2026'}
-          </h2>
-          <p>
-            <span className="for-mouse">
-              Point to a region to see {view === 'work' ? 'how much is open' : 'what hit it'}, then click it for a full
-              briefing.
-            </span>
-            <span className="for-touch">Tap a region for its full briefing.</span>
-            {view === 'work' ? '' : ' Press Play to go through the years.'}
-          </p>
           <div className="map-space">
             <VictoriaMap
               view={view}
@@ -359,7 +360,7 @@ function BriefingPanel({ region }: { region: string }) {
             each status is only as recent as its date.
           </p>
           <button type="button" className="button button-main" onClick={() => void save()} disabled={saving}>
-            {saving ? 'Saving' : 'Save as a note'}
+            <NotebookPen size={16} aria-hidden="true" /> {saving ? 'Saving' : 'Save this briefing as a note'}
           </button>
           {problem ? <Problem message={problem} /> : null}
           <BriefingList tone="open" title="Still open at the last report" startOpen notes={b.open} />

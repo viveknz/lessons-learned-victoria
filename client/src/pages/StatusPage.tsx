@@ -27,6 +27,7 @@ export function StatusPage() {
   return (
     <div className="status-page">
       <h1>Status board</h1>
+      <p className="page-question">Was it fixed?</p>
       <p className="lead">
         Every recommendation from the 2019-20 fires (first inquiry) and thunderstorm asthma reviews, by what the last
         report said. Work may have finished since.
